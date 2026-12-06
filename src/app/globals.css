@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #1677ff;
+  --color-primary-dark: #0b5ed7;
+  --color-sky: #5aa4ff;
+  --color-accent: #f59e0b;
+  --color-accent-dark: #e08a00;
+  --color-lime: #c6f432;
+  --color-star: #ffffff;
+  --color-cream: #fff1e0;
+  --color-ink: #0b0b0b;
+  --color-body: #4b5563;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-overlay: rgb(0 0 0 / 0.35);
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-script: var(--font-playfair), serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+
+  --radius-pill: 9999px;
+  --radius-field: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-banner: 1rem;
+
+  --shadow-card: 0 10px 40px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 2px 10px rgb(0 0 0 / 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-[1300px] px-4 md:px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-[1720px] px-4 md:px-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
