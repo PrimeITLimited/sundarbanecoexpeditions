@@ -31,11 +31,7 @@ export default function FeatureCard() {
     <section className="relative overflow-hidden rounded-card bg-cream p-6 lg:p-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse at 20% 30%, transparent 0 28%, rgb(245 158 11 / 0.25) 29% 30%, transparent 31%), radial-gradient(ellipse at 80% 20%, transparent 0 32%, rgb(245 158 11 / 0.18) 33% 34%, transparent 35%)",
-        }}
+        className="bg-topo pointer-events-none absolute inset-0 opacity-30"
       />
 
       <div className="relative flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -55,7 +51,7 @@ export default function FeatureCard() {
 
         <a
           href="#packages"
-          className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-ink transition-ui hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
           View All Package <FiArrowUpRight aria-hidden="true" />
         </a>
@@ -65,10 +61,10 @@ export default function FeatureCard() {
         {features.map(({ title, description, icon: Icon, badge }) => (
           <article key={title} className="group flex items-start gap-4">
             <div
-              className={`grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full text-ink transition-transform group-hover:-translate-y-1 ${badge}`}
+              className={`grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full text-ink transition-ui group-hover:-translate-y-1 ${badge}`}
             >
               <Icon
-                className="text-xl transition-transform group-hover:rotate-12"
+                className="text-xl transition-ui group-hover:rotate-12"
                 aria-hidden="true"
               />
             </div>

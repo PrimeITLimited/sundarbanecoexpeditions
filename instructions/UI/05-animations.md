@@ -1,48 +1,86 @@
-# 05 Animations
+# 05 Animations: one motion language
 
-Rule: **Tailwind for simple state changes, GSAP for sequences/scroll/slider.** Animate `transform` + `opacity` only. Wrap GSAP in `useGSAP`/`gsap.context` inside `useEffect`, return `ctx.revert()`. Register `ScrollTrigger` once in `lib/gsap.ts`. If `matchMedia("(prefers-reduced-motion: reduce)")` matches: no timelines, show final state.
+## The canonical feel = navbar desktop dropdown
+Open: panel grows (`scaleY .12 -> 1`, `y -4 -> 0`, fade in) with items fading down one by one. Close: faster, fades and collapses. Soft ease-out in, ease-in out, no abrupt changes. EVERYTHING in the site (hover, focus, menus, drawers, reveals, tabs, popovers) must feel like this: same easing family, same tiers, no random delays.
 
-Global ease: `power3.out`. Durations: micro 0.2-0.3s, reveals 0.6-0.9s, hero 1s.
+## Rules
+1. Timing comes only from the motion tokens in `01-theme.md` (`exit 180ms`, `enter 380ms`, `slide 480ms`, `reveal 800ms`, `stagger 55ms`, `distance 8px`). Never write raw numbers like `duration-200`, `0.3`, `delay-100`, `ease-in-out` in components.
+2. Asymmetric: entering is slower (`enter`), leaving is faster (`exit`). Never the reverse.
+3. Easing: enter = `power3.out`/`--ease-smooth-out`; exit = `power2.in`/`--ease-smooth-in`; moving panels in both directions = `power3.inOut`/`--ease-smooth-in-out`. No `linear`, no bounce/`back.out` (exception: none).
+4. Pick the tool: 
+   - **Simple state change** (color, border, bg, shadow, opacity, small translate/rotate on hover/focus/active/expanded) -> Tailwind + the `transition-ui` class. Nothing else.
+   - **Show/hide, sequences, stagger, scroll, slider, counters, SVG draw** -> GSAP via `lib/motion.js` helpers.
+5. Animate `transform` + `opacity` (`autoAlpha`) only. Panels hidden with `display:none` after exit completes.
+6. Every GSAP effect: `useGSAP`, `killTweensOf` before starting (prevents hover flicker), guard repeat-open with a `data-open` flag, honor `prefers-reduced-motion` (set final state, skip tween).
+7. Hover-in on a group/parent animates children with the same `stagger`; no custom per-component delays.
+8. Touch devices: no hover animations; use tap/focus equivalents.
 
-## Tailwind-only (no GSAP)
-- Buttons: `transition-colors duration-200`; primary hover darkens; `active:scale-[0.98]`.
-- Links/nav: `transition-colors`; underline grow optional (`after:scale-x-0 hover:after:scale-x-100 origin-left`).
-- Field boxes: `transition-[border-color,box-shadow]`.
-- Dropdown panels: `opacity-0 translate-y-2 invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible transition duration-200`.
-- Icon badges/feature items: `group-hover:-translate-y-1 transition-transform`; badge icon `group-hover:rotate-12`.
-- Tabs: bg/text color transition 200ms.
+## `lib/motion.js` (single GSAP source; durations read from CSS tokens so they never drift)
+```js
+import { gsap } from "@/lib/gsap";
 
-## GSAP specs
-**1. Navbar scroll state** (ScrollTrigger, `start: "top -80"`): add class state `scrolled`; animate `yPercent: -100 -> 0` (0.4s) while switching bg to `bg-ink` (set class, then `gsap.fromTo(nav,{yPercent:-100},{yPercent:0,duration:.4})`). Scrolling back to top reverts to transparent with no slide.
+const css = (name, fallback) => {
+  if (typeof window === "undefined") return fallback;
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v.endsWith("ms") ? parseFloat(v) / 1000 : parseFloat(v) || fallback;
+};
+export const getMotion = () => ({
+  exit: css("--motion-exit", 0.18), enter: css("--motion-enter", 0.38),
+  slide: css("--motion-slide", 0.48), reveal: css("--motion-reveal", 0.8),
+  stagger: css("--motion-stagger", 0.055), distance: css("--motion-distance", 8),
+});
+export const EASE = { out: "power3.out", in: "power2.in", inOut: "power3.inOut" };
+export const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-**2. Hero slider** (autoplay 5s, `gsap.timeline` per slide change):
-- Outgoing slide: `opacity 1 -> 0` (0.8s). Incoming: `opacity 0 -> 1` and image `scale 1.12 -> 1` (6s, `power1.out`, Ken Burns).
-- Text stagger on each slide (after 0.3s delay), `fromTo` `y:40, autoAlpha:0` -> `y:0, autoAlpha:1`, `stagger:0.12, duration:0.8`: order = award icon (scale 0.6->1, `back.out(1.7)`), script text, stars (each star `scale 0->1`, stagger 0.08), H1 (split into words, `stagger 0.06`), subtitle, dots.
-- Outgoing text: `autoAlpha 0, y:-20` (0.3s) before swap.
-- Dots: active dot `width/scale` via `scale 1.4` + bg-primary (0.3s). Click dot -> go to slide, reset autoplay timer.
+// Dropdown-style open (canonical). `items` = children to fade down in sequence.
+export function openPanel(panel, items = []) {
+  const m = getMotion(); gsap.killTweensOf([panel, items]);
+  if (reduced()) return gsap.set(panel, { display: "block", autoAlpha: 1, scaleY: 1, y: 0 });
+  gsap.set(panel, { display: "block", transformOrigin: "top center", scaleY: 0.12, y: -4, autoAlpha: 0 });
+  return gsap.timeline({ defaults: { ease: EASE.out } })
+    .to(panel, { scaleY: 1, y: 0, autoAlpha: 1, duration: m.enter })
+    .fromTo(items, { y: -m.distance, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: m.enter * 0.63, stagger: m.stagger }, m.enter * 0.3);
+}
+export function closePanel(panel, items = []) {
+  const m = getMotion(); gsap.killTweensOf([panel, items]);
+  if (reduced()) return gsap.set(panel, { display: "none", autoAlpha: 0 });
+  return gsap.to(panel, { scaleY: 0.12, y: -4, autoAlpha: 0, duration: m.exit, ease: EASE.in,
+    onComplete: () => gsap.set(panel, { display: "none" }) });
+}
+// Fade-up reveal for load/scroll. `trigger` optional ScrollTrigger config.
+export function reveal(targets, { trigger, from = {}, delay = 0 } = {}) {
+  const m = getMotion(); if (reduced()) return gsap.set(targets, { autoAlpha: 1, y: 0, x: 0 });
+  return gsap.fromTo(targets, { y: m.distance * 4, autoAlpha: 0, ...from },
+    { y: 0, x: 0, autoAlpha: 1, duration: m.reveal, ease: EASE.out, stagger: m.stagger * 2, delay,
+      scrollTrigger: trigger && { start: "top 85%", once: true, ...trigger } });
+}
+// Slide panel (drawer/search). dir: "left" | "top"
+export function slideIn(el, dir = "left") { /* xPercent/yPercent -100 -> 0, duration m.slide, EASE.out */ }
+export function slideOut(el, dir = "left") { /* back to -100, duration m.enter, EASE.inOut, then display none */ }
+```
+Components import these; they never define their own tweens for open/close/reveal. Extend this file when a new pattern appears, do not copy tween code.
 
-**3. Page load** (once): navbar `y:-30, autoAlpha:0 -> 0/1` (0.6s); booking card `y:60, autoAlpha:0 -> 0/1` (0.9s, delay 0.5); tabs stagger 0.08.
+## Applying the language (what each part does)
+| Part | Behavior |
+|---|---|
+| Nav links, buttons, icon buttons, field boxes, tabs, cards, footer links | `transition-ui` (slow fade in, quick fade out) + hover style from tokens |
+| Nav dropdowns, booking field popovers | `openPanel`/`closePanel` |
+| Mobile drawer | `slideIn(drawer,"left")` + backdrop fade (`enter`), items `stagger` after 0.3x `slide`; close = `slideOut` |
+| Search bar | `slideIn(bar,"top")`/`slideOut` |
+| Accordion (drawer submenu) | height 0->auto with `enter`/`exit`, icon swap `FiPlus`<->`FiMinus` crossfade with `transition-ui` |
+| Navbar scroll state | at scrollY>80 swap to `bg-ink` via `transition-ui`; slide-in `slide` once |
+| Page load | navbar then booking card then tabs: `reveal()` with staggered delay |
+| Hero slider | autoplay 5s (pause on hover). Slide crossfade `reveal`-tier; image scale 1.12->1 over a long ease-out (6s, the one allowed slow tween); text elements `reveal()` stagger in order: award, script, stars, H1 (word split), subtitle, dots. Outgoing text uses `exit` |
+| Booking tab switch | fields `reveal()` short (distance 8px, `enter`) |
+| Promo banners, feature card, section heading | `reveal()` on scroll; ellipse `strokeDashoffset` draw using `reveal` duration, ease `power2.inOut`; price count-up with `reveal` duration; floating loops (`y:-10`, yoyo, `sine.inOut`) allowed only as ambient decoration, never on interactive elements |
+| Feature icon badge | `group-hover:-translate-y-1`, icon `group-hover:rotate-12` with `transition-ui` |
+| CursorFollower (desktop, `(hover:hover)`) | `gsap.quickTo` x/y with `enter` duration; scale 1.8 over links |
+| BackToTop | show/hide via `transition-ui` (opacity/translate/scale); ring via scroll progress (no tween) |
 
-**4. Booking tab switch:** fields container `autoAlpha 0, y:10 -> 1,0` (0.3s), `stagger:0.06`.
-
-**5. Promo banners** (ScrollTrigger `start:"top 85%"`, once): banner `y:50, autoAlpha:0 -> 0/1` (0.8s), stagger 0.2 (A then B). Inner: text children stagger 0.08 `x:-30 -> 0`; phone image `x:60, rotate:4 -> 0,0` (1s). Then looped float on image: `y:-10`, `yoyo:true, repeat:-1, duration:2.5, ease:"sine.inOut"`. Price number: count-up from 0 on enter (`snap`, 1.2s). Banner B badge: `scale 0 -> 1 back.out(2)`, then slow `rotate: 6/-6` yoyo.
-
-**6. Feature card** (ScrollTrigger `start:"top 80%"`): heading lines `y:30 -> 0` stagger 0.12; ellipse SVG path draw via `strokeDasharray = length`, `strokeDashoffset: length -> 0` (1s, `power2.inOut`, delay 0.4); feature items `y:40, autoAlpha:0 -> 0/1`, stagger 0.15; icon badges `scale 0 -> 1 back.out(2)`.
-
-**7. Section heading:** H2 + sub `y:30 -> 0` stagger 0.12 on scroll enter.
-
-**8. Mobile drawer** (timeline, reversible):
-- Open: backdrop `autoAlpha 0->1` (0.25s); panel `xPercent -100 -> 0` (0.45s `power3.out`); menu items `x:-20, autoAlpha:0 -> 0/1` stagger 0.05 (start at 0.2s); bottom block fades in last.
-- Close: `tl.reverse()` (speed 1.4x).
-- Accordion: animate submenu `height: 0 -> auto` (0.3s) and icon swap `FiPlus`<->`FiMinus` with `rotate 90 -> 0`.
-
-**9. CursorFollower** (desktop only): `gsap.quickTo(dot,"x",{duration:0.4,ease:"power3"})` and `"y"`; on hover of `a, button, [data-cursor]` -> `scale 1.8, opacity .6`.
-
-**10. BackToTop:** ring `strokeDashoffset` bound to scroll progress via ScrollTrigger `onUpdate` (`1 - self.progress`); show/hide with `autoAlpha` + `scale 0.8 -> 1` after 300px; click `gsap.to(window,{scrollTo:0,duration:1,ease:"power2.inOut"})` (needs `ScrollToPlugin`) or native smooth scroll.
-
-**11. Search overlay (optional):** full-width bar slides `yPercent -100 -> 0` under navbar (0.35s), input autofocus.
-
-## Perf & safety
-- `will-change: transform` only on actively animating elements; remove after.
-- `gsap.matchMedia()` to run cursor/hover-heavy effects only at `(min-width:1024px)` and `(hover:hover)`.
-- Kill all triggers/timelines on unmount. Never animate on every scroll event manually.
+## Do / Don't
+- DO reuse helpers; DO set `data-open`/`aria-expanded` and let `transition-ui` react.
+- DON'T mix: a hover must not use GSAP, a menu open must not use CSS keyframes.
+- DON'T add `delay-*` for decoration; sequencing is `stagger` only.
+- DON'T animate layout props (`width/height/top/left`); only exception is accordion height.
+- `will-change: transform` only on actively animating elements. `gsap.matchMedia()` for desktop-only effects. Kill triggers on unmount.

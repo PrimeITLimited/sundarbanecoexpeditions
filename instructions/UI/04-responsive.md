@@ -1,10 +1,10 @@
 # 04 Responsiveness
 
-Mobile-first. Breakpoints (Tailwind defaults): `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`. Mobile design target 320-430px; desktop target 1280-1920px. Primary switch point = `lg`.
+Mobile-first. Breakpoints (Tailwind defaults): `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`. Mobile design target 320-430px; desktop target 1280-1920px. Layout switch point = `lg`; **navbar switch point = `xl`** (inline menu from 1280px, drawer below).
 
 | Component | Mobile (<lg) | Desktop (lg+) |
 |---|---|---|
-| Navbar | Logo + search circle + hamburger button; transparent over hero | Logo + 6 links + help/phone + search + Login; same transparent -> dark-on-scroll |
+| Navbar (switch at `xl`) | Logo + search circle + hamburger; transparent over hero | Logo + 6 links + help icon (phone text from `2xl`) + search + Login; transparent -> `bg-ink` on scroll |
 | Menu | Left drawer `w-[68%]`, accordion `+/-`, phone + Login at bottom | Inline links with hover dropdowns |
 | Hero height | 640px (md 720px) | 780px |
 | Hero text | Script 16px, H1 32px (2 lines, `max-w-[300px]`), sub 14px, top padding ~150px | Script 30px, H1 64px (1 line), sub 18px, top padding ~200px |
@@ -27,3 +27,6 @@ Mobile-first. Breakpoints (Tailwind defaults): `sm 640`, `md 768`, `lg 1024`, `x
 - Drawer open: lock body scroll (`overflow-hidden` on `<body>`), trap focus, restore focus on close. Close on route change.
 - Use `dvh` for full-height drawer, never `vh`.
 - Safe areas: `pb-[env(safe-area-inset-bottom)]` on drawer and back-to-top.
+
+- Responsive visibility toggles (`hidden xl:flex`) must not duplicate content: render shared components once per slot with props, and drive lists from `data/`.
+- Transitions/animations never differ by breakpoint except hover effects being disabled on touch; timing tokens stay identical.

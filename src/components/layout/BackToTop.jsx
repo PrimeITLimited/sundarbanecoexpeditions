@@ -30,7 +30,7 @@ export default function BackToTop() {
       type="button"
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-4 right-4 z-[80] grid h-11 w-11 place-items-center rounded-full bg-surface text-primary shadow-card transition-all duration-300 focus-visible:ring-2 focus-visible:ring-primary md:bottom-6 md:right-6 ${visible ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-2 scale-90 opacity-0"}`}
+      className={`fixed bottom-4 right-4 z-[80] grid h-11 w-11 place-items-center rounded-full bg-surface text-primary shadow-card transition-ui focus-visible:ring-2 focus-visible:ring-primary md:bottom-6 md:right-6 ${visible ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-2 scale-90 opacity-0"}`}
     >
       <svg
         aria-hidden="true"

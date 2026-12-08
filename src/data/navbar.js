@@ -43,8 +43,8 @@ export const navbarData = {
   ],
   help: {
     label: "Need Help?",
-    phone: "+91 345 533 865",
-    href: "tel:+91345533865",
+    phone: "+880 1711 533 865",
+    href: "tel:+8801711533865",
   },
   login: {
     label: "Login",

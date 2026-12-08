@@ -13,6 +13,8 @@ import {
 import { FiPhone } from "react-icons/fi";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
+import { closePanel, getMotion, openPanel, reduced } from "@/lib/motion";
+import { circleBtn, navPill, primaryButton } from "@/lib/ui";
 import { navbarData } from "@/data/navbar";
 import MobileDrawer from "./MobileDrawer";
 import { usePathname } from "next/navigation";
@@ -31,8 +33,9 @@ export default function Navbar() {
 
   useGSAP(() => {
     registerGsapPlugins();
+    const m = getMotion();
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (reduced()) {
       gsap.set(navRef.current, { clearProps: "transform,opacity" });
       return;
     }
@@ -40,7 +43,7 @@ export default function Navbar() {
     gsap.fromTo(
       navRef.current,
       { y: -30, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" },
+      { y: 0, autoAlpha: 1, duration: m.navbarLoad, ease: "power3.out" },
     );
 
     const trigger = ScrollTrigger.create({
@@ -51,7 +54,7 @@ export default function Navbar() {
         gsap.fromTo(
           navRef.current,
           { yPercent: -100 },
-          { yPercent: 0, duration: 0.4, ease: "power3.out" },
+          { yPercent: 0, duration: m.navbarScroll, ease: "power3.out" },
         );
       },
       onLeaveBack: () => setScrolled(false),
@@ -80,8 +83,9 @@ export default function Navbar() {
 
   useGSAP(() => {
     if (!searchRef.current) return;
+    const m = getMotion();
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (reduced()) {
       gsap.set(searchRef.current, {
         autoAlpha: searchOpen ? 1 : 0,
         yPercent: searchOpen ? 0 : -100,
@@ -93,13 +97,18 @@ export default function Navbar() {
       gsap.fromTo(
         searchRef.current,
         { yPercent: -100, autoAlpha: 0 },
-        { yPercent: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" },
+        {
+          yPercent: 0,
+          autoAlpha: 1,
+          duration: m.searchEnter,
+          ease: "power3.out",
+        },
       );
     } else {
       gsap.to(searchRef.current, {
         yPercent: -100,
         autoAlpha: 0,
-        duration: 0.25,
+        duration: m.searchExit,
         ease: "power3.out",
       });
     }
@@ -107,64 +116,12 @@ export default function Navbar() {
 
   const openDropdownPanel = useCallback((wrapper) => {
     const panel = wrapper.querySelector("[data-navbar-dropdown]");
-    if (!panel) return;
-
-    // FIX: if the panel is already open, do nothing. Without this, the
-    // focus event fired by clicking a link re-ran the opening animation,
-    // collapsing and hiding the panel mid-click.
-    if (panel.dataset.open === "true") return;
-    panel.dataset.open = "true";
-
-    gsap.killTweensOf(panel);
-    gsap.killTweensOf(panel.querySelectorAll("[role='menuitem']"));
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(panel, { display: "block", autoAlpha: 1, scaleY: 1, y: 0 });
-      return;
-    }
-
-    gsap.set(panel, {
-      display: "block",
-      transformOrigin: "top center",
-      scaleY: 0.12,
-      y: -4,
-      autoAlpha: 0,
-    });
-
-    gsap
-      .timeline({ defaults: { ease: "power3.out" } })
-      .to(panel, { scaleY: 1, y: 0, autoAlpha: 1, duration: 0.38 })
-      .fromTo(
-        panel.querySelectorAll("[role='menuitem']"),
-        { y: -8, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.24, stagger: 0.055 },
-        0.12,
-      );
+    openPanel(panel, panel?.querySelectorAll("[role='menuitem']"));
   }, []);
 
   const closeDropdownPanel = useCallback((wrapper) => {
     const panel = wrapper.querySelector("[data-navbar-dropdown]");
-    if (!panel) return;
-
-    // FIX: mark as closed so the next hover/focus can open it again.
-    panel.dataset.open = "false";
-
-    gsap.killTweensOf(panel);
-    gsap.killTweensOf(panel.querySelectorAll("[role='menuitem']"));
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(panel, { display: "none", autoAlpha: 0, scaleY: 0 });
-      return;
-    }
-
-    gsap.to(panel, {
-      scaleY: 0.12,
-      y: -4,
-      autoAlpha: 0,
-      duration: 0.18,
-      ease: "power2.in",
-      onComplete: () => gsap.set(panel, { display: "none" }),
-    });
+    closePanel(panel, panel?.querySelectorAll("[role='menuitem']"));
   }, []);
 
   useGSAP(() => {
@@ -181,17 +138,17 @@ export default function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-50 h-17.5 border-b text-white transition-[background-color,border-color,box-shadow] duration-300 lg:h-21.5 ${
+        className={`fixed inset-x-0 top-0 z-50 h-17.5 border-b text-on-dark transition-ui lg:h-21.5 ${
           scrolled
             ? "border-transparent bg-ink shadow-soft"
-            : "border-white/20 bg-transparent"
+            : "border-on-dark/20 bg-transparent"
         }`}
       >
         <div className="container-wide flex h-full items-center justify-between">
           <Link
             href={navbarData.logo.href}
             aria-label={`${navbarData.logo.name} ${navbarData.logo.tagline} home`}
-            className="flex min-h-10 items-center gap-2 text-white focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex min-h-10 items-center gap-2 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
           >
             <FaPassport
               className="h-8 w-8 shrink-0 lg:h-10 lg:w-10"
@@ -241,11 +198,7 @@ export default function Navbar() {
                       <button
                         type="button"
                         aria-haspopup="menu"
-                        className={`flex min-h-8 items-center gap-1 rounded-pill px-3 text-[15px] font-semibold transition-colors duration-200 hover:border hover:border-dashed hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:border focus-visible:border-dashed focus-visible:border-white/40 focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary ${
-                          isActive || item.active
-                            ? "border border-dashed border-white/40 bg-white/10 text-white"
-                            : "border border-transparent"
-                        }`}
+                        className={navPill(isActive || item.active)}
                       >
                         {item.label}
                         <FaCaretDown
@@ -256,7 +209,7 @@ export default function Navbar() {
                       <div
                         ref={dropdownRef}
                         role="menu"
-                        className={`absolute left-0 top-full z-10 hidden min-w-55 translate-y-2 pt-4.5 opacity-0`}
+                        className={`absolute left-0 top-full z-10 hidden min-w-55 translate-y-2 pt-5 opacity-0`}
                         data-navbar-dropdown
                         data-dropdown-label={item.label}
                       >
@@ -266,7 +219,7 @@ export default function Navbar() {
                               key={child.label}
                               href={child.href}
                               role="menuitem"
-                              className="block px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-cream hover:text-primary focus-visible:bg-cream focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                              className="block px-4 py-2 text-sm font-medium text-ink transition-ui hover:bg-cream hover:text-primary focus-visible:bg-cream focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                             >
                               {child.label}
                             </Link>
@@ -277,11 +230,7 @@ export default function Navbar() {
                   ) : (
                     <Link
                       href={item.href}
-                      className={`flex min-h-8 items-center rounded-pill px-3 text-[15px] font-semibold transition-colors duration-200 hover:border hover:border-dashed hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:border focus-visible:border-dashed focus-visible:border-white/40 focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary ${
-                        isActive || item.active
-                          ? "border border-dashed border-white/40 bg-white/10 text-white"
-                          : "border border-transparent"
-                      }`}
+                      className={navPill(isActive || item.active)}
                     >
                       {item.label}
                     </Link>
@@ -294,9 +243,9 @@ export default function Navbar() {
           <div className="hidden h-full items-center gap-2 xl:flex 2xl:gap-5">
             <a
               href={navbarData.help.href}
-              className="flex min-h-11 items-center gap-3 text-white focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex min-h-11 items-center gap-3 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/60">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:text-primary">
                 <FiPhone className="text-lg" aria-hidden="true" />
               </span>
               <span className="hidden flex-col leading-tight 2xl:flex">
@@ -312,7 +261,7 @@ export default function Navbar() {
               aria-label="Open search"
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((value) => !value)}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/60 text-white transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+              className={circleBtn()}
             >
               {searchOpen ? (
                 <FaTimes aria-hidden="true" />
@@ -323,7 +272,7 @@ export default function Navbar() {
 
             <Link
               href={navbarData.login.href}
-              className="flex h-11 items-center gap-2 rounded-field bg-primary px-3 2xl:px-5 font-semibold text-white transition-colors hover:bg-primary-dark active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary"
+              className={`${primaryButton} flex h-11 items-center gap-2 rounded-field px-3 2xl:px-5 font-semibold active:scale-[0.98]`}
             >
               <FaUser className="text-[14px]" aria-hidden="true" />
               {navbarData.login.label}
@@ -336,7 +285,7 @@ export default function Navbar() {
               aria-label="Open search"
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((value) => !value)}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/50 text-white transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+              className={circleBtn({ border: "border-on-dark/50" })}
             >
               {searchOpen ? (
                 <FaTimes aria-hidden="true" />
@@ -349,7 +298,7 @@ export default function Navbar() {
               aria-label="Open menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-white/50 text-white transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+              className={circleBtn({ border: "border-on-dark/50" })}
             >
               <HiOutlineMenuAlt3 className="text-xl" aria-hidden="true" />
             </button>

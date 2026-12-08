@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { FiMinus, FiPlus, FiPhone, FiX } from "react-icons/fi";
 import { FaPassport, FaUser } from "react-icons/fa";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { getMotion, reduced } from "@/lib/motion";
+import { primaryButton } from "@/lib/ui";
 import { navbarData } from "@/data/navbar";
 
 export default function MobileDrawer({ open, onClose }) {
@@ -19,9 +21,8 @@ export default function MobileDrawer({ open, onClose }) {
 
   useGSAP(() => {
     registerGsapPlugins();
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const m = getMotion();
+    const reducedMotion = reduced();
 
     gsap.killTweensOf([backdropRef.current, drawerRef.current]);
 
@@ -40,19 +41,32 @@ export default function MobileDrawer({ open, onClose }) {
       if (!reducedMotion) {
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
-          .to(backdropRef.current, { autoAlpha: 1, duration: 0.22 }, 0)
-          .to(drawerRef.current, { xPercent: 0, duration: 0.48 }, 0.08)
+          .to(
+            backdropRef.current,
+            { autoAlpha: 1, duration: m.drawerBackdropEnter },
+            0,
+          )
+          .to(
+            drawerRef.current,
+            { xPercent: 0, duration: m.slide },
+            m.drawerSlideOffset,
+          )
           .fromTo(
             ".drawer-menu-item",
             { x: -18, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.32, stagger: 0.045 },
-            0.22,
+            {
+              x: 0,
+              autoAlpha: 1,
+              duration: m.drawerMenuEnter,
+              stagger: m.drawerMenuStagger,
+            },
+            m.drawerMenuOffset,
           )
           .fromTo(
             ".drawer-bottom",
             { x: -14, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.28 },
-            0.42,
+            { x: 0, autoAlpha: 1, duration: m.drawerBottomEnter },
+            m.drawerBottomOffset,
           );
       }
 
@@ -69,8 +83,12 @@ export default function MobileDrawer({ open, onClose }) {
       } else {
         gsap
           .timeline({ defaults: { ease: "power3.inOut" } })
-          .to(drawerRef.current, { xPercent: -100, duration: 0.38 }, 0)
-          .to(backdropRef.current, { autoAlpha: 0, duration: 0.24 }, 0.08)
+          .to(drawerRef.current, { xPercent: -100, duration: m.drawerClose }, 0)
+          .to(
+            backdropRef.current,
+            { autoAlpha: 0, duration: m.drawerBackdropExit },
+            0.08,
+          )
           .set([backdropRef.current, drawerRef.current], {
             display: "none",
             autoAlpha: 0,
@@ -113,7 +131,7 @@ export default function MobileDrawer({ open, onClose }) {
         type="button"
         aria-label="Close navigation menu"
         onClick={onClose}
-        className="fixed inset-0 z-60 hidden bg-black/30"
+        className="fixed inset-0 z-60 hidden bg-scrim/30"
         tabIndex={open ? 0 : -1}
       />
 
@@ -146,7 +164,7 @@ export default function MobileDrawer({ open, onClose }) {
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
           >
             <FiX className="text-xl" aria-hidden="true" />
           </button>
@@ -171,7 +189,7 @@ export default function MobileDrawer({ open, onClose }) {
                       type="button"
                       aria-expanded={isExpanded}
                       onClick={() => toggleSection(item.label)}
-                      className={`flex min-h-10 w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[15px] font-medium transition-colors ${isActive ? "border border-dashed border-primary/40 bg-primary/10 text-primary" : "border border-transparent text-ink"} hover:border hover:border-dashed hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary`}
+                      className={`flex min-h-10 w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[15px] font-medium transition-ui ${isActive ? "border border-dashed border-primary/40 bg-primary/10 text-primary" : "border border-transparent text-ink"} hover:border hover:border-dashed hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary`}
                     >
                       {item.label}
                       {isExpanded ? (
@@ -181,7 +199,7 @@ export default function MobileDrawer({ open, onClose }) {
                       )}
                     </button>
                     <div
-                      className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ${isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                      className={`grid overflow-hidden transition-[grid-template-rows] ${isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                     >
                       <div className="min-h-0">
                         {item.children.map((child) => (
@@ -201,7 +219,7 @@ export default function MobileDrawer({ open, onClose }) {
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className={`block min-h-10 rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors ${isActive ? "border border-dashed border-primary/40 bg-primary/10 text-primary" : "border border-transparent text-ink"} hover:border hover:border-dashed hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary`}
+                    className={`block min-h-10 rounded-lg px-3 py-2.5 text-[15px] font-medium transition-ui ${isActive ? "border border-dashed border-primary/40 bg-primary/10 text-primary" : "border border-transparent text-ink"} hover:border hover:border-dashed hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary`}
                   >
                     {item.label}
                   </Link>
@@ -229,7 +247,7 @@ export default function MobileDrawer({ open, onClose }) {
 
           <a
             href={navbarData.login.href}
-            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-field bg-primary font-semibold text-white transition-colors hover:bg-primary-dark active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary"
+            className={`${primaryButton} mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-field font-semibold active:scale-[0.98]`}
           >
             <FaUser className="text-sm" aria-hidden="true" />
             {navbarData.login.label}
