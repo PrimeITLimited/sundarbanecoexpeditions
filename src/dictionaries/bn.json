@@ -1,0 +1,54 @@
+{
+  "navbar": {
+    "logo": {
+      "name": "GoFly",
+      "tagline": "Travel.co"
+    },
+    "menu": [
+      { "label": "হোম", "href": "/" },
+      {
+        "label": "গন্তব্য",
+        "href": "/destinations",
+        "children": [
+          { "label": "জনপ্রিয় স্থান", "href": "/destinations" },
+          { "label": "আমাদের গন্তব্য", "href": "/destinations" }
+        ]
+      },
+      {
+        "label": "ভ্রমণ প্যাকেজ",
+        "href": "/packages",
+        "children": [
+          { "label": "ভ্রমণ প্যাকেজ স্টাইল ০১", "href": "/packages" },
+          { "label": "ভ্রমণ প্যাকেজ স্টাইল ০২", "href": "/packages" },
+          { "label": "প্যাকেজের বিবরণ", "href": "/packages" }
+        ]
+      },
+      {
+        "label": "ভিসা",
+        "href": "/visa",
+        "children": [
+          { "label": "ভিসা সেবা", "href": "/visa" },
+          { "label": "ভিসা সহায়তা", "href": "/visa" }
+        ]
+      },
+      {
+        "label": "পেজসমূহ",
+        "href": "/pages",
+        "children": [
+          { "label": "আমাদের সম্পর্কে", "href": "/about" },
+          { "label": "আমাদের সেবা", "href": "/services" }
+        ]
+      },
+      { "label": "যোগাযোগ", "href": "/contact" }
+    ],
+    "help": {
+      "label": "সাহায্য প্রয়োজন?",
+      "phone": "+880 1711 533 865",
+      "href": "tel:+8801711533865"
+    },
+    "login": {
+      "label": "লগইন",
+      "href": "/login"
+    }
+  }
+}

@@ -15,11 +15,10 @@ import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
 import { closePanel, getMotion, openPanel, reduced } from "@/lib/motion";
 import { circleBtn, navPill, primaryButton } from "@/lib/ui";
-import { navbarData } from "@/data/navbar";
 import MobileDrawer from "./MobileDrawer";
 import { usePathname } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ navbarData }) {
   const pathname = usePathname();
   const navRef = useRef(null);
   const searchRef = useRef(null);
@@ -332,7 +331,11 @@ export default function Navbar() {
         </div>
       </header>
 
-      <MobileDrawer open={drawerOpen} onClose={closeDrawer} />
+      <MobileDrawer
+        open={drawerOpen}
+        onClose={closeDrawer}
+        navbarData={navbarData}
+      />
     </>
   );
 }

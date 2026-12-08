@@ -1,6 +1,5 @@
-import Navbar from "@/components/layout/Navbar";
-import { Anton, Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
+import { Anton, Playfair_Display, Poppins } from "next/font/google";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -36,10 +35,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${poppins.variable} ${playfair.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Navbar />
-        {children}
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

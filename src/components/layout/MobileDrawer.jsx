@@ -9,9 +9,8 @@ import { FaPassport, FaUser } from "react-icons/fa";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { getMotion, reduced } from "@/lib/motion";
 import { primaryButton } from "@/lib/ui";
-import { navbarData } from "@/data/navbar";
 
-export default function MobileDrawer({ open, onClose }) {
+export default function MobileDrawer({ open, onClose, navbarData }) {
   const pathname = usePathname();
   const backdropRef = useRef(null);
   const drawerRef = useRef(null);
