@@ -62,6 +62,7 @@
   --motion-drawer-bottom-offset: 420ms;
   --motion-drawer-backdrop-exit-offset: 80ms;
   --motion-drawer-close: 380ms;
+  --motion-hero-slide: 6500ms;
 }
 
 @layer base {
@@ -121,6 +122,12 @@
   .transition-ui[data-active="true"] {
     transition-duration: var(--motion-enter);
     transition-timing-function: var(--ease-smooth-out);
+  }
+
+    .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-muted) 45%, transparent)
+      transparent;
   }
 
   .bg-topo {

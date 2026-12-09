@@ -32,6 +32,7 @@ export const getMotion = () => ({
   drawerBottomOffset: css("--motion-drawer-bottom-offset", 0.42),
   drawerBackdropExitOffset: css("--motion-drawer-backdrop-exit-offset", 0.08),
   drawerClose: css("--motion-drawer-close", 0.38),
+  heroSlide: css("--motion-hero-slide", 6.5),
 });
 
 export const EASE = {

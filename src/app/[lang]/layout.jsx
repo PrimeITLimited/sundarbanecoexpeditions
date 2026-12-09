@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) return {};
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   return {
     metadataBase: new URL(siteUrl),
     alternates: {

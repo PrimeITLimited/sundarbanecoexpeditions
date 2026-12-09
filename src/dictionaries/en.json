@@ -50,5 +50,65 @@
       "label": "Login",
       "href": "/login"
     }
+  },
+  "hero": {
+    "award": "The World Travel Award",
+    "starsLabel": "Rated 5 out of 5 stars",
+    "slidesLabel": "Hero slides",
+    "slideLabel": "Show slide {n}",
+    "slides": [
+      {
+        "title": "We're ALL-in-one Travel Agency",
+        "subtitle": "A world-famous geothermal spa with milky blue waters rich in minerals."
+      },
+      {
+        "title": "Discover The Wild Beauty",
+        "subtitle": "Explore untamed mangroves, serene rivers and unforgettable landscapes."
+      },
+      {
+        "title": "Luxury Travel, Tailored for You",
+        "subtitle": "Explore the world with care, enriched by culture and confidence."
+      }
+    ],
+    "booking": {
+      "tabsLabel": "Search by",
+      "tabs": {
+        "tours": "Tours",
+        "hotels": "Hotels",
+        "visa": "Visa",
+        "experience": "Experience"
+      },
+      "select": "Select",
+      "destination": "Destination",
+      "destinationSearch": "Type Your Destination",
+      "destinationEmpty": "No destination found",
+      "tourBadge": "Tour",
+      "date": "Date",
+      "datePicker": "Choose a date",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "typeLabel": "Tour Types",
+      "search": "Search",
+      "custom": "Can't find what you're looking for? create your",
+      "customLink": "Custom Itinerary",
+      "destinations": {
+        "saudi-arabia": "Saudi Arabia",
+        "united-states": "United States",
+        "arab-emirates": "Arab Emirates",
+        "tokyo-japan": "Tokyo, Japan",
+        "paris-france": "Paris, France",
+        "sundarban": "Sundarban, Bangladesh",
+        "maldives": "Maldives",
+        "bali-indonesia": "Bali, Indonesia"
+      },
+      "tourTypes": {
+        "adventure": "Adventure",
+        "family": "Family Tour",
+        "cruise": "Cruise",
+        "wildlife": "Wildlife",
+        "honeymoon": "Honeymoon",
+        "cultural": "Cultural"
+      }
+    }
   }
 }

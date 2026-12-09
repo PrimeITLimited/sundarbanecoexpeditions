@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { isSupportedLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { Suspense } from "react";
+import HeroSlider from "@/components/home/HeroSlider";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -17,10 +19,13 @@ export async function generateMetadata({ params }) {
 async function LocaleHomeContent({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) notFound();
-  const language = lang === "bn" ? "Bangla" : "English";
+
+  const dictionary = await getDictionary(lang);
+  if (!dictionary) notFound();
+
   return (
-    <main className="min-h-screen pt-32 text-center text-3xl font-bold">
-      Hello from {language} Home
+    <main>
+      <HeroSlider content={dictionary.hero} lang={lang} />
     </main>
   );
 }
@@ -29,9 +34,7 @@ export default function LocaleHome({ params }) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen pt-32 text-center text-3xl font-bold">
-          Loading...
-        </main>
+        <main className="min-h-screen bg-ink" aria-label="Loading home page" />
       }
     >
       <LocaleHomeContent params={params} />
