@@ -190,5 +190,41 @@
         { "label": "Visa", "value": 20 }
       ]
     }
+  },
+  "journey": {
+    "title": "Sundarban journeys, planned end to end",
+    "pills": [
+      "River cruises",
+      "Mangrove treks",
+      "Wildlife spotting",
+      "Local guides",
+      "Stays and meals",
+      "Visa support"
+    ],
+    "images": {
+      "guide": {
+        "alt": "A friendly local guide on a river boat in the Sundarban"
+      },
+      "scenery": {
+        "alt": "A traditional boat moving through the Sundarban waterways"
+      }
+    },
+    "guide": {
+      "name": "Rahim Uddin",
+      "role": "Our lead river guide",
+      "rating": 5,
+      "slots": "Only {count} seats left this month",
+      "slotsLeft": 15,
+      "progress": 40
+    },
+    "quote": "Small groups, local guides and unhurried days on the water.",
+    "button": "Book now",
+    "card": {
+      "stats": [
+        { "label": "Guests hosted this year", "value": 1800, "unit": "guests" },
+        { "label": "Tour packages", "value": 24, "unit": "tours" }
+      ],
+      "tracking": { "label": "Season booked", "value": 40 }
+    }
   }
 }

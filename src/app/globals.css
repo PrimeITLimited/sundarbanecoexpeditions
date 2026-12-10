@@ -372,6 +372,20 @@
   .intro-book-button:active {
     transform: scale(0.98);
   }
+
+  .bg-hatch-soft {
+    --hatch: color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      var(--hatch) 0 12.5%,
+      transparent 12.5% 50%,
+      var(--hatch) 50% 62.5%,
+      transparent 62.5% 100%
+    );
+    background-size: 7px 7px;
+    animation: hatch-drift 2.4s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

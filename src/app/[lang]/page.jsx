@@ -4,6 +4,7 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { Suspense } from "react";
 import HeroSlider from "@/components/home/HeroSlider";
 import IntroSection from "@/components/home/IntroSection";
+import JourneySection from "@/components/home/JourneySection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -31,6 +32,7 @@ async function LocaleHomeContent({ params }) {
         <HeroSlider content={dictionary.hero} lang={lang} />
       </div>
       <IntroSection content={dictionary.intro} lang={lang} />
+      <JourneySection content={dictionary.journey} lang={lang} />
     </main>
   );
 }
