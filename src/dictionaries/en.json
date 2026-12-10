@@ -210,7 +210,7 @@
       }
     },
     "guide": {
-      "name": "Rahim Uddin",
+      "name": "Joydeep Bhattacharya",
       "role": "Our lead river guide",
       "rating": 5,
       "slots": "Only {count} seats left this month",
@@ -226,5 +226,104 @@
       ],
       "tracking": { "label": "Season booked", "value": 40 }
     }
+  },
+  "packages": {
+    "title": "Packages crafted around the rhythm of the river.",
+    "filterLabel": "Filter",
+    "filters": [
+      { "id": "all", "label": "All" },
+      { "id": "sundarban", "label": "Sundarban" },
+      { "id": "river", "label": "River cruise" },
+      { "id": "wildlife", "label": "Wildlife" },
+      { "id": "beach", "label": "Beach" },
+      { "id": "international", "label": "International" }
+    ],
+    "searchLabel": "Search packages",
+    "searchPlaceholder": "Search packages…",
+    "ratingLabel": "Traveller rating",
+    "badge": "{percent}% OFF",
+    "cta": "Book now",
+    "currency": "৳",
+    "prev": "Previous package",
+    "next": "Next package",
+    "show": "Show",
+    "empty": {
+      "text": "No packages match your search.",
+      "reset": "Clear filters"
+    },
+    "items": [
+      {
+        "id": "classic",
+        "category": "sundarban",
+        "name": "Sundarban Classic",
+        "description": "Three days of river cruising, mangrove walks and wildlife spotting with local guides.",
+        "price": 9500,
+        "discount": 20,
+        "rating": 5
+      },
+      {
+        "id": "trail",
+        "category": "sundarban",
+        "name": "Royal Bengal Trail",
+        "description": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings.",
+        "price": 11500,
+        "discount": 0,
+        "rating": 4.9
+      },
+      {
+        "id": "sunrise",
+        "category": "river",
+        "name": "Sunrise River Cruise",
+        "description": "A slow morning on the water with breakfast aboard and golden light over the mangroves.",
+        "price": 4500,
+        "discount": 0,
+        "rating": 5
+      },
+      {
+        "id": "houseboat",
+        "category": "river",
+        "name": "Houseboat Weekend",
+        "description": "Sleep on the river, wake up to birdsong and drift between channels at your own pace.",
+        "price": 14000,
+        "discount": 15,
+        "rating": 4.8
+      },
+      {
+        "id": "photo",
+        "category": "wildlife",
+        "name": "Wildlife Photography Tour",
+        "description": "Small groups, early starts and experienced spotters, built for patient photographers.",
+        "price": 13500,
+        "discount": 0,
+        "rating": 5
+      },
+      {
+        "id": "birds",
+        "category": "wildlife",
+        "name": "Birdwatch Retreat",
+        "description": "Two days tracking kingfishers, eagles and migratory birds along tidal creeks.",
+        "price": 8500,
+        "discount": 10,
+        "rating": 4.9
+      },
+      {
+        "id": "coxs",
+        "category": "beach",
+        "name": "Cox's Bazar Escape",
+        "description": "A long beach, fresh seafood and easy days by the sea, with transfers included.",
+        "price": 12000,
+        "discount": 0,
+        "rating": 4.8
+      },
+      {
+        "id": "bangkok",
+        "category": "international",
+        "name": "Bangkok City Break",
+        "description": "Flights, stay and visa support in one package for a short city holiday abroad.",
+        "price": 45000,
+        "discount": 0,
+        "rating": 5
+      }
+    ]
   }
 }

@@ -142,6 +142,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
               <Link
                 key={option.code}
                 href={switchLocale(option.code)}
+                scroll={false}
                 role="menuitem"
                 aria-current={active ? "true" : undefined}
                 onClick={() => {

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import HeroSlider from "@/components/home/HeroSlider";
 import IntroSection from "@/components/home/IntroSection";
 import JourneySection from "@/components/home/JourneySection";
+import PackagesSection from "@/components/home/PackagesSection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -28,11 +29,10 @@ async function LocaleHomeContent({ params }) {
 
   return (
     <main>
-      <div className="min-h-screen">
-        <HeroSlider content={dictionary.hero} lang={lang} />
-      </div>
+      <HeroSlider content={dictionary.hero} lang={lang} />
       <IntroSection content={dictionary.intro} lang={lang} />
       <JourneySection content={dictionary.journey} lang={lang} />
+      <PackagesSection content={dictionary.packages} lang={lang} />
     </main>
   );
 }

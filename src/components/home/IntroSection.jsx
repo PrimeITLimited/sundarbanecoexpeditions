@@ -528,8 +528,18 @@ export default function IntroSection({ content, lang }) {
               </p>
               <div data-side-button>
                 <Link href={href} className={secondaryButton}>
-                  <span>{content.cta.button}</span>
-                  <span className={secondaryButtonChip}>
+                  <span className="secondary-button__label">
+                    <span className="secondary-button__text secondary-button__text--out">
+                      {content.cta.button}
+                    </span>
+                    <span
+                      className="secondary-button__text secondary-button__text--in"
+                      aria-hidden="true"
+                    >
+                      {content.cta.button}
+                    </span>
+                  </span>
+                  <span className={secondaryButtonChip} aria-hidden="true">
                     <ArrowIcon className="secondary-button__arrow secondary-button__arrow--out" />
                     <ArrowIcon className="secondary-button__arrow secondary-button__arrow--in" />
                   </span>

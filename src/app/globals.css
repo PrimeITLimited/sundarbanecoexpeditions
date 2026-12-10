@@ -150,14 +150,20 @@
     }
   }
 
-  /* Secondary button: dark, primary color sweeps in left to right on hover */
+  /* Reusable Book Now / CTA: text and chip swap in opposite directions */
   .secondary-button {
     position: relative;
     isolation: isolate;
+    min-height: 3.5rem;
+    justify-content: center;
     overflow: hidden;
     background: var(--color-ink);
     color: var(--color-on-dark);
-    transition: color var(--motion-exit) var(--ease-smooth-in);
+    padding: 0.5rem 1.25rem 0.5rem 4.5rem;
+    transition:
+      color var(--motion-enter) var(--ease-smooth-out),
+      padding var(--motion-slide) var(--ease-smooth-out);
+    --button-motion: 620ms;
   }
 
   .secondary-button::before {
@@ -171,9 +177,39 @@
     transition: transform var(--motion-exit) var(--ease-smooth-in);
   }
 
+  .secondary-button__label,
+  .intro-book-button__label {
+    display: grid;
+    min-width: max-content;
+    overflow: hidden;
+  }
+
+  .secondary-button__text,
+  .intro-book-button__text {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    will-change: transform;
+    transition:
+      transform var(--motion-exit) var(--ease-smooth-in),
+      opacity var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .secondary-button__text--in,
+  .intro-book-button__text--in {
+    transform: translateX(-101%);
+    opacity: 0;
+  }
+
+  .secondary-button__text--out,
+  .intro-book-button__text--out {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
   .secondary-button:is(:hover, :focus-visible) {
     color: var(--color-on-primary);
-    transition: color var(--motion-enter) var(--ease-smooth-out);
+    padding-right: 4.5rem;
+    padding-left: 1.25rem;
   }
 
   .secondary-button:is(:hover, :focus-visible)::before {
@@ -182,46 +218,82 @@
     transition: transform var(--motion-slide) var(--ease-smooth-out);
   }
 
-  .secondary-button:active {
-    transform: scale(0.98);
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out {
+    transform: translateX(101%);
+    opacity: 0;
+    transition:
+      transform var(--motion-slide) var(--ease-smooth-out),
+      opacity calc(var(--motion-slide) * 0.55) var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in {
+    transform: translateX(0);
+    opacity: 1;
+    transition:
+      transform var(--motion-slide) var(--ease-smooth-out),
+      opacity calc(var(--motion-slide) * 0.55) var(--ease-smooth-out);
+  }
+
+  .secondary-button__chip,
+  .intro-book-button__chip {
+    --chip-w: 3.5rem;
   }
 
   .secondary-button__chip {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
     display: grid;
     place-items: center;
+    width: var(--chip-w);
     overflow: hidden;
+    border-radius: 0.5rem;
     background: var(--color-surface);
     color: var(--color-ink);
     transition:
+      left var(--motion-slide) var(--ease-smooth-out),
+      right var(--motion-slide) var(--ease-smooth-out),
       background-color var(--motion-exit) var(--ease-smooth-in),
       color var(--motion-exit) var(--ease-smooth-in);
   }
 
-  .secondary-button__arrow {
+  .secondary-button__arrow,
+  .intro-book-button__arrow {
     grid-area: 1 / 1;
+    will-change: transform;
     transition: transform var(--motion-exit) var(--ease-smooth-in);
   }
 
-  .secondary-button__arrow--in {
-    transform: translateX(-170%);
+  .secondary-button__arrow--in,
+  .intro-book-button__arrow--in {
+    transform: translateX(calc(var(--chip-w) * -1));
   }
 
   .secondary-button:is(:hover, :focus-visible) .secondary-button__chip {
+    right: 0.5rem;
+    left: auto;
     background: var(--color-ink);
     color: var(--color-primary);
-    transition:
-      background-color var(--motion-enter) var(--ease-smooth-out),
-      color var(--motion-enter) var(--ease-smooth-out);
   }
 
-  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--out {
-    transform: translateX(170%);
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--out {
+    transform: translateX(var(--chip-w));
     transition: transform var(--motion-slide) var(--ease-smooth-out);
   }
 
-  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--in {
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--in {
     transform: translateX(0);
-    transition: transform var(--motion-slide) var(--ease-smooth-out) 70ms;
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .secondary-button:active,
+  .intro-book-button:active {
+    transform: scale(0.98);
   }
 
   .bg-topo {
@@ -289,7 +361,7 @@
       transform: skewX(-18deg) translateX(520%);
     }
   }
-  /* IntroSection Book Now button */
+  /* IntroSection Book Now button theme */
   .intro-book-button {
     position: relative;
     isolation: isolate;
@@ -308,21 +380,18 @@
       background-color var(--motion-enter) var(--ease-smooth-out),
       color var(--motion-enter) var(--ease-smooth-out),
       padding var(--motion-slide) var(--ease-smooth-out);
-  }
-
-  .intro-book-button__label {
-    display: inline-block;
-    transition: transform var(--motion-slide) var(--ease-smooth-out);
+    --button-motion: 620ms;
   }
 
   .intro-book-button__chip {
+    --chip-w: 3.5rem;
     position: absolute;
     top: 0.5rem;
     bottom: 0.5rem;
     left: 0.5rem;
     display: grid;
-    width: 3.5rem;
     place-items: center;
+    width: var(--chip-w);
     overflow: hidden;
     border-radius: 0.5rem;
     background: var(--color-surface);
@@ -330,28 +399,13 @@
     transition:
       left var(--motion-slide) var(--ease-smooth-out),
       right var(--motion-slide) var(--ease-smooth-out),
-      background-color var(--motion-enter) var(--ease-smooth-out),
-      color var(--motion-enter) var(--ease-smooth-out);
-  }
-
-  .intro-book-button__arrow {
-    grid-area: 1 / 1;
-    transition: transform var(--motion-exit) var(--ease-smooth-in);
-  }
-
-  .intro-book-button__arrow--in {
-    transform: translateX(-170%);
+      background-color var(--motion-exit) var(--ease-smooth-in),
+      color var(--motion-exit) var(--ease-smooth-in);
   }
 
   .intro-book-button:is(:hover, :focus-visible) {
     background: var(--color-ink);
     color: var(--color-on-dark);
-    padding-right: 4.5rem;
-    padding-left: 1.25rem;
-  }
-
-  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__label {
-    transform: translateX(-0.5rem);
   }
 
   .intro-book-button:is(:hover, :focus-visible) .intro-book-button__chip {
@@ -361,30 +415,139 @@
     color: var(--color-on-primary);
   }
 
-  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--out {
-    transform: translateX(170%);
+  /* Shared polished hover motion for both CTA variants */
+  .secondary-button,
+  .intro-book-button {
+    transition-duration: var(--button-motion);
+    width: 12.5rem;
+    min-width: 12.5rem;
   }
 
+  .secondary-button {
+    padding: 0.5rem 1.25rem 0.5rem 4.5rem;
+  }
+
+  .secondary-button:is(:hover, :focus-visible),
+  .intro-book-button:is(:hover, :focus-visible) {
+    padding-right: 4.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .secondary-button__chip,
+  .intro-book-button__chip {
+    transition:
+      left var(--button-motion) var(--ease-smooth-out),
+      right var(--button-motion) var(--ease-smooth-out),
+      background-color var(--motion-enter) var(--ease-smooth-out),
+      color var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .secondary-button__text,
+  .intro-book-button__text,
+  .secondary-button__arrow,
+  .intro-book-button__arrow {
+    transition-timing-function: var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--out,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--in,
   .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--in {
+    transition-duration: var(--button-motion);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out {
+    opacity: 0;
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in {
+    opacity: 1;
+  }
+  /* ---- Package "Book now" bar: ink, blue sweep left to right, arrow slides in sync ---- */
+  .package-cta {
+    --chip-w: 3.25rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    border-radius: var(--radius-banner);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    font-size: clamp(0.875rem, 0.7rem + 0.4vw, 1rem);
+    font-weight: 600;
+    box-shadow: var(--shadow-card);
+  }
+
+  .package-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .package-cta__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .package-cta__chip {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    width: var(--chip-w);
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: color var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__chip {
+    color: var(--color-primary);
+    transition: color var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .package-cta__arrow {
+    grid-area: 1 / 1;
+    will-change: transform;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta__arrow--in {
+    transform: translateX(calc(var(--chip-w) * -1));
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__arrow--out {
+    transform: translateX(var(--chip-w));
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__arrow--in {
     transform: translateX(0);
-  }
-
-  .intro-book-button:active {
-    transform: scale(0.98);
-  }
-
-  .bg-hatch-soft {
-    --hatch: color-mix(in srgb, var(--color-ink) 16%, transparent);
-    background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
-    background-image: linear-gradient(
-      135deg,
-      var(--hatch) 0 12.5%,
-      transparent 12.5% 50%,
-      var(--hatch) 50% 62.5%,
-      transparent 62.5% 100%
-    );
-    background-size: 7px 7px;
-    animation: hatch-drift 2.4s linear infinite;
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
   }
 }
 

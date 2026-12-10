@@ -490,7 +490,9 @@ export default function JourneySection({ content, lang }) {
                 id="journey-heading"
                 className={cx(
                   "max-w-[16ch] text-[clamp(2.25rem,min(1rem_+_3.3vw,0.5rem_+_7svh),5rem)] font-light text-ink",
-                  isBn ? "leading-[1.35]" : "leading-[1.05] tracking-[-0.035em]",
+                  isBn
+                    ? "leading-[1.35]"
+                    : "leading-[1.05] tracking-[-0.035em]",
                 )}
               >
                 <span className="sr-only">{content.title}</span>
@@ -532,7 +534,7 @@ export default function JourneySection({ content, lang }) {
             >
               {content.pills.map((pill) => (
                 <li key={pill} data-pill>
-                  <span className="block rounded-banner bg-surface px-5 py-3.5 text-[clamp(0.875rem,0.55rem_+_0.55vw,1.125rem)] text-ink shadow-soft transition-ui hover:-translate-y-0.5 hover:bg-lime">
+                  <span className="block rounded-banner bg-surface px-5 py-3.5 text-[clamp(0.875rem,0.55rem_+_0.55vw,1.125rem)] text-ink shadow-soft transition-ui hover:-translate-y-0.5 hover:bg-primary">
                     {pill}
                   </span>
                 </li>
@@ -573,7 +575,7 @@ export default function JourneySection({ content, lang }) {
                   <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-on-dark/30">
                     <div
                       data-progress
-                      className="h-full origin-left rounded-full bg-lime"
+                      className="h-full origin-left rounded-full bg-primary"
                       style={{ width: `${content.guide.progress}%` }}
                     />
                   </div>
@@ -591,7 +593,9 @@ export default function JourneySection({ content, lang }) {
                       data-name
                       className={cx(
                         "block text-[clamp(1.875rem,min(0.8rem_+_2.4vw,0.5rem_+_4.6svh),3.5rem)] font-light text-ink",
-                        isBn ? "leading-[1.35]" : "leading-[1.05] tracking-[-0.03em]",
+                        isBn
+                          ? "leading-[1.35]"
+                          : "leading-[1.05] tracking-[-0.03em]",
                       )}
                     >
                       {content.guide.name}
@@ -603,7 +607,10 @@ export default function JourneySection({ content, lang }) {
                   >
                     {content.guide.role}
                   </p>
-                  <p data-rating className="mt-5 flex items-center gap-3 text-ink">
+                  <p
+                    data-rating
+                    className="mt-5 flex items-center gap-3 text-ink"
+                  >
                     <svg
                       data-star
                       aria-hidden="true"
@@ -724,10 +731,7 @@ export default function JourneySection({ content, lang }) {
                 </p>
               </div>
 
-              <div
-                aria-hidden="true"
-                className="mt-3 flex gap-1.5 sm:gap-2"
-              >
+              <div aria-hidden="true" className="mt-3 flex gap-1.5 sm:gap-2">
                 {Array.from({ length: TOTAL_BARS }, (_, i) =>
                   i < filledBars ? (
                     <span
