@@ -63,6 +63,7 @@
   --motion-drawer-backdrop-exit-offset: 80ms;
   --motion-drawer-close: 380ms;
   --motion-hero-slide: 6500ms;
+  --motion-primary-hover: 380ms;
 }
 
 @layer base {
@@ -124,7 +125,7 @@
     transition-timing-function: var(--ease-smooth-out);
   }
 
-    .scroll-thin {
+  .scroll-thin {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--color-muted) 45%, transparent)
       transparent;
@@ -144,6 +145,56 @@
         color-mix(in srgb, var(--color-accent) 18%, transparent) 33% 34%,
         transparent 35%
       );
+  }
+
+  .primary-button {
+    --primary-button-text: var(--color-on-primary);
+    --primary-button-text-hover: var(--color-ink);
+    --primary-button-hover: var(--color-surface);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-primary);
+    color: var(--primary-button-text);
+  }
+
+  .primary-button__fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--primary-button-hover);
+    pointer-events: none;
+  }
+
+  .primary-button__fill::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% 0;
+    width: 32%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-surface) 75%, transparent),
+      transparent
+    );
+    transform: skewX(-18deg) translateX(-180%);
+  }
+
+  .primary-button:hover .primary-button__fill::after,
+  .primary-button:focus-visible .primary-button__fill::after {
+    animation: primary-button-glint var(--motion-primary-hover)
+      var(--ease-smooth-out) 90ms;
+  }
+
+  .primary-button-dark {
+    --primary-button-hover: var(--color-ink);
+    --primary-button-text-hover: var(--color-on-primary);
+  }
+
+  @keyframes primary-button-glint {
+    to {
+      transform: skewX(-18deg) translateX(520%);
+    }
   }
 }
 

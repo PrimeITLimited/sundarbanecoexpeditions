@@ -33,12 +33,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
+  "use cache";
   const { lang } = await params;
   if (!isSupportedLocale(lang)) return {};
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   return {
-    metadataBase: new URL(siteUrl),
     alternates: {
       canonical: `/${lang}`,
       languages: {

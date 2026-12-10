@@ -13,12 +13,12 @@ export default function AwardHeader({ award, starsLabel }) {
         height={175}
         priority
         data-hero-item
-        className="h-auto w-14 opacity-0 lg:w-20"
+        className="h-auto w-14 lg:w-20"
       />
 
       <p
         data-hero-item
-        className="mt-1 font-script text-lg leading-[1.4] text-on-dark italic opacity-0 lg:mt-3 lg:text-[26px]"
+        className="mt-1 font-script text-lg leading-[1.4] text-on-dark italic lg:mt-3 lg:text-[26px]"
       >
         {award}
       </p>
@@ -27,7 +27,7 @@ export default function AwardHeader({ award, starsLabel }) {
         data-hero-item
         role="img"
         aria-label={starsLabel}
-        className="mt-2 flex items-center gap-1 text-star opacity-0 lg:mt-2.5"
+        className="mt-2 flex items-center gap-1 text-star lg:mt-2.5"
       >
         <span
           aria-hidden="true"

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import HeroSlider from "@/components/home/HeroSlider";
 
 export async function generateMetadata({ params }) {
+  "use cache";
   const { lang } = await params;
   if (!isSupportedLocale(lang)) return {};
   return {

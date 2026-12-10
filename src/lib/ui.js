@@ -26,7 +26,9 @@ export const circleBtn = ({
     ring && focusRing,
   );
 
-export const primaryButton = cx(
-  "bg-primary text-on-primary hover:bg-primary-dark transition-ui",
+export const primaryButton = cx("primary-button text-on-primary", focusRing);
+
+export const primaryButtonDark = cx(
+  "primary-button primary-button-dark text-on-primary",
   focusRing,
 );

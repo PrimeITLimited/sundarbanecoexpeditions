@@ -24,6 +24,7 @@ const anton = Anton({
 });
 
 export const metadata = {
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   title: "Sundarban Tour & Travels",
   description:
     "Explore the beauty of Sundarban with our guided tours and travel packages.",

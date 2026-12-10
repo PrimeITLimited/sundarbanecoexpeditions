@@ -9,6 +9,7 @@ import { FaPassport, FaUser } from "react-icons/fa";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { getMotion, reduced } from "@/lib/motion";
 import { primaryButton } from "@/lib/ui";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function MobileDrawer({ open, onClose, navbarData }) {
   const pathname = usePathname();
@@ -229,6 +230,9 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
         </nav>
 
         <div className="drawer-bottom mt-8">
+          <div className="mb-5">
+            <LanguageSwitcher variant="drawer" onNavigate={onClose} />
+          </div>
           <a
             href={navbarData.help.href}
             className="flex items-center gap-3 text-ink"

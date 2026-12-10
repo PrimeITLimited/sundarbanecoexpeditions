@@ -52,7 +52,8 @@ export default function HeroSlider({ content, lang }) {
       slides.forEach((slide, index) => {
         if (!slide) return;
         gsap.killTweensOf([slide, itemsOf(slide)]);
-        if (index !== active && index !== prev) gsap.set(slide, { autoAlpha: 0 });
+        if (index !== active && index !== prev)
+          gsap.set(slide, { autoAlpha: 0 });
       });
 
       if (reduced()) {
@@ -200,13 +201,13 @@ export default function HeroSlider({ content, lang }) {
               >
                 <h1
                   data-hero-item
-                  className="mx-auto max-w-250 text-[28px] leading-[1.3] font-bold text-balance opacity-0 md:text-5xl lg:text-[60px] lg:leading-[1.2]"
+                  className="mx-auto max-w-250 text-[28px] leading-[1.3] font-bold text-balance md:text-5xl lg:text-[60px] lg:leading-[1.2]"
                 >
                   <Title text={slide.title} />
                 </h1>
                 <p
                   data-hero-item
-                  className="mx-auto mt-2 max-w-160 text-[13px] leading-5.5 font-medium text-balance opacity-0 md:text-base lg:mt-4 lg:max-w-none lg:text-lg lg:leading-7"
+                  className="mx-auto mt-2 max-w-160 text-[13px] leading-5.5 font-medium text-balance md:text-base lg:mt-4 lg:max-w-none lg:text-lg lg:leading-7"
                 >
                   {slide.subtitle}
                 </p>
@@ -218,7 +219,7 @@ export default function HeroSlider({ content, lang }) {
             data-hero-item
             role="tablist"
             aria-label={content.slidesLabel}
-            className="mt-7 flex items-center opacity-0 lg:mt-8"
+            className="mt-7 flex items-center lg:mt-8"
           >
             {content.slides.map((slide, index) => (
               <button

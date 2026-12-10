@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { cx, focusRing } from "@/lib/ui";
 
@@ -9,8 +9,7 @@ export const startOfDay = (date) =>
 
 const monthStart = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
 
-const sameDay = (a, b) =>
-  !!a && !!b && a.getTime() === b.getTime();
+const sameDay = (a, b) => !!a && !!b && a.getTime() === b.getTime();
 
 const navButton =
   "transition-ui grid size-10 place-items-center rounded-full text-ink hover:bg-primary/10 hover:text-primary disabled:pointer-events-none disabled:text-muted/40";
@@ -29,14 +28,12 @@ export default function DatePicker({
   const today = useMemo(() => startOfDay(new Date()), []);
   const [view, setView] = useState(() => monthStart(value ?? today));
 
-  // Re-open on the month of the chosen date.
-  useEffect(() => {
-    if (value) setView(monthStart(value));
-  }, [value]);
-
   const fmt = useMemo(
     () => ({
-      title: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }),
+      title: new Intl.DateTimeFormat(locale, {
+        month: "long",
+        year: "numeric",
+      }),
       weekday: new Intl.DateTimeFormat(locale, { weekday: "short" }),
       full: new Intl.DateTimeFormat(locale, { dateStyle: "full" }),
       day: new Intl.NumberFormat(locale),
@@ -46,13 +43,20 @@ export default function DatePicker({
 
   // 2026-01-04 is a Sunday, so the week starts on Sunday.
   const weekdays = useMemo(
-    () => Array.from({ length: 7 }, (_, i) => fmt.weekday.format(new Date(2026, 0, 4 + i))),
+    () =>
+      Array.from({ length: 7 }, (_, i) =>
+        fmt.weekday.format(new Date(2026, 0, 4 + i)),
+      ),
     [fmt],
   );
 
   const weeks = useMemo(() => {
     const first = view.getDay();
-    const total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    const total = new Date(
+      view.getFullYear(),
+      view.getMonth() + 1,
+      0,
+    ).getDate();
     const cells = [
       ...Array.from({ length: first }, () => null),
       ...Array.from(
@@ -67,7 +71,10 @@ export default function DatePicker({
   }, [view]);
 
   const shift = (delta) =>
-    setView((current) => new Date(current.getFullYear(), current.getMonth() + delta, 1));
+    setView(
+      (current) =>
+        new Date(current.getFullYear(), current.getMonth() + delta, 1),
+    );
 
   const canGoBack = view.getTime() > monthStart(today).getTime();
 
@@ -108,7 +115,11 @@ export default function DatePicker({
       </div>
 
       {weeks.map((week, row) => (
-        <div key={`${view.getTime()}-${row}`} data-stagger className="grid grid-cols-7">
+        <div
+          key={`${view.getTime()}-${row}`}
+          data-stagger
+          className="grid grid-cols-7"
+        >
           {week.map((date, col) => {
             if (!date) return <span key={col} aria-hidden="true" />;
 

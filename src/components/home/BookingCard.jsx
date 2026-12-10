@@ -18,20 +18,27 @@ import {
   heroIntlLocale,
 } from "@/data/hero";
 import { localizeHref } from "@/lib/i18n/routes";
-import { cx, focusRing, primaryButton } from "@/lib/ui";
+import { setupPrimaryButtonHover } from "@/lib/motion";
+import { cx, focusRing, primaryButtonDark } from "@/lib/ui";
 
 const tabIcon = {
   tours: (active) => (
     <PiSuitcaseRollingFill
       aria-hidden="true"
-      className={cx("size-5 lg:size-5.5", active ? "text-on-primary" : "text-primary")}
+      className={cx(
+        "size-5 lg:size-5.5",
+        active ? "text-on-primary" : "text-primary",
+      )}
     />
   ),
   hotels: () => (
     <PiBedFill aria-hidden="true" className="size-5 text-accent lg:size-5.5" />
   ),
   visa: () => (
-    <FaPassport aria-hidden="true" className="size-5 text-primary lg:size-5.5" />
+    <FaPassport
+      aria-hidden="true"
+      className="size-5 text-primary lg:size-5.5"
+    />
   ),
   experience: () => (
     <span className="grid size-5 place-items-center rounded-md bg-accent text-on-primary lg:size-5.5">
@@ -60,7 +67,10 @@ export default function BookingCard({ content, lang }) {
 
   // "Today" is read on the client so a statically built page never shows a stale date.
   useEffect(() => {
-    setDate(startOfDay(new Date()));
+    const timer = window.setTimeout(() => {
+      setDate(startOfDay(new Date()));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Close the open panel when clicking anywhere outside a booking field.
@@ -73,9 +83,14 @@ export default function BookingCard({ content, lang }) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openField]);
 
+  useEffect(() => setupPrimaryButtonHover(document), []);
+
   const fmt = useMemo(
     () => ({
-      dayMonth: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }),
+      dayMonth: new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "long",
+      }),
       weekday: new Intl.DateTimeFormat(locale, { weekday: "long" }),
       year: new Intl.DateTimeFormat(locale, { year: "numeric" }),
       count: new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }),
@@ -83,7 +98,8 @@ export default function BookingCard({ content, lang }) {
     [locale],
   );
 
-  const toggle = (id) => setOpenField((current) => (current === id ? null : id));
+  const toggle = (id) =>
+    setOpenField((current) => (current === id ? null : id));
   const close = () => setOpenField(null);
 
   const visibleDestinations = useMemo(() => {
@@ -125,7 +141,7 @@ export default function BookingCard({ content, lang }) {
     <form
       data-hero-item
       onSubmit={onSubmit}
-      className="relative mx-auto w-full max-w-324 rounded-card bg-surface px-5 pt-12.5 pb-6 opacity-0 shadow-card lg:px-8 lg:pt-15 lg:pb-8 xl:px-10"
+      className="relative mx-auto w-full max-w-324 rounded-card bg-surface px-5 pt-12.5 pb-6 shadow-card lg:px-8 lg:pt-15 lg:pb-8 xl:px-10"
     >
       <div
         role="tablist"
@@ -161,14 +177,19 @@ export default function BookingCard({ content, lang }) {
         <BookingSelect
           id="destination"
           icon={MdOutlineMyLocation}
-          title={destination ? content.destinations[destination] : content.select}
+          title={
+            destination ? content.destinations[destination] : content.select
+          }
           label={content.destination}
           open={openField === "destination"}
           onToggle={() => toggle("destination")}
           onClose={close}
         >
           <div className="flex h-12 items-center gap-2 border-b border-line px-4">
-            <FiSearch aria-hidden="true" className="size-4.5 shrink-0 text-primary" />
+            <FiSearch
+              aria-hidden="true"
+              className="size-4.5 shrink-0 text-primary"
+            />
             <input
               type="text"
               data-autofocus
@@ -218,7 +239,9 @@ export default function BookingCard({ content, lang }) {
                   <span className="text-xs font-semibold leading-3.5">
                     {fmt.count.format(tours)}
                   </span>
-                  <span className="text-[9px] leading-3">{content.tourBadge}</span>
+                  <span className="text-[9px] leading-3">
+                    {content.tourBadge}
+                  </span>
                 </span>
               </button>
             ))}
@@ -230,7 +253,9 @@ export default function BookingCard({ content, lang }) {
           icon={BsCalendar2Date}
           title={date ? fmt.dayMonth.format(date) : content.select}
           label={
-            date ? `${fmt.weekday.format(date)} ${fmt.year.format(date)}` : content.date
+            date
+              ? `${fmt.weekday.format(date)} ${fmt.year.format(date)}`
+              : content.date
           }
           popup="dialog"
           panelLabel={content.datePicker}
@@ -291,9 +316,10 @@ export default function BookingCard({ content, lang }) {
 
         <button
           type="submit"
+          data-primary-button
           className={cx(
             "flex h-12 w-full items-center justify-center gap-2 rounded-field text-[15px] font-semibold tracking-wide uppercase md:h-14 lg:h-16",
-            primaryButton,
+            primaryButtonDark,
           )}
         >
           <FiSearch aria-hidden="true" className="size-5" />

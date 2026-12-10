@@ -33,6 +33,7 @@ export const getMotion = () => ({
   drawerBackdropExitOffset: css("--motion-drawer-backdrop-exit-offset", 0.08),
   drawerClose: css("--motion-drawer-close", 0.38),
   heroSlide: css("--motion-hero-slide", 6.5),
+  primaryHover: css("--motion-primary-hover", 0.38),
 });
 
 export const EASE = {
@@ -141,4 +142,98 @@ export function slideOut(el, dir = "left", duration) {
     duration: duration ?? m.enter,
     ease: EASE.inOut,
   });
+}
+
+export function setupPrimaryButtonHover(root = document) {
+  if (typeof window === "undefined") return () => {};
+  const m = getMotion();
+  const elements = root.matches?.("[data-primary-button]")
+    ? [root]
+    : root.querySelectorAll("[data-primary-button]");
+
+  const cleanups = [];
+
+  elements.forEach((el) => {
+    if (el.dataset.primaryBound === "true") return;
+    el.dataset.primaryBound = "true";
+
+    const fill = document.createElement("span");
+    fill.className = "primary-button__fill";
+    fill.setAttribute("aria-hidden", "true");
+    el.prepend(fill);
+
+    const defaultText = getComputedStyle(el)
+      .getPropertyValue("--primary-button-text")
+      .trim();
+    const hoverText = getComputedStyle(el)
+      .getPropertyValue("--primary-button-text-hover")
+      .trim();
+
+    gsap.set(fill, { yPercent: 101, transformOrigin: "bottom center" });
+    gsap.set(el, {
+      transformPerspective: 500,
+      transformOrigin: "center center",
+    });
+
+    const enter = () => {
+      gsap.killTweensOf([el, fill]);
+
+      if (reduced()) {
+        gsap.set(fill, { yPercent: 0 });
+        gsap.set(el, { color: hoverText });
+        return;
+      }
+
+      gsap
+        .timeline({ defaults: { ease: EASE.out } })
+        .to(fill, { yPercent: 0, duration: m.primaryHover, ease: "expo.out" })
+        .to(
+          el,
+          { color: hoverText, scale: 1.018, duration: m.primaryHover * 0.72 },
+          0.03,
+        )
+        .to(
+          el,
+          { scale: 1, duration: m.exit, ease: EASE.out },
+          m.primaryHover * 0.72,
+        );
+    };
+
+    const leave = () => {
+      gsap.killTweensOf([el, fill]);
+
+      if (reduced()) {
+        gsap.set(fill, { yPercent: 101 });
+        gsap.set(el, { color: defaultText, scale: 1 });
+        return;
+      }
+
+      gsap
+        .timeline({ defaults: { ease: EASE.in } })
+        .to(fill, { yPercent: 101, duration: m.exit, ease: "power2.in" })
+        .to(el, { color: defaultText, scale: 1, duration: m.exit }, 0);
+    };
+
+    const focus = () => enter();
+    const blur = (event) => {
+      if (!el.contains(event.relatedTarget)) leave();
+    };
+
+    el.addEventListener("mouseenter", enter);
+    el.addEventListener("mouseleave", leave);
+    el.addEventListener("focus", focus);
+    el.addEventListener("blur", blur);
+
+    cleanups.push(() => {
+      el.removeEventListener("mouseenter", enter);
+      el.removeEventListener("mouseleave", leave);
+      el.removeEventListener("focus", focus);
+      el.removeEventListener("blur", blur);
+      gsap.killTweensOf([el, fill]);
+      fill.remove();
+      delete el.dataset.primaryBound;
+    });
+  });
+
+  return () => cleanups.forEach((cleanup) => cleanup());
 }

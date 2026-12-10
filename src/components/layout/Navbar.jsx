@@ -13,9 +13,17 @@ import {
 import { FiPhone } from "react-icons/fi";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
-import { closePanel, getMotion, openPanel, reduced } from "@/lib/motion";
+import {
+  EASE,
+  closePanel,
+  getMotion,
+  openPanel,
+  reduced,
+  setupPrimaryButtonHover,
+} from "@/lib/motion";
 import { circleBtn, navPill, primaryButton } from "@/lib/ui";
 import MobileDrawer from "./MobileDrawer";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { usePathname } from "next/navigation";
 
 export default function Navbar({ navbarData }) {
@@ -27,12 +35,33 @@ export default function Navbar({ navbarData }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [languageOpen, setLanguageOpen] = useState(false);
+
+  const searchSuggestions = navbarData.menu.flatMap((item) =>
+    item.children
+      ? item.children.map((child) => ({
+          label: child.label,
+          href: child.href,
+          category: item.label,
+        }))
+      : [{ label: item.label, href: item.href, category: "Explore" }],
+  );
+
+  const filteredSearchSuggestions = searchSuggestions.filter((suggestion) => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+    return `${suggestion.label} ${suggestion.category}`
+      .toLowerCase()
+      .includes(query);
+  });
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   useGSAP(() => {
     registerGsapPlugins();
     const m = getMotion();
+    const cleanupPrimaryButtons = setupPrimaryButtonHover(navRef.current);
 
     if (reduced()) {
       gsap.set(navRef.current, { clearProps: "transform,opacity" });
@@ -59,7 +88,10 @@ export default function Navbar({ navbarData }) {
       onLeaveBack: () => setScrolled(false),
     });
 
-    return () => trigger.kill();
+    return () => {
+      trigger.kill();
+      cleanupPrimaryButtons();
+    };
   }, []);
 
   useEffect(() => {
@@ -76,41 +108,123 @@ export default function Navbar({ navbarData }) {
 
   useEffect(() => {
     if (searchOpen) {
-      requestAnimationFrame(() => searchInputRef.current?.focus());
+      if (searchRef.current) searchRef.current.scrollTop = 0;
+      requestAnimationFrame(() =>
+        searchInputRef.current?.focus({ preventScroll: true }),
+      );
     }
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+
+    const handlePointerDown = (event) => {
+      if (!navRef.current?.contains(event.target)) {
+        setSearchOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [searchOpen]);
 
   useGSAP(() => {
     if (!searchRef.current) return;
-    const m = getMotion();
 
-    if (reduced()) {
-      gsap.set(searchRef.current, {
-        autoAlpha: searchOpen ? 1 : 0,
-        yPercent: searchOpen ? 0 : -100,
-      });
-      return;
-    }
+    gsap.set(searchRef.current, {
+      display: "none",
+      clearProps: "transform",
+      autoAlpha: 0,
+      scaleY: 0.12,
+      y: -4,
+      transformOrigin: "top center",
+    });
+    searchRef.current.dataset.open = "false";
+  }, []);
+
+  useGSAP(() => {
+    if (!searchRef.current) return;
+    const panel = searchRef.current;
+    const items = panel.querySelectorAll("[data-search-item]");
+
+    gsap.killTweensOf([panel, items]);
 
     if (searchOpen) {
-      gsap.fromTo(
-        searchRef.current,
-        { yPercent: -100, autoAlpha: 0 },
-        {
-          yPercent: 0,
+      const m = getMotion();
+
+      if (reduced()) {
+        gsap.set(panel, {
+          display: "block",
+          clearProps: "transform",
+          transformOrigin: "top center",
+          scaleY: 1,
+          y: 0,
           autoAlpha: 1,
-          duration: m.searchEnter,
-          ease: "power3.out",
-        },
-      );
-    } else {
-      gsap.to(searchRef.current, {
-        yPercent: -100,
+        });
+        return;
+      }
+
+      gsap.set(panel, {
+        display: "block",
+        clearProps: "transform",
+        transformOrigin: "top center",
+        scaleY: 0.12,
+        y: -4,
         autoAlpha: 0,
-        duration: m.searchExit,
-        ease: "power3.out",
+      });
+
+      gsap
+        .timeline({ defaults: { ease: EASE.out } })
+        .to(panel, {
+          scaleY: 1,
+          y: 0,
+          autoAlpha: 1,
+          duration: m.enter,
+        })
+        .fromTo(
+          items,
+          { y: -m.distance, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: m.dropdownItemsEnter,
+            stagger: m.stagger,
+          },
+          m.enter * 0.316,
+        );
+    } else if (panel.dataset.open === "true") {
+      const m = getMotion();
+
+      if (reduced()) {
+        gsap.set(panel, {
+          display: "none",
+          autoAlpha: 0,
+          scaleY: 0,
+          y: 0,
+        });
+        panel.dataset.open = "false";
+        return;
+      }
+
+      gsap.to(panel, {
+        scaleY: 0.12,
+        y: -4,
+        autoAlpha: 0,
+        duration: m.exit,
+        ease: EASE.in,
+        onComplete: () => {
+          gsap.set(panel, {
+            display: "none",
+            clearProps: "transform",
+            scaleY: 0.12,
+            y: -4,
+          });
+          panel.dataset.open = "false";
+        },
       });
     }
+
+    if (searchOpen) panel.dataset.open = "true";
   }, [searchOpen]);
 
   const openDropdownPanel = useCallback((wrapper) => {
@@ -132,6 +246,10 @@ export default function Navbar({ navbarData }) {
       gsap.set(panel, { display: "none", autoAlpha: 0, scaleY: 0.12, y: -4 });
     });
   }, []);
+
+  const renderLanguageSwitcher = (mobile = false) => {
+    return null;
+  };
 
   return (
     <>
@@ -255,11 +373,18 @@ export default function Navbar({ navbarData }) {
               </span>
             </a>
 
+            <span className="hidden">{renderLanguageSwitcher(false)}</span>
+            <LanguageSwitcher variant="navbar" />
+
             <button
               type="button"
               aria-label="Open search"
               aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((value) => !value)}
+              aria-controls="navbar-search-panel"
+              onClick={() => {
+                setLanguageOpen(false);
+                setSearchOpen((value) => !value);
+              }}
               className={circleBtn()}
             >
               {searchOpen ? (
@@ -272,6 +397,7 @@ export default function Navbar({ navbarData }) {
             <Link
               href={navbarData.login.href}
               className={`${primaryButton} flex h-11 items-center gap-2 rounded-field px-3 2xl:px-5 font-semibold active:scale-[0.98]`}
+              data-primary-button
             >
               <FaUser className="text-[14px]" aria-hidden="true" />
               {navbarData.login.label}
@@ -279,10 +405,13 @@ export default function Navbar({ navbarData }) {
           </div>
 
           <div className="flex items-center gap-2 xl:hidden">
+            {renderLanguageSwitcher(true)}
+            <div className="hidden">{renderLanguageSwitcher(true)}</div>
             <button
               type="button"
               aria-label="Open search"
               aria-expanded={searchOpen}
+              aria-controls="navbar-search-panel"
               onClick={() => setSearchOpen((value) => !value)}
               className={circleBtn({ border: "border-on-dark/50" })}
             >
@@ -306,27 +435,123 @@ export default function Navbar({ navbarData }) {
 
         <div
           ref={searchRef}
-          className={`absolute inset-x-0 top-full flex h-18 items-center border-t border-line bg-surface shadow-soft ${searchOpen ? "pointer-events-auto visible" : "pointer-events-none invisible"}`}
+          id="navbar-search-panel"
+          data-navbar-search
+          role="dialog"
+          aria-label="Search"
+          className="absolute left-0 right-0 top-full max-h-[70vh] overflow-y-auto border-t border-line bg-surface text-ink shadow-card md:left-auto md:right-6 md:max-h-[min(640px,calc(100vh-7rem))] md:w-155 md:rounded-b-field md:border-x"
+          style={{
+            display: "none",
+            visibility: "hidden",
+          }}
         >
-          <div className="container-wide flex items-center">
-            <label htmlFor="navbar-search" className="sr-only">
-              Search
-            </label>
-            <input
-              ref={searchInputRef}
-              id="navbar-search"
-              type="search"
-              placeholder="Search destinations, packages or services"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-1 text-body outline-none placeholder:text-muted focus:ring-0"
-            />
-            <button
-              type="button"
-              aria-label="Close search"
-              onClick={() => setSearchOpen(false)}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+          <div className="px-4 py-5 md:px-6 md:py-6">
+            <div
+              className="mb-4 flex items-center justify-between gap-3"
+              data-search-item
             >
-              <FaTimes aria-hidden="true" />
-            </button>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                  Discover
+                </p>
+                <label
+                  htmlFor="navbar-search"
+                  className="mt-1 block text-lg font-semibold text-ink md:text-xl"
+                >
+                  Find your perfect trip
+                </label>
+              </div>
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                data-search-item
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <FaTimes className="text-sm" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form
+              role="search"
+              onSubmit={(event) => event.preventDefault()}
+              data-search-item
+              className="flex h-12 items-center rounded-field border border-line bg-cream/40 px-3 transition-ui focus-within:border-primary md:h-14"
+            >
+              <FaSearch
+                className="mr-3 shrink-0 text-muted"
+                aria-hidden="true"
+              />
+              <input
+                ref={searchInputRef}
+                id="navbar-search"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Search destinations, packages or services"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-muted focus:ring-0 md:text-base"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setSearchQuery("")}
+                  data-search-item
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <FaTimes className="text-xs" aria-hidden="true" />
+                </button>
+              )}
+            </form>
+
+            <div className="mt-5" data-search-item>
+              <div className="mb-3 flex items-center justify-between">
+                <p className="text-sm font-semibold text-ink">
+                  {searchQuery ? "Matching suggestions" : "Quick suggestions"}
+                </p>
+                <span className="text-xs text-muted">
+                  {filteredSearchSuggestions.length} results
+                </span>
+              </div>
+
+              {filteredSearchSuggestions.length ? (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {filteredSearchSuggestions.slice(0, 8).map((suggestion) => (
+                    <Link
+                      key={`${suggestion.label}-${suggestion.href}`}
+                      href={suggestion.href}
+                      onClick={() => setSearchOpen(false)}
+                      data-search-item
+                      className="group flex min-h-16 items-center gap-3 rounded-field border border-line px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-cream focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-ui group-hover:bg-primary group-hover:text-on-primary">
+                        <FaSearch className="text-sm" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold">
+                          {suggestion.label}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted">
+                          {suggestion.category}
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  data-search-item
+                  className="rounded-field border border-dashed border-line px-4 py-6 text-center"
+                >
+                  <p className="text-sm font-semibold text-ink">
+                    No matching places yet
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
+                    Try a destination, package, visa or service name.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
