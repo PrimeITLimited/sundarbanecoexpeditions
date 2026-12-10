@@ -140,7 +140,7 @@ export default function HeroSlider({ content, lang }) {
 
   return (
     <section ref={rootRef}>
-      <div className="relative h-[clamp(560px,59svh,640px)] overflow-hidden bg-ink lg:h-[clamp(640px,82svh,860px)]">
+      <div className="relative h-[clamp(560px,59svh,640px)] overflow-hidden bg-ink lg:h-[clamp(640px,82svh,1000px)]">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src={heroVideo}
@@ -249,7 +249,7 @@ export default function HeroSlider({ content, lang }) {
         </div>
       </div>
 
-      <div className="relative z-20 -mt-20.5 px-3 md:px-6 lg:-mt-24">
+      <div className="relative z-20 -mt-20.5 px-3 md:px-6 lg:-mt-24 mb-8 md:mb-12 lg:mb-16">
         <BookingCard content={content.booking} lang={lang} />
       </div>
     </section>
