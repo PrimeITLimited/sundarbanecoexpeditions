@@ -1,8 +1,42 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { closePanel, openPanel, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
+
+/** The clickable box itself. Also used by the Check-In / Check-Out fields. */
+export const BookingField = forwardRef(function BookingField(
+  { icon: Icon, title, muted = false, label, ...props },
+  ref,
+) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      {...props}
+      className={cx(
+        "transition-ui flex h-14 w-full items-center gap-2 rounded-field border border-line bg-surface px-4 text-left lg:h-16 lg:px-5",
+        "hover:border-primary aria-expanded:border-primary",
+        focusRing,
+      )}
+    >
+      <Icon className="size-5 shrink-0 text-body" aria-hidden="true" />
+      <span className="min-w-0 flex-1">
+        <span
+          className={cx(
+            "block truncate text-base font-medium leading-5 lg:leading-5.5",
+            muted ? "text-muted" : "text-ink",
+          )}
+        >
+          {title}
+        </span>
+        <span className="block truncate text-xs leading-4 text-body lg:mt-1">
+          {label}
+        </span>
+      </span>
+    </button>
+  );
+});
 
 /**
  * One booking field: the trigger button plus an animated dropdown panel.
@@ -85,36 +119,19 @@ export default function BookingSelect({
 
   return (
     <div data-booking-field className="relative min-w-0">
-      <button
+      <BookingField
         ref={triggerRef}
         id={`${id}-trigger`}
-        type="button"
+        icon={Icon}
+        title={title}
+        muted={muted}
+        label={label}
         aria-haspopup={popup}
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={onToggle}
         onKeyDown={onTriggerKeyDown}
-        className={cx(
-          "transition-ui flex h-14 w-full items-center gap-2 rounded-field border border-line bg-surface px-4 text-left lg:h-16 lg:px-5",
-          "hover:border-primary aria-expanded:border-primary",
-          focusRing,
-        )}
-      >
-        <Icon className="size-5 shrink-0 text-body" aria-hidden="true" />
-        <span className="min-w-0 flex-1">
-          <span
-            className={cx(
-              "block truncate text-base font-medium leading-5 lg:leading-5.5",
-              muted ? "text-muted" : "text-ink",
-            )}
-          >
-            {title}
-          </span>
-          <span className="block truncate text-xs leading-4 text-body lg:mt-1">
-            {label}
-          </span>
-        </span>
-      </button>
+      />
 
       <div
         ref={panelRef}

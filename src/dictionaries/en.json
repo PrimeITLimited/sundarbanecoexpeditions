@@ -108,6 +108,63 @@
         "wildlife": "Wildlife",
         "honeymoon": "Honeymoon",
         "cultural": "Cultural"
+      },
+      "whereTo": "Where to?",
+      "checkIn": "Check-In",
+      "checkOut": "Check-Out",
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "guestSummary": "{adults} Adults, {children} Child",
+      "roomOne": "{n} Room",
+      "roomMany": "{n} Rooms",
+      "guests": {
+        "title": "Guests and rooms",
+        "adults": "Adults",
+        "children": "Children",
+        "rooms": "Rooms",
+        "increase": "Add",
+        "decrease": "Remove",
+        "done": "Done"
+      },
+      "selectDestination": "Select Destination",
+      "country": "Country",
+      "countrySearch": "Type a country",
+      "visaCategory": "Visa Category",
+      "citizenship": "Citizenship",
+      "currentLocation": "Current Location",
+      "activityCategory": "Activity Category",
+      "countries": {
+        "bangladesh": "Bangladesh",
+        "saudi-arabia": "Saudi Arabia",
+        "arab-emirates": "Arab Emirates",
+        "united-states": "United States",
+        "united-kingdom": "United Kingdom",
+        "canada": "Canada",
+        "australia": "Australia",
+        "japan": "Japan",
+        "france": "France",
+        "malaysia": "Malaysia",
+        "singapore": "Singapore",
+        "thailand": "Thailand",
+        "india": "India",
+        "maldives": "Maldives",
+        "indonesia": "Indonesia"
+      },
+      "visaCategories": {
+        "tourist": "Tourist Visa",
+        "business": "Business Visa",
+        "student": "Student Visa",
+        "work": "Work Visa",
+        "medical": "Medical Visa",
+        "transit": "Transit Visa"
+      },
+      "activityCategories": {
+        "sightseeing": "Sightseeing",
+        "water-sports": "Water Sports",
+        "desert-safari": "Desert Safari",
+        "food": "Food & Dining",
+        "culture": "Culture & Heritage",
+        "adventure": "Adventure"
       }
     }
   }

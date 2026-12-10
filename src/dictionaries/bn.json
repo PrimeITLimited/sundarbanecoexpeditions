@@ -108,6 +108,63 @@
         "wildlife": "বন্যপ্রাণী",
         "honeymoon": "হানিমুন",
         "cultural": "সাংস্কৃতিক"
+      },
+      "whereTo": "কোথায় যাবেন?",
+      "checkIn": "চেক-ইন",
+      "checkOut": "চেক-আউট",
+      "cancel": "বাতিল",
+      "apply": "প্রয়োগ করুন",
+      "guestSummary": "{adults} প্রাপ্তবয়স্ক, {children} শিশু",
+      "roomOne": "{n}টি রুম",
+      "roomMany": "{n}টি রুম",
+      "guests": {
+        "title": "অতিথি ও রুম",
+        "adults": "প্রাপ্তবয়স্ক",
+        "children": "শিশু",
+        "rooms": "রুম",
+        "increase": "বাড়ান",
+        "decrease": "কমান",
+        "done": "ঠিক আছে"
+      },
+      "selectDestination": "গন্তব্য বাছুন",
+      "country": "দেশ",
+      "countrySearch": "দেশের নাম লিখুন",
+      "visaCategory": "ভিসার ধরন",
+      "citizenship": "নাগরিকত্ব",
+      "currentLocation": "বর্তমান অবস্থান",
+      "activityCategory": "কার্যক্রমের ধরন",
+      "countries": {
+        "bangladesh": "বাংলাদেশ",
+        "saudi-arabia": "সৌদি আরব",
+        "arab-emirates": "আরব আমিরাত",
+        "united-states": "যুক্তরাষ্ট্র",
+        "united-kingdom": "যুক্তরাজ্য",
+        "canada": "কানাডা",
+        "australia": "অস্ট্রেলিয়া",
+        "japan": "জাপান",
+        "france": "ফ্রান্স",
+        "malaysia": "মালয়েশিয়া",
+        "singapore": "সিঙ্গাপুর",
+        "thailand": "থাইল্যান্ড",
+        "india": "ভারত",
+        "maldives": "মালদ্বীপ",
+        "indonesia": "ইন্দোনেশিয়া"
+      },
+      "visaCategories": {
+        "tourist": "ট্যুরিস্ট ভিসা",
+        "business": "বিজনেস ভিসা",
+        "student": "স্টুডেন্ট ভিসা",
+        "work": "ওয়ার্ক ভিসা",
+        "medical": "মেডিকেল ভিসা",
+        "transit": "ট্রানজিট ভিসা"
+      },
+      "activityCategories": {
+        "sightseeing": "দর্শনীয় স্থান",
+        "water-sports": "ওয়াটার স্পোর্টস",
+        "desert-safari": "মরুভূমি সাফারি",
+        "food": "খাবার",
+        "culture": "সংস্কৃতি ও ঐতিহ্য",
+        "adventure": "অ্যাডভেঞ্চার"
       }
     }
   }

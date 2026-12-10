@@ -2,14 +2,24 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { BsCalendar2Date, BsListUl } from "react-icons/bs";
-import { FaPassport } from "react-icons/fa";
-import { FiActivity, FiCheck, FiSearch } from "react-icons/fi";
+import {
+  FaPassport,
+  FaShieldAlt,
+  FaUserCircle,
+  FaWarehouse,
+} from "react-icons/fa";
+import { FiActivity, FiSearch } from "react-icons/fi";
+import { LiaPassportSolid } from "react-icons/lia";
 import { MdOutlineMyLocation } from "react-icons/md";
 import { PiBedFill, PiSuitcaseRollingFill } from "react-icons/pi";
-import BookingSelect from "@/components/home/BookingSelect";
+import BookingSelect, { BookingField } from "@/components/home/BookingSelect";
+import { OptionList, SearchList } from "@/components/home/BookingOptions";
 import DatePicker, { startOfDay } from "@/components/home/DatePicker";
+import DateRangePicker from "@/components/home/DateRangePicker";
+import GuestPicker from "@/components/home/GuestPicker";
+import { activityCategories, countries, visaCategories } from "@/data/booking";
 import {
   bookingDestinations,
   bookingTabs,
@@ -17,34 +27,53 @@ import {
   customItineraryHref,
   heroIntlLocale,
 } from "@/data/hero";
+import { gsap } from "@/lib/gsap";
 import { localizeHref } from "@/lib/i18n/routes";
-import { setupPrimaryButtonHover } from "@/lib/motion";
+import { reduced, setupPrimaryButtonHover } from "@/lib/motion";
 import { cx, focusRing, primaryButtonDark } from "@/lib/ui";
+
+const iconSize = "size-5 lg:size-5.5";
 
 const tabIcon = {
   tours: (active) => (
     <PiSuitcaseRollingFill
       aria-hidden="true"
-      className={cx(
-        "size-5 lg:size-5.5",
-        active ? "text-on-primary" : "text-primary",
-      )}
+      className={cx(iconSize, active ? "text-on-primary" : "text-accent")}
     />
   ),
-  hotels: () => (
-    <PiBedFill aria-hidden="true" className="size-5 text-accent lg:size-5.5" />
+  hotels: (active) => (
+    <PiBedFill
+      aria-hidden="true"
+      className={cx(iconSize, active ? "text-on-primary" : "text-accent")}
+    />
   ),
-  visa: () => (
+  visa: (active) => (
     <FaPassport
       aria-hidden="true"
-      className="size-5 text-primary lg:size-5.5"
+      className={cx(iconSize, active ? "text-on-primary" : "text-primary")}
     />
   ),
-  experience: () => (
-    <span className="grid size-5 place-items-center rounded-md bg-accent text-on-primary lg:size-5.5">
+  experience: (active) => (
+    <span
+      className={cx(
+        "grid place-items-center rounded-md",
+        iconSize,
+        active ? "bg-surface text-primary" : "bg-accent text-on-primary",
+      )}
+    >
       <FiActivity aria-hidden="true" className="size-3.5" />
     </span>
   ),
+};
+
+// Experience has 3 fields like Tours; Hotels and Visa have 4.
+const threeFields = "lg:grid-cols-[376fr_298fr_298fr_171fr]";
+const fourFields = "lg:grid-cols-2 xl:grid-cols-[249fr_231fr_231fr_243fr_158fr]";
+const gridColumns = {
+  tours: threeFields,
+  hotels: fourFields,
+  visa: fourFields,
+  experience: threeFields,
 };
 
 const isoDate = (date) =>
@@ -54,21 +83,55 @@ const isoDate = (date) =>
     String(date.getDate()).padStart(2, "0"),
   ].join("-");
 
+const initialForm = {
+  tours: { destination: "", type: "", date: null },
+  hotels: {
+    destination: "",
+    checkIn: null,
+    checkOut: null,
+    adults: 1,
+    children: 0,
+    rooms: 1,
+  },
+  visa: { destination: "", category: "", citizenship: "", location: "" },
+  experience: { destination: "", category: "", date: null },
+};
+
 export default function BookingCard({ content, lang }) {
   const router = useRouter();
   const locale = heroIntlLocale[lang] ?? heroIntlLocale.en;
 
   const [tab, setTab] = useState(bookingTabs[0].id);
-  const [destination, setDestination] = useState("");
-  const [tourType, setTourType] = useState("");
-  const [date, setDate] = useState(null);
+  const [form, setForm] = useState(initialForm);
   const [openField, setOpenField] = useState(null);
-  const [query, setQuery] = useState("");
+
+  const gridRef = useRef(null);
+  const checkInRef = useRef(null);
+  const checkOutRef = useRef(null);
+  const shownTab = useRef(tab);
+
+  const values = form[tab];
+  const setValues = (patch) =>
+    setForm((current) => ({
+      ...current,
+      [tab]: { ...current[tab], ...patch },
+    }));
 
   // "Today" is read on the client so a statically built page never shows a stale date.
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setDate(startOfDay(new Date()));
+      const today = startOfDay(new Date());
+      const tomorrow = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() + 1,
+      );
+      setForm((current) => ({
+        ...current,
+        tours: { ...current.tours, date: today },
+        hotels: { ...current.hotels, checkIn: today, checkOut: tomorrow },
+        experience: { ...current.experience, date: today },
+      }));
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
@@ -85,6 +148,18 @@ export default function BookingCard({ content, lang }) {
 
   useEffect(() => setupPrimaryButtonHover(document), []);
 
+  // Simple linear fade when switching tabs.
+  useEffect(() => {
+    if (shownTab.current === tab) return;
+    shownTab.current = tab;
+    if (reduced()) return;
+    gsap.fromTo(
+      gridRef.current,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.2, ease: "none", clearProps: "opacity" },
+    );
+  }, [tab]);
+
   const fmt = useMemo(
     () => ({
       dayMonth: new Intl.DateTimeFormat(locale, {
@@ -94,6 +169,7 @@ export default function BookingCard({ content, lang }) {
       weekday: new Intl.DateTimeFormat(locale, { weekday: "long" }),
       year: new Intl.DateTimeFormat(locale, { year: "numeric" }),
       count: new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }),
+      number: new Intl.NumberFormat(locale),
     }),
     [locale],
   );
@@ -102,40 +178,252 @@ export default function BookingCard({ content, lang }) {
     setOpenField((current) => (current === id ? null : id));
   const close = () => setOpenField(null);
 
-  const visibleDestinations = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase(locale);
-    return bookingDestinations.filter(({ id }) =>
-      content.destinations[id].toLocaleLowerCase(locale).includes(needle),
+  const pick = (key) => (value) => {
+    setValues({ [key]: value });
+    close();
+  };
+
+  const changeTab = (id) => {
+    close();
+    setTab(id);
+  };
+
+  // Shared props for every dropdown field.
+  const fieldProps = (id) => ({
+    id,
+    open: openField === id,
+    onToggle: () => toggle(id),
+    onClose: close,
+  });
+
+  const toOptions = (ids, names) => ids.map((id) => ({ id, text: names[id] }));
+
+  const destinationOptions = bookingDestinations.map(({ id, tours }) => ({
+    id,
+    text: content.destinations[id],
+    sub: content.destination,
+    badge:
+      tab === "tours"
+        ? { value: fmt.count.format(tours), label: content.tourBadge }
+        : null,
+  }));
+
+  const destinationField = ({ title, label, options }) => (
+    <BookingSelect
+      {...fieldProps("destination")}
+      icon={MdOutlineMyLocation}
+      title={
+        options.find(({ id }) => id === values.destination)?.text ?? title
+      }
+      label={label}
+    >
+      <SearchList
+        label={label}
+        placeholder={content.destinationSearch}
+        emptyText={content.destinationEmpty}
+        options={options}
+        value={values.destination}
+        onPick={pick("destination")}
+        locale={locale}
+      />
+    </BookingSelect>
+  );
+
+  const listField = ({ id, icon, label, ids, names, muted }) => (
+    <BookingSelect
+      {...fieldProps(id)}
+      icon={icon}
+      title={values[id] ? names[values[id]] : content.select}
+      muted={muted && !values[id]}
+      label={label}
+    >
+      <OptionList
+        label={label}
+        options={toOptions(ids, names)}
+        value={values[id]}
+        onPick={pick(id)}
+      />
+    </BookingSelect>
+  );
+
+  const countryField = ({ id, icon, label }) => (
+    <BookingSelect
+      {...fieldProps(id)}
+      icon={icon}
+      title={values[id] ? content.countries[values[id]] : content.select}
+      label={label}
+    >
+      <SearchList
+        label={label}
+        placeholder={content.countrySearch}
+        emptyText={content.destinationEmpty}
+        options={toOptions(countries, content.countries)}
+        value={values[id]}
+        onPick={pick(id)}
+        locale={locale}
+      />
+    </BookingSelect>
+  );
+
+  const dateField = () => (
+    <BookingSelect
+      {...fieldProps("date")}
+      icon={BsCalendar2Date}
+      title={values.date ? fmt.dayMonth.format(values.date) : content.select}
+      label={
+        values.date
+          ? `${fmt.weekday.format(values.date)} ${fmt.year.format(values.date)}`
+          : content.date
+      }
+      popup="dialog"
+      panelLabel={content.datePicker}
+    >
+      <DatePicker
+        value={values.date}
+        onSelect={pick("date")}
+        locale={locale}
+        prevLabel={content.prevMonth}
+        nextLabel={content.nextMonth}
+      />
+    </BookingSelect>
+  );
+
+  const stayField = (id, ref, key, label) => (
+    <div ref={ref} data-booking-field className="min-w-0">
+      <BookingField
+        icon={BsCalendar2Date}
+        title={values[key] ? fmt.dayMonth.format(values[key]) : content.select}
+        label={label}
+        aria-haspopup="dialog"
+        aria-expanded={openField === id}
+        aria-controls="stay-panel"
+        onClick={() => toggle(id)}
+      />
+    </div>
+  );
+
+  const roomText = (
+    values.rooms === 1 ? content.roomOne : content.roomMany
+  )?.replace("{n}", fmt.number.format(values.rooms ?? 1));
+
+  const renderFields = () => {
+    if (tab === "hotels") {
+      return (
+        <>
+          {destinationField({
+            title: content.whereTo,
+            label: content.destination,
+            options: destinationOptions,
+          })}
+          {stayField("checkIn", checkInRef, "checkIn", content.checkIn)}
+          {stayField("checkOut", checkOutRef, "checkOut", content.checkOut)}
+          <BookingSelect
+            {...fieldProps("guests")}
+            icon={FaUserCircle}
+            title={content.guestSummary
+              .replace("{adults}", fmt.number.format(values.adults))
+              .replace("{children}", fmt.number.format(values.children))}
+            label={roomText}
+            popup="dialog"
+            panelLabel={content.guests.title}
+          >
+            <GuestPicker
+              value={values}
+              onChange={(key, value) => setValues({ [key]: value })}
+              onDone={close}
+              labels={content.guests}
+              format={(n) => fmt.number.format(n)}
+            />
+          </BookingSelect>
+        </>
+      );
+    }
+
+    if (tab === "visa") {
+      return (
+        <>
+          {destinationField({
+            title: content.selectDestination,
+            label: content.country,
+            options: toOptions(countries, content.countries),
+          })}
+          {listField({
+            id: "category",
+            icon: LiaPassportSolid,
+            label: content.visaCategory,
+            ids: visaCategories,
+            names: content.visaCategories,
+            muted: true,
+          })}
+          {countryField({
+            id: "citizenship",
+            icon: FaShieldAlt,
+            label: content.citizenship,
+          })}
+          {countryField({
+            id: "location",
+            icon: FaWarehouse,
+            label: content.currentLocation,
+          })}
+        </>
+      );
+    }
+
+    return (
+      <>
+        {destinationField({
+          title: content.select,
+          label: content.destination,
+          options: destinationOptions,
+        })}
+        {tab === "experience" ? (
+          <>
+            {listField({
+              id: "category",
+              icon: BsListUl,
+              label: content.activityCategory,
+              ids: activityCategories,
+              names: content.activityCategories,
+              muted: true,
+            })}
+            {dateField()}
+          </>
+        ) : (
+          <>
+            {dateField()}
+            {listField({
+              id: "type",
+              icon: BsListUl,
+              label: content.typeLabel,
+              ids: bookingTourTypes,
+              names: content.tourTypes,
+              muted: true,
+            })}
+          </>
+        )}
+      </>
     );
-  }, [query, content.destinations, locale]);
-
-  const pickDestination = (id) => {
-    setDestination(id);
-    setQuery("");
-    close();
-  };
-
-  const pickTourType = (id) => {
-    setTourType(id);
-    close();
-  };
-
-  const pickDate = (value) => {
-    setDate(value);
-    close();
   };
 
   const onSubmit = (event) => {
     event.preventDefault();
     const params = new URLSearchParams();
-    if (destination) params.set("destination", destination);
-    if (date) params.set("date", isoDate(date));
-    if (tourType) params.set("type", tourType);
+    Object.entries(values).forEach(([key, value]) => {
+      if (value === "" || value === null) return;
+      params.set(key, value instanceof Date ? isoDate(value) : String(value));
+    });
 
     const { href } = bookingTabs.find(({ id }) => id === tab);
     const search = params.toString();
     router.push(localizeHref(lang, search ? `${href}?${search}` : href));
   };
+
+  const stayPicking =
+    openField === "checkIn"
+      ? "start"
+      : openField === "checkOut"
+        ? "end"
+        : null;
 
   return (
     <form
@@ -156,7 +444,7 @@ export default function BookingCard({ content, lang }) {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setTab(id)}
+              onClick={() => changeTab(id)}
               className={cx(
                 "transition-ui flex h-15 min-w-12 flex-col items-center justify-center gap-1 rounded-xl border px-2 text-xs font-semibold",
                 "lg:h-12 lg:min-w-0 lg:flex-row lg:gap-2.5 lg:rounded-pill lg:px-4.5 lg:text-base",
@@ -173,158 +461,55 @@ export default function BookingCard({ content, lang }) {
         })}
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[376fr_298fr_298fr_171fr] lg:gap-6">
-        <BookingSelect
-          id="destination"
-          icon={MdOutlineMyLocation}
-          title={
-            destination ? content.destinations[destination] : content.select
-          }
-          label={content.destination}
-          open={openField === "destination"}
-          onToggle={() => toggle("destination")}
-          onClose={close}
-        >
-          <div className="flex h-12 items-center gap-2 border-b border-line px-4">
-            <FiSearch
-              aria-hidden="true"
-              className="size-4.5 shrink-0 text-primary"
-            />
-            <input
-              type="text"
-              data-autofocus
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={content.destinationSearch}
-              aria-label={content.destinationSearch}
-              autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
-            />
-          </div>
-
-          <div
-            role="listbox"
-            aria-label={content.destination}
-            className="scroll-thin max-h-58 overflow-y-auto p-1.5"
-          >
-            {visibleDestinations.length === 0 && (
-              <p className="px-3 py-4 text-sm text-muted">
-                {content.destinationEmpty}
-              </p>
-            )}
-            {visibleDestinations.map(({ id, tours }) => (
-              <button
-                key={id}
-                type="button"
-                role="option"
-                aria-selected={destination === id}
-                data-stagger
-                onClick={() => pickDestination(id)}
-                className={cx(
-                  "transition-ui flex w-full items-center gap-3 rounded-field px-3 py-1 text-left",
-                  "hover:bg-primary/5 focus-visible:bg-primary/5",
-                  focusRing,
-                  destination === id && "bg-primary/10",
-                )}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium leading-5 text-ink">
-                    {content.destinations[id]}
-                  </span>
-                  <span className="block text-xs leading-4 text-muted">
-                    {content.destination}
-                  </span>
-                </span>
-                <span className="grid size-9 shrink-0 place-content-center rounded-full bg-primary text-center text-on-primary">
-                  <span className="text-xs font-semibold leading-3.5">
-                    {fmt.count.format(tours)}
-                  </span>
-                  <span className="text-[9px] leading-3">
-                    {content.tourBadge}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </BookingSelect>
-
-        <BookingSelect
-          id="date"
-          icon={BsCalendar2Date}
-          title={date ? fmt.dayMonth.format(date) : content.select}
-          label={
-            date
-              ? `${fmt.weekday.format(date)} ${fmt.year.format(date)}`
-              : content.date
-          }
-          popup="dialog"
-          panelLabel={content.datePicker}
-          open={openField === "date"}
-          onToggle={() => toggle("date")}
-          onClose={close}
-        >
-          <DatePicker
-            value={date}
-            onSelect={pickDate}
-            locale={locale}
-            prevLabel={content.prevMonth}
-            nextLabel={content.nextMonth}
-          />
-        </BookingSelect>
-
-        <BookingSelect
-          id="type"
-          icon={BsListUl}
-          title={tourType ? content.tourTypes[tourType] : content.select}
-          muted={!tourType}
-          label={content.typeLabel}
-          open={openField === "type"}
-          onToggle={() => toggle("type")}
-          onClose={close}
-        >
-          <div
-            role="listbox"
-            aria-label={content.typeLabel}
-            className="scroll-thin max-h-58 overflow-y-auto p-1.5"
-          >
-            {bookingTourTypes.map((id, index) => (
-              <button
-                key={id}
-                type="button"
-                role="option"
-                aria-selected={tourType === id}
-                data-stagger
-                data-autofocus={
-                  tourType === id || (!tourType && index === 0) ? "" : undefined
-                }
-                onClick={() => pickTourType(id)}
-                className={cx(
-                  "transition-ui flex min-h-11 w-full items-center justify-between gap-3 rounded-field px-3 text-left text-sm font-medium text-ink",
-                  "hover:bg-primary/5 focus-visible:bg-primary/5",
-                  focusRing,
-                  tourType === id && "bg-primary/10 text-primary",
-                )}
-              >
-                {content.tourTypes[id]}
-                {tourType === id && (
-                  <FiCheck aria-hidden="true" className="size-4 shrink-0" />
-                )}
-              </button>
-            ))}
-          </div>
-        </BookingSelect>
+      <div
+        ref={gridRef}
+        role="tabpanel"
+        className={cx(
+          "relative grid gap-5 md:grid-cols-2 lg:gap-6",
+          gridColumns[tab],
+        )}
+      >
+        {/* Keyed by tab so a panel never carries state to another tab. */}
+        <Fragment key={tab}>{renderFields()}</Fragment>
 
         <button
           type="submit"
           data-primary-button
           className={cx(
             "flex h-12 w-full items-center justify-center gap-2 rounded-field text-[15px] font-semibold tracking-wide uppercase md:h-14 lg:h-16",
+            // Four fields in two columns: the button takes the whole last row.
+            (tab === "hotels" || tab === "visa") &&
+              "md:col-span-2 xl:col-span-1",
             primaryButtonDark,
           )}
         >
           <FiSearch aria-hidden="true" className="size-5" />
           {content.search}
         </button>
+
+        {tab === "hotels" && (
+          <DateRangePicker
+            picking={stayPicking}
+            anchorRef={openField === "checkOut" ? checkOutRef : checkInRef}
+            containerRef={gridRef}
+            start={values.checkIn}
+            end={values.checkOut}
+            onApply={(checkIn, checkOut) => {
+              setValues({ checkIn, checkOut });
+              close();
+            }}
+            onCancel={close}
+            locale={locale}
+            lang={lang}
+            labels={{
+              dates: content.datePicker,
+              prevMonth: content.prevMonth,
+              nextMonth: content.nextMonth,
+              cancel: content.cancel,
+              apply: content.apply,
+            }}
+          />
+        )}
       </div>
 
       <p className="mt-3 text-sm text-body lg:mt-4">
