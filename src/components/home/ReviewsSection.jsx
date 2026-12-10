@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import Image from "next/image";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
@@ -20,6 +21,12 @@ const useIsoLayoutEffect =
 const imageFor = (id) => `/images/home/reviews/${id}.jpg`;
 
 const AUTOPLAY_SECONDS = 5;
+
+/* Autoplay is on by default unless the visitor prefers reduced motion.
+   The server always renders it as off, the browser corrects it on hydration. */
+const subscribeNothing = () => () => {};
+const getAutoplayDefault = () => !reduced();
+const getServerAutoplayDefault = () => false;
 
 const RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-forest";
@@ -66,16 +73,16 @@ function Words({ text, attr, closing = "" }) {
 
 export default function ReviewsSection({ content, lang }) {
   const rootRef = useRef(null);
-  const busyRef = useRef(false);
+  /* Number of transition halves (photo, text) still running. */
+  const pendingRef = useRef(0);
   const dirRef = useRef(1);
   const prevIndexRef = useRef(0);
+  const prevShownRef = useRef(0);
   const swipeRef = useRef(null);
   const tweenRef = useRef(null);
   const syncRef = useRef(() => {});
   const stepRef = useRef(() => {});
   const holdRef = useRef({
-    hover: false,
-    focus: false,
     view: true,
     hidden: false,
   });
@@ -87,31 +94,42 @@ export default function ReviewsSection({ content, lang }) {
   const items = content.items;
   const n = items.length;
 
+  /* `view` drives the photo, counter and progress bar and changes immediately.
+     `shown` drives the quote and author and changes once the old text has left. */
   const [view, setView] = useState({ index: 0, prev: -1 });
-  const [playing, setPlaying] = useState(false);
+  const [shown, setShown] = useState(0);
   const { index, prev } = view;
-  const current = items[index];
+  const current = items[shown];
 
-  /* ---------- navigation: text leaves, index changes, new content enters ---------- */
+  /* null = the visitor has not touched the play/pause button yet */
+  const autoplayDefault = useSyncExternalStore(
+    subscribeNothing,
+    getAutoplayDefault,
+    getServerAutoplayDefault,
+  );
+  const [userPlaying, setUserPlaying] = useState(null);
+  const playing = userPlaying ?? autoplayDefault;
+
+  /* ---------- navigation: photo wipes while the old text leaves and the new text enters ---------- */
 
   const go = (dir) => {
-    if (busyRef.current || n < 2) return;
+    if (pendingRef.current > 0 || n < 2) return;
     const root = rootRef.current;
     const next = (index + dir + n) % n;
     dirRef.current = dir;
 
-    const commit = () =>
-      setView((v) => ({ index: next, prev: v.index }));
+    const showPhoto = () => setView((v) => ({ index: next, prev: v.index }));
 
     if (!root || reduced()) {
-      commit();
+      showPhoto();
+      setShown(next);
       return;
     }
 
-    busyRef.current = true;
+    pendingRef.current = 2;
     const m = getMotion();
     gsap
-      .timeline({ onComplete: commit })
+      .timeline({ onComplete: () => setShown(next) })
       .to(
         gsap.utils.toArray("[data-q-word]", root),
         {
@@ -127,8 +145,14 @@ export default function ReviewsSection({ content, lang }) {
         { autoAlpha: 0, y: -12, duration: m.exit * 1.6, ease: EASE.in },
         0,
       );
+
+    /* Same tick as the text exit, so both start together. */
+    showPhoto();
   };
-  stepRef.current = go;
+
+  useIsoLayoutEffect(() => {
+    stepRef.current = go;
+  });
 
   const onKeyDown = (e) => {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -145,40 +169,34 @@ export default function ReviewsSection({ content, lang }) {
     if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
   };
 
-  /* ---------- the "enter" half of the transition ---------- */
+  /* ---------- photo + counter: starts the moment the review changes ---------- */
 
   useIsoLayoutEffect(() => {
     if (prevIndexRef.current === index) return;
     prevIndexRef.current = index;
 
     const root = rootRef.current;
-    if (!root) {
-      busyRef.current = false;
+    const layer = root?.querySelector(`[data-layer="${index}"]`);
+
+    if (reduced() || !layer) {
+      pendingRef.current = Math.max(0, pendingRef.current - 1);
       return;
     }
 
     const m = getMotion();
     const dir = dirRef.current;
-    const $ = (s) => gsap.utils.toArray(s, root);
-    const layer = root.querySelector(`[data-layer="${index}"]`);
-
-    if (reduced() || !layer) {
-      busyRef.current = false;
-      return;
-    }
 
     const tl = gsap.timeline({
       defaults: { ease: EASE.out },
       onComplete: () => {
-        busyRef.current = false;
+        pendingRef.current = Math.max(0, pendingRef.current - 1);
       },
     });
 
     tl.fromTo(
       layer,
       {
-        clipPath:
-          dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)",
+        clipPath: dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)",
       },
       {
         clipPath: "inset(0% 0% 0% 0%)",
@@ -195,17 +213,46 @@ export default function ReviewsSection({ content, lang }) {
         0,
       )
       .fromTo(
-        $("[data-q-word]"),
-        { yPercent: 115 },
-        { yPercent: 0, duration: m.reveal * 0.9, stagger: 0.012 },
-        0.1,
-      )
-      .fromTo(
-        $("[data-counter-num]"),
+        gsap.utils.toArray("[data-counter-num]", root),
         { yPercent: dir > 0 ? 100 : -100 },
         { yPercent: 0, duration: m.slide },
-        0.1,
-      )
+        0,
+      );
+
+    return () => {
+      tl.kill();
+    };
+  }, [index]);
+
+  /* ---------- quote + author: the "enter" half ---------- */
+
+  useIsoLayoutEffect(() => {
+    if (prevShownRef.current === shown) return;
+    prevShownRef.current = shown;
+
+    const root = rootRef.current;
+
+    if (reduced() || !root) {
+      pendingRef.current = Math.max(0, pendingRef.current - 1);
+      return;
+    }
+
+    const m = getMotion();
+    const $ = (s) => gsap.utils.toArray(s, root);
+
+    const tl = gsap.timeline({
+      defaults: { ease: EASE.out },
+      onComplete: () => {
+        pendingRef.current = Math.max(0, pendingRef.current - 1);
+      },
+    });
+
+    tl.fromTo(
+      $("[data-q-word]"),
+      { yPercent: 115 },
+      { yPercent: 0, duration: m.reveal * 0.9, stagger: 0.012 },
+      0,
+    )
       .fromTo(
         $("[data-author]"),
         { autoAlpha: 0, y: 16 },
@@ -215,27 +262,24 @@ export default function ReviewsSection({ content, lang }) {
           duration: m.slide,
           clearProps: "opacity,visibility,transform",
         },
-        0.45,
+        0.2,
       )
       .fromTo(
         $("[data-avatar]"),
         { scale: 0.7 },
         { scale: 1, duration: m.slide, ease: "back.out(2)" },
-        0.45,
+        0.2,
       );
 
     return () => {
       tl.kill();
-      busyRef.current = false;
     };
-  }, [index]);
+  }, [shown]);
 
-  /* ---------- autoplay (pauses on hover, focus, off-screen, hidden tab) ---------- */
+  /* ---------- autoplay: only the play/pause button stops it ---------- */
 
-  useEffect(() => {
-    if (!reduced()) setPlaying(true);
-  }, []);
-
+  /* It also waits while the section is off-screen or the tab is hidden,
+     so nothing changes while nobody can see it. */
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -244,29 +288,11 @@ export default function ReviewsSection({ content, lang }) {
     const sync = () => {
       const t = tweenRef.current;
       if (!t) return;
-      if (hold.hover || hold.focus || !hold.view || hold.hidden) t.pause();
+      if (!hold.view || hold.hidden) t.pause();
       else t.play();
     };
     syncRef.current = sync;
 
-    const enter = (e) => {
-      if (e.pointerType !== "mouse") return;
-      hold.hover = true;
-      sync();
-    };
-    const leave = () => {
-      hold.hover = false;
-      sync();
-    };
-    const focusIn = () => {
-      hold.focus = true;
-      sync();
-    };
-    const focusOut = (e) => {
-      if (root.contains(e.relatedTarget)) return;
-      hold.focus = false;
-      sync();
-    };
     const visibility = () => {
       hold.hidden = document.hidden;
       sync();
@@ -279,18 +305,10 @@ export default function ReviewsSection({ content, lang }) {
       { threshold: 0.4 },
     );
 
-    root.addEventListener("pointerenter", enter);
-    root.addEventListener("pointerleave", leave);
-    root.addEventListener("focusin", focusIn);
-    root.addEventListener("focusout", focusOut);
     document.addEventListener("visibilitychange", visibility);
     io.observe(root);
 
     return () => {
-      root.removeEventListener("pointerenter", enter);
-      root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("focusin", focusIn);
-      root.removeEventListener("focusout", focusOut);
       document.removeEventListener("visibilitychange", visibility);
       io.disconnect();
     };
@@ -649,11 +667,7 @@ export default function ReviewsSection({ content, lang }) {
                   aria-hidden={i !== index || undefined}
                   className={cx(
                     "absolute inset-0",
-                    i === index
-                      ? "z-20"
-                      : i === prev
-                        ? "z-10"
-                        : "invisible",
+                    i === index ? "z-20" : i === prev ? "z-10" : "invisible",
                   )}
                 >
                   <Image
@@ -739,7 +753,7 @@ export default function ReviewsSection({ content, lang }) {
 
               <button
                 type="button"
-                onClick={() => setPlaying((p) => !p)}
+                onClick={() => setUserPlaying(!playing)}
                 aria-label={playing ? content.pause : content.play}
                 aria-pressed={playing}
                 className={cx(
