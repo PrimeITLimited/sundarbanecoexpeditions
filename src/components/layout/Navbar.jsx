@@ -12,7 +12,7 @@ import {
 } from "react-icons/fa";
 import { FiPhone } from "react-icons/fi";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
-import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
+import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import {
   EASE,
   closePanel,
@@ -28,6 +28,7 @@ import { usePathname } from "next/navigation";
 
 export default function Navbar({ navbarData }) {
   const pathname = usePathname();
+  const isHome = /^\/((en)|(bn))\/?$/.test(pathname);
   const navRef = useRef(null);
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -60,36 +61,104 @@ export default function Navbar({ navbarData }) {
 
   useGSAP(() => {
     registerGsapPlugins();
-    const m = getMotion();
-    const cleanupPrimaryButtons = setupPrimaryButtonHover(navRef.current);
+    const nav = navRef.current;
+    const cleanupPrimaryButtons = setupPrimaryButtonHover(nav);
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
+    const reduceMotion = reduced();
 
-    if (reduced()) {
-      gsap.set(navRef.current, { clearProps: "transform,opacity" });
-      return;
-    }
+    const DURATION = 0.25; // slide speed in seconds
+    const REVEAL_ZONE = 24; // px from the top that reveals the navbar
+    const SCROLL_STEP = 6; // px of scrolling before it reacts
+    const TOP_AREA = 80; // always visible this close to the page top
 
-    gsap.fromTo(
-      navRef.current,
-      { y: -30, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: m.navbarLoad, ease: "power3.out" },
-    );
+    let lastScrollY = window.scrollY;
+    let hidden = false;
 
-    const trigger = ScrollTrigger.create({
-      start: "top -80",
-      end: 99999,
-      onEnter: () => {
-        setScrolled(true);
+    const slide = (hide) => {
+      if (hide === hidden) return;
+      hidden = hide;
+      if (!hide) gsap.set(nav, { visibility: "visible" });
+      gsap.to(nav, {
+        yPercent: hide ? -100 : 0,
+        duration: DURATION,
+        ease: "none",
+        overwrite: true,
+        onComplete: () => {
+          if (hide) gsap.set(nav, { visibility: "hidden" });
+        },
+      });
+    };
+
+    // Don't hide while the user is using the navbar
+    const isInUse = () =>
+      nav.matches(":hover") ||
+      nav.querySelector(":focus-visible") !== null ||
+      searchRef.current?.dataset.open === "true";
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > TOP_AREA);
+
+      if (!desktopQuery.matches || reduceMotion) return;
+
+      if (y <= TOP_AREA) {
+        lastScrollY = y;
+        slide(false);
+        return;
+      }
+
+      const delta = y - lastScrollY;
+      if (Math.abs(delta) < SCROLL_STEP) return;
+      lastScrollY = y;
+
+      if (delta < 0) slide(false);
+      else if (!isInUse()) slide(true);
+    };
+
+    const handleMouseMove = (event) => {
+      if (desktopQuery.matches && event.clientY <= REVEAL_ZONE) slide(false);
+    };
+
+    const handleViewportChange = () => {
+      hidden = false;
+      lastScrollY = window.scrollY;
+      gsap.killTweensOf(nav);
+      gsap.set(nav, { clearProps: "transform,visibility,opacity" });
+    };
+
+    // Page load animation
+    if (!reduceMotion) {
+      if (desktopQuery.matches) {
         gsap.fromTo(
-          navRef.current,
+          nav,
           { yPercent: -100 },
-          { yPercent: 0, duration: m.navbarScroll, ease: "power3.out" },
+          { yPercent: 0, duration: DURATION, ease: "none" },
         );
-      },
-      onLeaveBack: () => setScrolled(false),
-    });
+      } else {
+        // Mobile: same as before
+        gsap.fromTo(
+          nav,
+          { y: -30, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: getMotion().navbarLoad,
+            ease: EASE.out,
+          },
+        );
+      }
+    }
+    setScrolled(window.scrollY > TOP_AREA);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    desktopQuery.addEventListener("change", handleViewportChange);
 
     return () => {
-      trigger.kill();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleMouseMove);
+      desktopQuery.removeEventListener("change", handleViewportChange);
+      gsap.killTweensOf(nav);
       cleanupPrimaryButtons();
     };
   }, []);
@@ -255,8 +324,8 @@ export default function Navbar({ navbarData }) {
     <>
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-50 h-17.5 border-b text-on-dark transition-ui lg:h-21.5 ${
-          scrolled
+        className={`fixed inset-x-0 top-0 z-50 h-17.5 border-b text-on-dark transition-[background-color,border-color,box-shadow] duration-200 ease-linear lg:h-21.5 ${
+          scrolled || !isHome
             ? "border-transparent bg-ink shadow-soft"
             : "border-on-dark/20 bg-transparent"
         }`}
