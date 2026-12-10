@@ -3,6 +3,7 @@ import { isSupportedLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { Suspense } from "react";
 import HeroSlider from "@/components/home/HeroSlider";
+import IntroSection from "@/components/home/IntroSection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -26,7 +27,10 @@ async function LocaleHomeContent({ params }) {
 
   return (
     <main>
-      <HeroSlider content={dictionary.hero} lang={lang} />
+      <div className="min-h-screen">
+        <HeroSlider content={dictionary.hero} lang={lang} />
+      </div>
+      <IntroSection content={dictionary.intro} lang={lang} />
     </main>
   );
 }

@@ -32,3 +32,10 @@ export const primaryButtonDark = cx(
   "primary-button primary-button-dark text-on-primary",
   focusRing,
 );
+
+export const secondaryButton = cx(
+  "secondary-button inline-flex items-center gap-8 rounded-banner py-2 pl-5 pr-2 text-[15px] font-semibold",
+  focusRing,
+);
+
+export const secondaryButtonChip = "secondary-button__chip h-10 w-14 rounded-lg";

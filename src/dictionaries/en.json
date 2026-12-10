@@ -167,5 +167,28 @@
         "adventure": "Adventure"
       }
     }
+  },
+  "intro": {
+    "quote": "We plan every Sundarban journey as a slow, guided adventure—built to bring you closer to the river, the forest and the people who call it home",
+    "photoCaption": "A quiet morning on the river, deep in the Sundarban.",
+    "images": {
+      "portrait": {
+        "alt": "A traveller enjoying soft morning light beside a Sundarban river"
+      },
+      "scenery": { "alt": "Mangrove forest along a Sundarban river" }
+    },
+    "rating": { "value": 5, "label": "Traveller rating" },
+    "cta": {
+      "text": "Explore the Sundarban with trusted local guides.",
+      "button": "Book now"
+    },
+    "stats": {
+      "title": "Trips planned this year",
+      "items": [
+        { "label": "Sundarban", "value": 70 },
+        { "label": "Abroad", "value": 30 },
+        { "label": "Visa", "value": 20 }
+      ]
+    }
   }
 }
