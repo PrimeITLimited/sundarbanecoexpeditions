@@ -325,5 +325,62 @@
         "rating": 5
       }
     ]
+  },
+  "reviews": {
+    "title": "Travellers who found their rhythm on the river",
+    "prev": "Previous review",
+    "next": "Next review",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "items": [
+      {
+        "id": "r1",
+        "name": "Ayesha Rahman",
+        "meta": "Sundarban Classic",
+        "quote": "Our guide knew every creek and every bird call. I came for the tigers and stayed for the quiet mornings on the river."
+      },
+      {
+        "id": "r2",
+        "name": "Tanvir Hasan",
+        "meta": "Houseboat Weekend",
+        "quote": "Everything was planned for us, from the boat to the meals, so we could simply look out at the mangroves and relax."
+      },
+      {
+        "id": "r3",
+        "name": "Nusrat Jahan",
+        "meta": "Royal Bengal Trail",
+        "quote": "The small group made all the difference. We never felt rushed, and the guides always had a story to tell."
+      },
+      {
+        "id": "r4",
+        "name": "Sabbir Ahmed",
+        "meta": "Family trip to the Sundarban",
+        "quote": "I was nervous about travelling with my parents, but the team looked after every detail with real patience."
+      },
+      {
+        "id": "r5",
+        "name": "Maliha Karim",
+        "meta": "Sunrise River Cruise",
+        "quote": "The sunrise cruise was the calmest hour of my year. Golden light, warm tea and not another boat in sight."
+      },
+      {
+        "id": "r6",
+        "name": "Imran Chowdhury",
+        "meta": "Bangkok City Break",
+        "quote": "Visa, flights and stay were handled in one place. For the first time, planning a trip felt easy."
+      },
+      {
+        "id": "r7",
+        "name": "Farzana Islam",
+        "meta": "Wildlife Photography Tour",
+        "quote": "The tour was perfectly timed. The spotters knew exactly where to wait, and we came home with photos we are proud of."
+      },
+      {
+        "id": "r8",
+        "name": "Rafi Khan",
+        "meta": "Birdwatch Retreat",
+        "quote": "From the first message to the last goodbye, the team felt like friends who happened to know the Sundarban inside out."
+      }
+    ]
   }
 }
