@@ -110,18 +110,20 @@ export default function BookNowButton({
         "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
       );
       const magnetX = gsap.quickTo(el, "x", {
-        duration: 0.6,
+        duration: 0.18,
         ease: "power3.out",
       });
       const magnetY = gsap.quickTo(el, "y", {
-        duration: 0.6,
+        duration: 0.18,
         ease: "power3.out",
       });
       const onPointerMove = (event) => {
         if (!magnetic.matches || motion.matches) return;
         const rect = el.getBoundingClientRect();
-        magnetX((event.clientX - (rect.left + rect.width / 2)) * 0.28);
-        magnetY((event.clientY - (rect.top + rect.height / 2)) * 0.4);
+        const centerX = rect.left + rect.width / 2 - gsap.getProperty(el, "x");
+        const centerY = rect.top + rect.height / 2 - gsap.getProperty(el, "y");
+        magnetX((event.clientX - centerX) * 0.28);
+        magnetY((event.clientY - centerY) * 0.4);
       };
 
       // ---- Timeline ----------------------------------------------------
@@ -269,7 +271,7 @@ export default function BookNowButton({
         backgroundColor: `var(--book-now-background, ${PRIMARY})`,
         ...props.style,
       }}
-      className={`book-now-button relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-[var(--book-now-text,var(--color-on-primary,#fff))] outline-none transition-[color,transform] duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
+      className={`book-now-button relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-[var(--book-now-text,var(--color-on-primary,#fff))] outline-none transition-colors duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
     >
       {/* Ink layer: above the blue, below the content */}
       <span
