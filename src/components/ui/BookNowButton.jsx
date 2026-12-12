@@ -55,8 +55,16 @@ export default function BookNowButton({
       const [pool] = select("[data-pool]");
       const drops = select("[data-drop]");
 
-      // Box moves right by the label's full width
-      const boxX = () => label.current.offsetWidth;
+      // Move the box to the inner right edge, including stretched buttons
+      const boxX = () => {
+        const s = getComputedStyle(el);
+        return (
+          el.clientWidth -
+          box.current.offsetWidth -
+          parseFloat(s.paddingLeft) -
+          parseFloat(s.paddingRight)
+        );
+      };
 
       // Label moves left so its spacing ends up mirrored
       const labelX = () => {
@@ -241,6 +249,7 @@ export default function BookNowButton({
         tl.progress(0).invalidate().progress(progress);
         draw();
       });
+      observer.observe(el);
       observer.observe(label.current);
       observer.observe(box.current);
 
