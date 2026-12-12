@@ -19,7 +19,7 @@ const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /* Swap these paths for your real photos (portrait 2:3 works best). */
-const imageFor = (id) => `/images/home/package/${id}.jpg`;
+const imageFor = (id) => `/images/home/packages/${id}.jpg`;
 
 /* Where each card sits. "park" = hidden behind the open card. */
 const FEATURED_AREA = "[grid-area:1/1/2/5] lg:[grid-area:1/3/4/4]";

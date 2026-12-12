@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
 import { getNavbarData } from "@/lib/i18n/routes";
+import Footer from "@/components/layout/Footer";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -53,6 +55,7 @@ async function LocaleLayoutContent({ children, params }) {
   if (!isSupportedLocale(lang)) notFound();
 
   const navbarData = await getNavbarData(lang);
+  const dictionary = await getDictionary(lang);
 
   return (
     <>
@@ -63,6 +66,7 @@ async function LocaleLayoutContent({ children, params }) {
       />
       <Navbar navbarData={navbarData} />
       {children}
+      <Footer content={dictionary.footer} lang={lang} />
     </>
   );
 }

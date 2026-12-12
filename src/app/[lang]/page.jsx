@@ -7,6 +7,8 @@ import IntroSection from "@/components/home/IntroSection";
 import JourneySection from "@/components/home/JourneySection";
 import PackagesSection from "@/components/home/PackagesSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
+import TopPackagesSection from "@/components/home/TopPackagesSection";
+import FaqSection from "@/components/home/FaqSection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -33,8 +35,10 @@ async function LocaleHomeContent({ params }) {
       <HeroSlider content={dictionary.hero} lang={lang} />
       <IntroSection content={dictionary.intro} lang={lang} />
       <JourneySection content={dictionary.journey} lang={lang} />
+      <TopPackagesSection content={dictionary.topPackages} lang={lang} />
       <PackagesSection content={dictionary.packages} lang={lang} />
       <ReviewsSection content={dictionary.reviews} lang={lang} />
+      <FaqSection content={dictionary.faq} lang={lang} />
     </main>
   );
 }

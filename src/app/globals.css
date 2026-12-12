@@ -552,6 +552,63 @@
     transform: translateX(0);
     transition: transform var(--motion-slide) var(--ease-smooth-out);
   }
+  .intro-book-button--blue::before {
+    background: var(--color-primary);
+  }
+
+  .intro-book-button--blue:is(:hover, :focus-visible) {
+    color: var(--color-on-primary);
+  }
+
+  .intro-book-button--blue:is(:hover, :focus-visible) .intro-book-button__chip {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+  /* ---- Footer: light version of the Book now button (needs the --blue rules) ---- */
+  .intro-book-button--light {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .intro-book-button--light .intro-book-button__chip {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .intro-book-button--light:is(:hover, :focus-visible) {
+    color: var(--color-on-primary);
+  }
+
+  .intro-book-button--light:is(:hover, :focus-visible)
+    .intro-book-button__chip {
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  /* ---- Footer: text that rolls up on hover ---- */
+  .footer-roll {
+    display: inline-grid;
+    overflow: hidden;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+
+  .footer-roll > span {
+    grid-area: 1 / 1;
+    transition: transform var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .footer-roll > span:last-child {
+    transform: translateY(125%);
+  }
+
+  .footer-link:is(:hover, :focus-visible) .footer-roll > span:first-child {
+    transform: translateY(-125%);
+  }
+
+  .footer-link:is(:hover, :focus-visible) .footer-roll > span:last-child {
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

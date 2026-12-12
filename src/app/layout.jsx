@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${poppins.variable} ${playfair.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full h-500 flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
