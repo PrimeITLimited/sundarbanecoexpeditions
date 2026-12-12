@@ -14,6 +14,7 @@ import { FiActivity, FiSearch } from "react-icons/fi";
 import { LiaPassportSolid } from "react-icons/lia";
 import { MdOutlineMyLocation } from "react-icons/md";
 import { PiBedFill, PiSuitcaseRollingFill } from "react-icons/pi";
+import BookNowButton from "@/components/ui/BookNowButton";
 import BookingSelect, { BookingField } from "@/components/home/BookingSelect";
 import { OptionList, SearchList } from "@/components/home/BookingOptions";
 import DatePicker, { startOfDay } from "@/components/home/DatePicker";
@@ -30,7 +31,7 @@ import {
 import { gsap } from "@/lib/gsap";
 import { localizeHref } from "@/lib/i18n/routes";
 import { reduced, setupPrimaryButtonHover } from "@/lib/motion";
-import { cx, focusRing, primaryButtonDark } from "@/lib/ui";
+import { cx, focusRing } from "@/lib/ui";
 
 const iconSize = "size-5 lg:size-5.5";
 
@@ -472,20 +473,17 @@ export default function BookingCard({ content, lang }) {
         {/* Keyed by tab so a panel never carries state to another tab. */}
         <Fragment key={tab}>{renderFields()}</Fragment>
 
-        <button
+        <BookNowButton
           type="submit"
-          data-primary-button
+          text={content.search}
+          icon={FiSearch}
           className={cx(
-            "flex h-12 w-full items-center justify-center gap-2 rounded-field text-[15px] font-semibold tracking-wide uppercase md:h-14 lg:h-16",
+            "w-full tracking-wide uppercase",
             // Four fields in two columns: the button takes the whole last row.
             (tab === "hotels" || tab === "visa") &&
               "md:col-span-2 xl:col-span-1",
-            primaryButtonDark,
           )}
-        >
-          <FiSearch aria-hidden="true" className="size-5" />
-          {content.search}
-        </button>
+        />
 
         {tab === "hotels" && (
           <DateRangePicker
