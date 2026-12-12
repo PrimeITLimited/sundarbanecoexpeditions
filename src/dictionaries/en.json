@@ -191,6 +191,14 @@
       ]
     }
   },
+  "homeSections": {
+    "intro": "About the Sundarban",
+    "journey": "Our journeys",
+    "topPackages": "Featured tours",
+    "packages": "Travel packages",
+    "reviews": "Traveller stories",
+    "faq": "Travel questions"
+  },
   "journey": {
     "title": "Sundarban journeys, planned end to end",
     "pills": [

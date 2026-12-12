@@ -9,6 +9,7 @@ import PackagesSection from "@/components/home/PackagesSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import TopPackagesSection from "@/components/home/TopPackagesSection";
 import FaqSection from "@/components/home/FaqSection";
+import SectionDivider from "@/components/home/SectionDivider";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -33,11 +34,41 @@ async function LocaleHomeContent({ params }) {
   return (
     <main>
       <HeroSlider content={dictionary.hero} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.intro}
+        number={2}
+        lang={lang}
+      />
       <IntroSection content={dictionary.intro} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.journey}
+        number={3}
+        lang={lang}
+      />
       <JourneySection content={dictionary.journey} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.topPackages}
+        number={4}
+        lang={lang}
+      />
       <TopPackagesSection content={dictionary.topPackages} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.packages}
+        number={5}
+        lang={lang}
+      />
       <PackagesSection content={dictionary.packages} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.reviews}
+        number={6}
+        lang={lang}
+      />
       <ReviewsSection content={dictionary.reviews} lang={lang} />
+      <SectionDivider
+        label={dictionary.homeSections.faq}
+        number={7}
+        lang={lang}
+      />
       <FaqSection content={dictionary.faq} lang={lang} />
     </main>
   );
