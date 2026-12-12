@@ -10,6 +10,7 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import BookNowButton from "@/components/ui/BookNowButton";
 import { Flip } from "gsap/Flip";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
@@ -711,23 +712,16 @@ export default function PackagesSection({ content, lang }) {
                 )}
 
                 {featured && (
-                  <Link
+                  <BookNowButton
                     data-extra
+                    text={`${content.cta} (${content.currency}${nf.format(item.price)})`}
                     href={href}
                     className={cx(
-                      "package-cta absolute inset-x-[4%] bottom-[3%] z-20",
+                      "inset-x-[4%] bottom-[3%] z-20 justify-between",
                       focusRing,
                     )}
-                  >
-                    <span className="package-cta__label">
-                      {content.cta} ({content.currency}
-                      {nf.format(item.price)})
-                    </span>
-                    <span className="package-cta__chip" aria-hidden="true">
-                      <ArrowIcon className="package-cta__arrow package-cta__arrow--out" />
-                      <ArrowIcon className="package-cta__arrow package-cta__arrow--in" />
-                    </span>
-                  </Link>
+                    style={{ position: "absolute", display: "flex" }}
+                  />
                 )}
               </div>
             );

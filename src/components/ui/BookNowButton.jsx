@@ -39,6 +39,7 @@ export default function BookNowButton({
   ease = "expo.inOut",
   icon: Icon = FiArrowRight,
   type = "button",
+  variant = "default",
   ...props
 }) {
   const root = useRef(null);
@@ -104,6 +105,25 @@ export default function BookNowButton({
         origin.y = event.clientY - rect.top;
       };
 
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const magnetic = window.matchMedia(
+        "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+      );
+      const magnetX = gsap.quickTo(el, "x", {
+        duration: 0.6,
+        ease: "power3.out",
+      });
+      const magnetY = gsap.quickTo(el, "y", {
+        duration: 0.6,
+        ease: "power3.out",
+      });
+      const onPointerMove = (event) => {
+        if (!magnetic.matches || motion.matches) return;
+        const rect = el.getBoundingClientRect();
+        magnetX((event.clientX - (rect.left + rect.width / 2)) * 0.28);
+        magnetY((event.clientY - (rect.top + rect.height / 2)) * 0.4);
+      };
+
       // ---- Timeline ----------------------------------------------------
       const tl = gsap
         .timeline({
@@ -163,7 +183,6 @@ export default function BookNowButton({
       draw();
 
       // ---- Events ------------------------------------------------------
-      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let hover = false;
       let focus = false;
 
@@ -186,10 +205,14 @@ export default function BookNowButton({
           // Fully covered, so the drain point can move to the exit unseen
           if (tl.progress() === 1) setOrigin(e);
           hover = false;
+          magnetX(0);
+          magnetY(0);
           update();
         },
         pointercancel: () => {
           hover = false;
+          magnetX(0);
+          magnetY(0);
           update();
         },
         focus: () => {
@@ -205,6 +228,7 @@ export default function BookNowButton({
         },
       };
 
+      el.addEventListener("pointermove", onPointerMove);
       Object.entries(listeners).forEach(([name, fn]) =>
         el.addEventListener(name, fn)
       );
@@ -220,6 +244,7 @@ export default function BookNowButton({
 
       return () => {
         observer.disconnect();
+        el.removeEventListener("pointermove", onPointerMove);
         Object.entries(listeners).forEach(([name, fn]) =>
           el.removeEventListener(name, fn)
         );
@@ -239,8 +264,12 @@ export default function BookNowButton({
       {...props}
       {...(href ? { href } : { type })}
       ref={root}
-      style={{ backgroundColor: PRIMARY, ...props.style }}
-      className={`relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-white outline-none transition-transform duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
+      data-variant={variant}
+      style={{
+        backgroundColor: `var(--book-now-background, ${PRIMARY})`,
+        ...props.style,
+      }}
+      className={`book-now-button relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-[var(--book-now-text,var(--color-on-primary,#fff))] outline-none transition-[color,transform] duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
     >
       {/* Ink layer: above the blue, below the content */}
       <span
@@ -261,11 +290,17 @@ export default function BookNowButton({
             <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
           </filter>
           <g opacity="0.4">
-            <g filter={`url(#${gooId})`} style={{ fill: INK }}>
+            <g
+              filter={`url(#${gooId})`}
+              style={{ fill: `var(--book-now-ink, ${INK})` }}
+            >
               <circle data-bleed r="0" />
             </g>
           </g>
-          <g filter={`url(#${gooId})`} style={{ fill: INK }}>
+          <g
+            filter={`url(#${gooId})`}
+            style={{ fill: `var(--book-now-ink, ${INK})` }}
+          >
             <circle data-pool r="0" />
             {DROPS.map((_, i) => (
               <circle key={i} data-drop r="0" />
@@ -275,7 +310,7 @@ export default function BookNowButton({
         <span
           data-seal
           className="absolute inset-0 opacity-0"
-          style={{ backgroundColor: INK }}
+          style={{ backgroundColor: `var(--book-now-ink, ${INK})` }}
         />
       </span>
 
@@ -283,7 +318,7 @@ export default function BookNowButton({
         <span
           ref={box}
           aria-hidden="true"
-          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-white text-[var(--color-ink,#0b0b0b)]"
+          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-[var(--book-now-icon-background,#fff)] text-[var(--book-now-icon-color,var(--color-ink,#0b0b0b))] transition-colors duration-200"
         >
           <span data-arrow className="relative block">
             <Icon className="block size-6" />

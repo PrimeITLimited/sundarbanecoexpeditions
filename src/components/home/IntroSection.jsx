@@ -2,30 +2,15 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import BookNowButton from "@/components/ui/BookNowButton";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
-import { cx, secondaryButton, secondaryButtonChip } from "@/lib/ui";
+import { cx } from "@/lib/ui";
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const SWATCH = ["bg-ink", "bg-ink/55", "bg-hatch"];
-
-function ArrowIcon({ className }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={cx("h-5 w-5 fill-none stroke-current", className)}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function QuoteWords({ text }) {
   const words = text.trim().split(/\s+/);
@@ -527,23 +512,7 @@ export default function IntroSection({ content, lang }) {
                 {content.cta.text}
               </p>
               <div data-side-button>
-                <Link href={href} className={secondaryButton}>
-                  <span className="secondary-button__label">
-                    <span className="secondary-button__text secondary-button__text--out">
-                      {content.cta.button}
-                    </span>
-                    <span
-                      className="secondary-button__text secondary-button__text--in"
-                      aria-hidden="true"
-                    >
-                      {content.cta.button}
-                    </span>
-                  </span>
-                  <span className={secondaryButtonChip} aria-hidden="true">
-                    <ArrowIcon className="secondary-button__arrow secondary-button__arrow--out" />
-                    <ArrowIcon className="secondary-button__arrow secondary-button__arrow--in" />
-                  </span>
-                </Link>
+                <BookNowButton text={content.cta.button} href={href} />
               </div>
             </div>
 

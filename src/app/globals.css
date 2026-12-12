@@ -585,6 +585,20 @@
     color: var(--color-primary);
   }
 
+  .book-now-button[data-variant="footer"] {
+    --book-now-background: var(--color-surface);
+    --book-now-ink: var(--color-primary);
+    --book-now-text: var(--color-ink);
+    --book-now-icon-background: var(--color-ink);
+    --book-now-icon-color: var(--color-on-dark);
+  }
+
+  .book-now-button[data-variant="footer"]:is(:hover, :focus-visible) {
+    --book-now-text: var(--color-on-primary);
+    --book-now-icon-background: var(--color-surface);
+    --book-now-icon-color: var(--color-primary);
+  }
+
   /* ---- Footer: text that rolls up on hover ---- */
   .footer-roll {
     display: inline-grid;

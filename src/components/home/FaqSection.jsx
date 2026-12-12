@@ -8,10 +8,10 @@ import {
   useRef,
   useState,
 } from "react";
-import Link from "next/link";
+import BookNowButton from "@/components/ui/BookNowButton";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
-import { cx, focusRing } from "@/lib/ui";
+import { cx } from "@/lib/ui";
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -28,21 +28,6 @@ const RING_INSET =
 /* Hover-to-open tuning (milliseconds) */
 const HOVER_DELAY = 110; // pause before a hover opens a row
 const HOVER_LOCK = 520; // ignore hovers while rows are resizing
-
-function ArrowIcon({ className }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={cx("h-5 w-5 fill-none stroke-current", className)}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function Words({ text, attr }) {
   const words = text.trim().split(/\s+/);
@@ -520,29 +505,7 @@ export default function FaqSection({ content, lang }) {
             </div>
 
             <div data-book>
-              <Link
-                href={href}
-                className={cx(
-                  "intro-book-button intro-book-button--blue",
-                  focusRing,
-                )}
-              >
-                <span className="intro-book-button__label">
-                  <span className="intro-book-button__text intro-book-button__text--out">
-                    {content.bookNow}
-                  </span>
-                  <span
-                    className="intro-book-button__text intro-book-button__text--in"
-                    aria-hidden="true"
-                  >
-                    {content.bookNow}
-                  </span>
-                </span>
-                <span className="intro-book-button__chip" aria-hidden="true">
-                  <ArrowIcon className="intro-book-button__arrow intro-book-button__arrow--out" />
-                  <ArrowIcon className="intro-book-button__arrow intro-book-button__arrow--in" />
-                </span>
-              </Link>
+              <BookNowButton text={content.bookNow} href={href} />
             </div>
           </div>
         </div>

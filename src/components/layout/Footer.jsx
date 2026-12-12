@@ -10,7 +10,8 @@ import {
 import Link from "next/link";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
-import { cx, focusRing } from "@/lib/ui";
+import BookNowButton from "@/components/ui/BookNowButton";
+import { cx } from "@/lib/ui";
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -404,31 +405,13 @@ export default function Footer({ content, lang }) {
             </h2>
 
             <div data-book className="mt-[clamp(1.5rem,5svh,3rem)]">
-              <div data-magnet className="inline-block">
-                <Link
+              <div className="inline-block">
+                <BookNowButton
+                  text={content.bookNow}
                   href={href}
-                  className={cx(
-                    "intro-book-button intro-book-button--blue intro-book-button--light",
-                    focusRing,
-                    "focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
-                  )}
-                >
-                  <span className="intro-book-button__label">
-                    <span className="intro-book-button__text intro-book-button__text--out">
-                      {content.bookNow}
-                    </span>
-                    <span
-                      className="intro-book-button__text intro-book-button__text--in"
-                      aria-hidden="true"
-                    >
-                      {content.bookNow}
-                    </span>
-                  </span>
-                  <span className="intro-book-button__chip" aria-hidden="true">
-                    <ArrowIcon className="intro-book-button__arrow intro-book-button__arrow--out" />
-                    <ArrowIcon className="intro-book-button__arrow intro-book-button__arrow--in" />
-                  </span>
-                </Link>
+                  variant="footer"
+                  className="focus-visible:ring-offset-ink"
+                />
               </div>
             </div>
           </div>
