@@ -33,11 +33,13 @@ export default function Navbar({ navbarData }) {
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
   const dropdownRef = useRef(null);
+  const pinnedDropdownRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [pinnedDropdown, setPinnedDropdown] = useState(null);
 
   const searchSuggestions = navbarData.menu.flatMap((item) =>
     item.children
@@ -298,13 +300,35 @@ export default function Navbar({ navbarData }) {
 
   const openDropdownPanel = useCallback((wrapper) => {
     const panel = wrapper.querySelector("[data-navbar-dropdown]");
+    if (panel?.dataset.open === "true") return;
     openPanel(panel, panel?.querySelectorAll("[role='menuitem']"));
   }, []);
 
   const closeDropdownPanel = useCallback((wrapper) => {
     const panel = wrapper.querySelector("[data-navbar-dropdown]");
+    if (panel?.dataset.open !== "true") return;
     closePanel(panel, panel?.querySelectorAll("[role='menuitem']"));
   }, []);
+
+  const closePinnedDropdown = useCallback(() => {
+    const wrapper = pinnedDropdownRef.current;
+    if (!wrapper) return;
+
+    pinnedDropdownRef.current = null;
+    setPinnedDropdown(null);
+    closeDropdownPanel(wrapper);
+  }, [closeDropdownPanel]);
+
+  useEffect(() => {
+    if (!pinnedDropdown) return;
+
+    const handlePointerDown = (event) => {
+      if (!pinnedDropdown.contains(event.target)) closePinnedDropdown();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [pinnedDropdown, closePinnedDropdown]);
 
   useGSAP(() => {
     const panels = document.querySelectorAll("[data-navbar-dropdown]");
@@ -362,17 +386,35 @@ export default function Navbar({ navbarData }) {
                   key={item.label}
                   className="group relative flex min-h-11 items-center"
                   onMouseEnter={(event) => {
-                    if (item.children) openDropdownPanel(event.currentTarget);
+                    if (
+                      item.children &&
+                      (!pinnedDropdownRef.current ||
+                        pinnedDropdownRef.current === event.currentTarget)
+                    ) {
+                      openDropdownPanel(event.currentTarget);
+                    }
                   }}
                   onMouseLeave={(event) => {
-                    if (item.children) closeDropdownPanel(event.currentTarget);
+                    if (
+                      item.children &&
+                      pinnedDropdownRef.current !== event.currentTarget
+                    ) {
+                      closeDropdownPanel(event.currentTarget);
+                    }
                   }}
                   onFocus={(event) => {
-                    if (item.children) openDropdownPanel(event.currentTarget);
+                    if (
+                      item.children &&
+                      (!pinnedDropdownRef.current ||
+                        pinnedDropdownRef.current === event.currentTarget)
+                    ) {
+                      openDropdownPanel(event.currentTarget);
+                    }
                   }}
                   onBlur={(event) => {
                     if (
                       item.children &&
+                      pinnedDropdownRef.current !== event.currentTarget &&
                       !event.currentTarget.contains(event.relatedTarget)
                     ) {
                       closeDropdownPanel(event.currentTarget);
@@ -384,6 +426,19 @@ export default function Navbar({ navbarData }) {
                       <button
                         type="button"
                         aria-haspopup="menu"
+                        onClick={(event) => {
+                          const wrapper = event.currentTarget.parentElement;
+                          if (pinnedDropdownRef.current === wrapper) {
+                            closePinnedDropdown();
+                          } else {
+                            if (pinnedDropdownRef.current) {
+                              closePinnedDropdown();
+                            }
+                            pinnedDropdownRef.current = wrapper;
+                            setPinnedDropdown(wrapper);
+                            openDropdownPanel(wrapper);
+                          }
+                        }}
                         className={navPill(isActive || item.active)}
                       >
                         {item.label}
@@ -405,6 +460,7 @@ export default function Navbar({ navbarData }) {
                               key={child.label}
                               href={child.href}
                               role="menuitem"
+                              onClick={closePinnedDropdown}
                               className="block px-4 py-2 text-sm font-medium text-ink transition-ui hover:bg-cream hover:text-primary focus-visible:bg-cream focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                             >
                               {child.label}

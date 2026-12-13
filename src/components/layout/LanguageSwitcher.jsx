@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { usePathname } from "next/navigation";
 import { FaCaretDown } from "react-icons/fa";
@@ -17,6 +17,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
   const pathname = usePathname();
   const wrapperRef = useRef(null);
   const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const drawer = variant === "drawer";
 
   const pathSegments = pathname.split("/").filter(Boolean);
@@ -50,33 +51,52 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
   }, []);
 
   const openMenu = useCallback(() => {
+    const panel = wrapperRef.current?.querySelector("[data-language-dropdown]");
     setOpen(true);
-    openPanel(
-      wrapperRef.current?.querySelector("[data-language-dropdown]"),
-      wrapperRef.current?.querySelectorAll("[role='menuitem']"),
-    );
+    if (panel?.dataset.open !== "true") {
+      openPanel(panel, wrapperRef.current?.querySelectorAll("[role='menuitem']"));
+    }
   }, []);
 
   const closeMenu = useCallback(() => {
+    const panel = wrapperRef.current?.querySelector("[data-language-dropdown]");
     setOpen(false);
-    closePanel(
-      wrapperRef.current?.querySelector("[data-language-dropdown]"),
-      wrapperRef.current?.querySelectorAll("[role='menuitem']"),
-    );
+    if (panel?.dataset.open === "true") {
+      closePanel(panel, wrapperRef.current?.querySelectorAll("[role='menuitem']"));
+    }
   }, []);
+
+  useEffect(() => {
+    if (!pinned) return;
+
+    const handlePointerDown = (event) => {
+      if (!wrapperRef.current?.contains(event.target)) {
+        setPinned(false);
+        closeMenu();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [pinned, closeMenu]);
 
   return (
     <div
       ref={wrapperRef}
       className={`relative flex items-center ${drawer ? "w-full" : "min-h-11"}`}
       onMouseEnter={() => {
-        if (!drawer) openMenu();
+        if (!drawer && !pinned) openMenu();
       }}
       onMouseLeave={() => {
-        if (!drawer) closeMenu();
+        if (!drawer && !pinned) closeMenu();
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        if (
+          !pinned &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          closeMenu();
+        }
       }}
     >
       {drawer ? (
@@ -85,7 +105,15 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
           aria-label={`Change language, current language ${current.label}`}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => (open ? closeMenu() : openMenu())}
+          onClick={() => {
+            if (pinned) {
+              setPinned(false);
+              closeMenu();
+            } else {
+              setPinned(true);
+              openMenu();
+            }
+          }}
           className="flex h-11 w-full items-center justify-between rounded-field border border-line px-3 text-ink transition-ui hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span className="flex items-center gap-2">
@@ -110,7 +138,15 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
           aria-label={`Change language, current language ${current.label}`}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => (open ? closeMenu() : openMenu())}
+          onClick={() => {
+            if (pinned) {
+              setPinned(false);
+              closeMenu();
+            } else {
+              setPinned(true);
+              openMenu();
+            }
+          }}
           className="flex h-11 items-center gap-2 rounded-pill border border-on-dark/40 px-3 text-on-dark transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span
@@ -146,6 +182,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
                 role="menuitem"
                 aria-current={active ? "true" : undefined}
                 onClick={() => {
+                  setPinned(false);
                   closeMenu();
                   onNavigate?.();
                 }}
