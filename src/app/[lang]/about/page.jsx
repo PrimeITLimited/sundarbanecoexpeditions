@@ -1,14 +1,51 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isSupportedLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import AboutHero from "@/components/about/AboutHero";
+import AboutStory from "@/components/about/AboutStory";
+import AboutStats from "@/components/about/AboutStats";
+import AboutValues from "@/components/about/AboutValues";
+import AboutTeam from "@/components/about/AboutTeam";
+import AboutProcess from "@/components/about/AboutProcess";
+import AboutCta from "@/components/about/AboutCta";
+import ReviewsSection from "@/components/home/ReviewsSection";
+
+export async function generateMetadata({ params }) {
+  "use cache";
+  const { lang } = await params;
+  if (!isSupportedLocale(lang)) return {};
+  return {
+    title: lang === "bn" ? "আমাদের সম্পর্কে | গোফ্লাই" : "About us | GoFly",
+    description:
+      lang === "bn"
+        ? "স্থানীয় গাইড আর ছোট দলের সঙ্গে সুন্দরবন ভ্রমণ, এবং আমাদের গল্প।"
+        : "Small-group Sundarban journeys with local guides, and the story behind them.",
+    alternates: {
+      canonical: `/${lang}/about`,
+      languages: { en: "/en/about", bn: "/bn/about" },
+    },
+  };
+}
 
 async function AboutPageContent({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) notFound();
-  const language = lang === "bn" ? "Bangla" : "English";
+
+  const dictionary = await getDictionary(lang);
+  const about = dictionary?.about;
+  if (!about) notFound();
+
   return (
-    <main className="min-h-screen pt-32 text-center text-3xl font-bold">
-      Hello from {language} About
+    <main>
+      <AboutHero content={about.hero} lang={lang} />
+      <AboutStory content={about.story} lang={lang} />
+      <AboutStats content={about.stats} lang={lang} />
+      <AboutValues content={about.values} lang={lang} />
+      <AboutTeam content={about.team} lang={lang} />
+      <AboutProcess content={about.process} lang={lang} />
+      <ReviewsSection content={dictionary.reviews} lang={lang} />
+      <AboutCta content={about.cta} lang={lang} />
     </main>
   );
 }

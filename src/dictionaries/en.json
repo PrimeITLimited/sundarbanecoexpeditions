@@ -553,5 +553,162 @@
       { "label": "Privacy policy", "href": "/privacy" }
     ],
     "backToTop": "Back to top"
+  },
+  "about": {
+    "hero": {
+      "imageAlt": "A traditional boat moving through the Sundarban waterways at dawn",
+      "breadcrumb": {
+        "label": "Breadcrumb",
+        "home": "Home",
+        "current": "About us"
+      },
+      "title": "Born on the river, guided by the people who call it home",
+      "text": "GoFly Travel.co plans small-group Sundarban journeys and trips abroad, with local guides, honest planning and no rush.",
+      "bookNow": "Plan my trip",
+      "scrollLabel": "Our story",
+      "badge": "Local guides • Small groups • Honest planning • ",
+      "facts": [
+        {
+          "title": "Local guides on every trip",
+          "text": "People who grew up on these waters lead the way."
+        },
+        {
+          "title": "Small groups",
+          "text": "Unhurried days with room to look, listen and breathe."
+        },
+        {
+          "title": "One team, start to finish",
+          "text": "Booking, stays, permits and visa support in one place."
+        }
+      ]
+    },
+    "story": {
+      "title": "A slower way to see the Sundarban",
+      "statement": "We started with a simple belief: the Sundarban is best seen slowly, with people who know it. So we plan every trip around small groups, local guides and unhurried days on the water, and we take care of the rest, from permits and meals to visas for trips abroad.",
+      "bookNow": "Plan my trip",
+      "rating": { "value": 5, "label": "Traveller rating" },
+      "images": {
+        "main": { "alt": "Mangrove forest along a quiet Sundarban creek" },
+        "side": { "alt": "A guide and travellers on a river boat" }
+      }
+    },
+    "stats": {
+      "title": "A track record you can ask about.",
+      "items": [
+        { "value": 1800, "suffix": "+", "label": "Guests hosted" },
+        { "value": 24, "label": "Tour packages" },
+        { "value": 15, "label": "Local guides" },
+        { "value": 5, "decimals": 1, "label": "Traveller rating" }
+      ],
+      "ticker": [
+        "Sundarban",
+        "Mangroves",
+        "River cruises",
+        "Wildlife",
+        "Houseboats",
+        "Visa support"
+      ]
+    },
+    "values": {
+      "title": "What we stand for",
+      "text": "Four promises we plan every trip around.",
+      "items": [
+        {
+          "id": "local",
+          "icon": "compass",
+          "title": "Local first",
+          "text": "Guides, boatmen and hosts from the communities you visit, so your money and your stories stay local."
+        },
+        {
+          "id": "safe",
+          "icon": "shield",
+          "title": "Safe by design",
+          "text": "Briefed groups and plans that respect tides, weather and the forest."
+        },
+        {
+          "id": "light",
+          "icon": "leaf",
+          "title": "Light on the land",
+          "text": "Small groups, less waste and routes that keep the mangroves quiet."
+        },
+        {
+          "id": "honest",
+          "icon": "heart",
+          "title": "Honest and personal",
+          "text": "Clear plans, no surprises, and a real person to answer when you message us."
+        }
+      ]
+    },
+    "team": {
+      "title": "The people who know the river",
+      "text": "Meet the guides who will be beside you on the water.",
+      "show": "Show",
+      "yearsLabel": "years on the river",
+      "items": [
+        {
+          "id": "rahim",
+          "name": "Rahim Uddin",
+          "role": "Lead river guide",
+          "bio": "Knows every creek and every bird call, and never hurries a sunrise.",
+          "years": 12,
+          "languages": ["Bangla", "English"]
+        },
+        {
+          "id": "sultana",
+          "name": "Sultana Akter",
+          "role": "Forest trail guide",
+          "bio": "Leads quiet walks along the mangrove trails and reads the forest like a book.",
+          "years": 8,
+          "languages": ["Bangla", "English"]
+        },
+        {
+          "id": "kamal",
+          "name": "Kamal Hossain",
+          "role": "Boat captain",
+          "bio": "Steady hands, patient eyes and a gift for finding the calmest channel.",
+          "years": 15,
+          "languages": ["Bangla"]
+        },
+        {
+          "id": "nasrin",
+          "name": "Nasrin Jahan",
+          "role": "Trip planner",
+          "bio": "Turns your dates and wishes into an itinerary that feels easy.",
+          "years": 6,
+          "languages": ["Bangla", "English", "Hindi"]
+        }
+      ]
+    },
+    "process": {
+      "title": "From first message to the river's edge",
+      "text": "A simple path, with a real person beside you at every step.",
+      "bookNow": "Start planning",
+      "steps": [
+        {
+          "title": "Tell us your plan",
+          "text": "Share your dates, group size and what you hope to see. A short message is enough."
+        },
+        {
+          "title": "We design the route",
+          "text": "We shape an itinerary with stays, meals and permits, and you can adjust anything."
+        },
+        {
+          "title": "Travel with local guides",
+          "text": "Meet your guide, step onto the boat and let the river set the pace."
+        },
+        {
+          "title": "Come home with stories",
+          "text": "We stay in touch after the trip, and we are ready for the next one."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready for the river?",
+      "text": "Tell us when you want to go and we will plan the rest.",
+      "bookNow": "Book now",
+      "bigText": "GoFly",
+      "callLabel": "Or call us",
+      "phone": { "text": "+880 1711 533 865", "href": "tel:+8801711533865" }
+    }
   }
 }
