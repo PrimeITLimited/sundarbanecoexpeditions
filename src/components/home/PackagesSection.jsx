@@ -119,6 +119,66 @@ function Words({ text }) {
   ));
 }
 
+/*
+ * Name, description and rating of one package.
+ * `live` is the visible copy. The other copies are invisible and only reserve
+ * space, so the panel is always as tall as the longest package.
+ */
+function PackageInfo({ item, ratingText, ratingLabel, isBn, live = false }) {
+  const anim = live ? { "data-info-item": true } : {};
+
+  return (
+    <div
+      aria-hidden={live ? undefined : true}
+      className={cx(
+        "flex min-w-0 flex-col justify-between gap-8 [grid-area:1/1]",
+        !live && "pointer-events-none invisible",
+      )}
+    >
+      <div>
+        <p className="overflow-hidden pb-[0.1em]">
+          <span
+            {...anim}
+            className={cx(
+              "block text-[clamp(1.875rem,min(0.8rem_+_2.4vw,0.5rem_+_5.2svh),3.75rem)] font-light text-ink",
+              isBn ? "leading-[1.35]" : "leading-[1.05] tracking-[-0.03em]",
+            )}
+          >
+            {item.name}
+          </span>
+        </p>
+        <p
+          {...anim}
+          className="mt-4 max-w-[34ch] text-[clamp(1rem,0.6rem_+_0.6vw,1.375rem)] font-light leading-relaxed text-body"
+        >
+          {item.description}
+        </p>
+      </div>
+
+      <div {...anim}>
+        <p className="flex items-center gap-3 text-ink">
+          <svg
+            data-star={live ? true : undefined}
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-7 w-7 fill-accent"
+          >
+            <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" />
+          </svg>
+          <span
+            data-count={live ? item.rating : undefined}
+            data-decimals={live ? "1" : undefined}
+            className="text-2xl tabular-nums"
+          >
+            {ratingText}
+          </span>
+        </p>
+        <p className="mt-1 text-sm text-muted">{ratingLabel}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function PackagesSection({ content, lang }) {
   const rootRef = useRef(null);
   const flipRef = useRef(null);
@@ -176,6 +236,9 @@ export default function PackagesSection({ content, lang }) {
     }
     return map;
   }, [filtered, activeIndex, n]);
+
+  /* Slots that need an invisible cell to hold the grid open while cards fly. */
+  const cells = ["c", ...Object.values(slots).filter((s) => s !== "c")];
 
   /* ---------- navigation (records the Flip state, then changes React state) ---------- */
 
@@ -242,6 +305,8 @@ export default function PackagesSection({ content, lang }) {
       duration: m.reveal * 1.1,
       ease: "power3.inOut",
       scale: false,
+      /* Take flying cards out of the layout, so their size can't stretch the grid. */
+      absolute: true,
     });
 
     const id = active?.id ?? null;
@@ -430,6 +495,17 @@ export default function PackagesSection({ content, lang }) {
           clearProps: "opacity,visibility,transform",
         },
         0,
+      ).fromTo(
+        $("[data-star]"),
+        { scale: 0, rotate: -120, transformOrigin: "50% 50%" },
+        {
+          scale: 1,
+          rotate: 0,
+          duration: m.slide,
+          ease: "back.out(2.2)",
+          clearProps: "transform",
+        },
+        0.25,
       );
       const rating = one("[data-info] [data-count]");
       if (rating) tl.add(countTween(rating, locale, 1.2), 0.2);
@@ -440,22 +516,23 @@ export default function PackagesSection({ content, lang }) {
       const tl = gsap.timeline({ defaults: { ease: EASE.out } });
       tl.fromTo(
         $("[data-counter]"),
-        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 0, x: -24 },
         {
           autoAlpha: 1,
-          y: 0,
+          x: 0,
           duration: m.slide,
           clearProps: "opacity,visibility,transform",
         },
         0,
       ).fromTo(
         $("[data-nav-btn]"),
-        { autoAlpha: 0, scale: 0.6 },
+        { autoAlpha: 0, y: 20, scale: 0.85 },
         {
           autoAlpha: 1,
+          y: 0,
           scale: 1,
           duration: m.slide,
-          ease: "back.out(2)",
+          ease: "back.out(1.6)",
           stagger: 0.1,
           clearProps: "opacity,visibility,transform",
         },
@@ -657,6 +734,15 @@ export default function PackagesSection({ content, lang }) {
           onPointerUp={onPointerUp}
           className="relative mt-10 grid touch-pan-y grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 lg:mt-[clamp(1rem,4svh,2.5rem)] lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,270fr)_minmax(0,270fr)_minmax(0,526fr)_minmax(0,270fr)_minmax(0,270fr)] lg:grid-rows-[minmax(0,352fr)_minmax(0,68fr)_minmax(0,352fr)] lg:gap-x-[clamp(1rem,3.3vw,4rem)] lg:gap-y-0"
         >
+          {/* Invisible cells: they keep every row the same size during a transition */}
+          {cells.map((slot) => (
+            <div
+              key={`cell-${slot}`}
+              aria-hidden="true"
+              className={cx("pointer-events-none invisible", SLOT_CLASS[slot])}
+            />
+          ))}
+
           {/* Cards: one flat, keyed list so every card keeps its identity while it moves */}
           {content.items.map((item) => {
             const slot = slots[item.id] ?? "park";
@@ -733,54 +819,25 @@ export default function PackagesSection({ content, lang }) {
           {/* Details of the open package */}
           <div
             data-info
-            className="flex min-h-0 flex-col justify-between gap-8 [grid-area:2/1/3/5] lg:[grid-area:1/4/3/6]"
+            className="grid min-h-0 [grid-area:2/1/3/5] lg:[grid-area:1/4/3/6]"
           >
+            {content.items.map((item) => (
+              <PackageInfo
+                key={item.id}
+                item={item}
+                ratingText={ratingFmt.format(item.rating)}
+                ratingLabel={content.ratingLabel}
+                isBn={isBn}
+              />
+            ))}
             {active && (
-              <>
-                <div>
-                  <p className="overflow-hidden pb-[0.1em]">
-                    <span
-                      data-info-item
-                      className={cx(
-                        "block text-[clamp(1.875rem,min(0.8rem_+_2.4vw,0.5rem_+_5.2svh),3.75rem)] font-light text-ink",
-                        isBn
-                          ? "leading-[1.35]"
-                          : "leading-[1.05] tracking-[-0.03em]",
-                      )}
-                    >
-                      {active.name}
-                    </span>
-                  </p>
-                  <p
-                    data-info-item
-                    className="mt-4 max-w-[34ch] text-[clamp(1rem,0.6rem_+_0.6vw,1.375rem)] font-light leading-relaxed text-body"
-                  >
-                    {active.description}
-                  </p>
-                </div>
-
-                <div data-info-item>
-                  <p className="flex items-center gap-3 text-ink">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="h-7 w-7 fill-accent"
-                    >
-                      <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" />
-                    </svg>
-                    <span
-                      data-count={active.rating}
-                      data-decimals="1"
-                      className="text-2xl tabular-nums"
-                    >
-                      {ratingFmt.format(active.rating)}
-                    </span>
-                  </p>
-                  <p className="mt-1 text-sm text-muted">
-                    {content.ratingLabel}
-                  </p>
-                </div>
-              </>
+              <PackageInfo
+                live
+                item={active}
+                ratingText={ratingFmt.format(active.rating)}
+                ratingLabel={content.ratingLabel}
+                isBn={isBn}
+              />
             )}
           </div>
 

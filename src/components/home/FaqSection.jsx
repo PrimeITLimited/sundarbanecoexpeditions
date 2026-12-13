@@ -24,6 +24,14 @@ const PANEL_OPEN =
 const PANEL_CLOSED =
   "grid-rows-[0fr] opacity-0 [transition:grid-template-rows_var(--motion-enter)_var(--ease-smooth-in),opacity_var(--motion-exit)_var(--ease-smooth-in)]";
 
+/* Shared by the real rows and the invisible copy that reserves their height. */
+const ROW_BTN =
+  "flex w-full items-center justify-between gap-6 py-[clamp(1.1rem,3.6svh,2.6rem)] text-left";
+const QUESTION =
+  "block text-[clamp(1.375rem,min(0.7rem_+_1.8vw,0.4rem_+_4.4svh),3rem)] font-light";
+const ANSWER =
+  "max-w-[54ch] pb-[clamp(1.1rem,3.6svh,2.6rem)] pr-[calc(var(--ic)+1.5rem)] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.1875rem)] text-body";
+
 const RING_INSET =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary";
 
@@ -374,110 +382,151 @@ export default function FaqSection({ content, lang }) {
           </div>
 
           {/* Questions */}
-          <ul
-            data-list
-            onKeyDown={onListKeyDown}
-            className="flex flex-col justify-center [--ic:clamp(2.75rem,6.2svh,3.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1"
-          >
-            {content.items.map((item, i) => {
-              const on = open === i;
-              return (
-                <li
-                  key={item.id}
-                  data-faq-row={i}
-                  data-faq-open={on}
-                  onPointerMove={(e) => onRowMove(i, e)}
-                  onPointerLeave={onRowLeave}
-                  className="relative"
-                >
-                  {i > 0 && (
-                    <span
-                      data-divider
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-px origin-left bg-line"
-                    />
-                  )}
+          <div className="relative [--ic:clamp(2.75rem,6.2svh,3.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            {/*
+              Invisible copy: every question closed plus the tallest answer.
+              It alone sets the height, so opening and closing never resizes the page.
+            */}
+            <div aria-hidden="true" className="pointer-events-none invisible">
+              {content.items.map((item) => (
+                <div key={item.id} className={ROW_BTN}>
                   <span
-                    aria-hidden="true"
                     className={cx(
-                      "absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-primary transition-transform duration-700 ease-[var(--ease-smooth-out)]",
-                      on ? "scale-x-100" : "scale-x-0",
+                      QUESTION,
+                      isBn
+                        ? "leading-[1.35]"
+                        : "leading-[1.1] tracking-[-0.03em]",
                     )}
-                  />
+                  >
+                    {item.q}
+                  </span>
+                  <span className="h-[var(--ic)] w-[var(--ic)] shrink-0" />
+                </div>
+              ))}
+              {/* The extra 0.5fr on small screens absorbs the overlap mid-transition. */}
+              <div className="grid grid-rows-[1fr_0.5fr] lg:grid-rows-[1fr]">
+                {content.items.map((item) => (
+                  <p
+                    key={item.id}
+                    className={cx(
+                      ANSWER,
+                      "[grid-area:1/1]",
+                      isBn ? "leading-[1.8]" : "leading-relaxed",
+                    )}
+                  >
+                    <Words text={item.a} attr="data-ghost-word" />
+                  </p>
+                ))}
+              </div>
+            </div>
 
-                  <h3>
-                    <button
-                      type="button"
-                      id={`faq-btn-${item.id}`}
-                      data-faq-btn
-                      aria-expanded={on}
-                      aria-controls={`faq-panel-${item.id}`}
-                      onClick={() => onRowClick(i)}
-                      className={cx(
-                        "group flex w-full items-center justify-between gap-6 rounded-lg py-[clamp(1.1rem,3.6svh,2.6rem)] text-left",
-                        RING_INSET,
-                      )}
-                    >
+            <ul
+              data-list
+              onKeyDown={onListKeyDown}
+              className="absolute inset-0 flex flex-col justify-start lg:justify-center"
+            >
+              {content.items.map((item, i) => {
+                const on = open === i;
+                return (
+                  <li
+                    key={item.id}
+                    data-faq-row={i}
+                    data-faq-open={on}
+                    onPointerMove={(e) => onRowMove(i, e)}
+                    onPointerLeave={onRowLeave}
+                    className="relative"
+                  >
+                    {i > 0 && (
                       <span
-                        className={cx(
-                          "block text-[clamp(1.375rem,min(0.7rem_+_1.8vw,0.4rem_+_4.4svh),3rem)] font-light transition-[color,transform] duration-500 ease-[var(--ease-smooth-out)]",
-                          isBn
-                            ? "leading-[1.35]"
-                            : "leading-[1.1] tracking-[-0.03em]",
-                          on
-                            ? "text-ink"
-                            : "text-ink/45 group-hover:translate-x-1.5 group-hover:text-ink/70",
-                        )}
-                      >
-                        {item.q}
-                      </span>
-
-                      <span
-                        data-icon
+                        data-divider
                         aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-px origin-left bg-line"
+                      />
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        "absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-primary transition-transform duration-700 ease-[var(--ease-smooth-out)]",
+                        on ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+
+                    <h3>
+                      <button
+                        type="button"
+                        id={`faq-btn-${item.id}`}
+                        data-faq-btn
+                        aria-expanded={on}
+                        aria-controls={`faq-panel-${item.id}`}
+                        onClick={() => onRowClick(i)}
                         className={cx(
-                          "relative grid h-[var(--ic)] w-[var(--ic)] shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[var(--ease-smooth-out)]",
-                          on
-                            ? "rotate-180 border-primary bg-primary text-on-primary"
-                            : "border-ink/30 text-ink/60 group-hover:border-ink group-hover:text-ink",
+                          "group rounded-lg",
+                          ROW_BTN,
+                          RING_INSET,
                         )}
                       >
-                        <span className="absolute h-[2px] w-[34%] rounded-full bg-current" />
                         <span
                           className={cx(
-                            "absolute h-[2px] w-[34%] rounded-full bg-current transition-transform duration-500 ease-[var(--ease-smooth-out)]",
-                            on ? "rotate-0" : "rotate-90",
+                            QUESTION,
+                            "transition-[color,transform] duration-500 ease-[var(--ease-smooth-out)]",
+                            isBn
+                              ? "leading-[1.35]"
+                              : "leading-[1.1] tracking-[-0.03em]",
+                            on
+                              ? "text-ink"
+                              : "text-ink/45 group-hover:translate-x-1.5 group-hover:text-ink/70",
                           )}
-                        />
-                      </span>
-                    </button>
-                  </h3>
-
-                  <div
-                    id={`faq-panel-${item.id}`}
-                    role="region"
-                    aria-labelledby={`faq-btn-${item.id}`}
-                    inert={!on}
-                    className={cx("grid", on ? PANEL_OPEN : PANEL_CLOSED)}
-                  >
-                    <div className="min-h-0 overflow-hidden">
-                      <p
-                        className={cx(
-                          "max-w-[54ch] pb-[clamp(1.1rem,3.6svh,2.6rem)] pr-[calc(var(--ic)+1.5rem)] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.1875rem)] text-body",
-                          isBn ? "leading-[1.8]" : "leading-relaxed",
-                        )}
-                      >
-                        <span className="sr-only">{item.a}</span>
-                        <span aria-hidden="true">
-                          <Words text={item.a} attr="data-a-word" />
+                        >
+                          {item.q}
                         </span>
-                      </p>
+
+                        <span
+                          data-icon
+                          aria-hidden="true"
+                          className={cx(
+                            "relative grid h-[var(--ic)] w-[var(--ic)] shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[var(--ease-smooth-out)]",
+                            on
+                              ? "rotate-180 border-primary bg-primary text-on-primary"
+                              : "border-ink/30 text-ink/60 group-hover:border-ink group-hover:text-ink",
+                          )}
+                        >
+                          <span className="absolute h-[2px] w-[34%] rounded-full bg-current" />
+                          <span
+                            className={cx(
+                              "absolute h-[2px] w-[34%] rounded-full bg-current transition-transform duration-500 ease-[var(--ease-smooth-out)]",
+                              on ? "rotate-0" : "rotate-90",
+                            )}
+                          />
+                        </span>
+                      </button>
+                    </h3>
+
+                    <div
+                      id={`faq-panel-${item.id}`}
+                      role="region"
+                      aria-labelledby={`faq-btn-${item.id}`}
+                      inert={!on}
+                      className={cx("grid", on ? PANEL_OPEN : PANEL_CLOSED)}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <p
+                          className={cx(
+                            ANSWER,
+                            isBn ? "leading-[1.8]" : "leading-relaxed",
+                          )}
+                        >
+                          <span className="sr-only">{item.a}</span>
+                          <span aria-hidden="true">
+                            <Words text={item.a} attr="data-a-word" />
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
           {/* Slots + book */}
           <div
