@@ -19,6 +19,8 @@ import { cx, focusRing } from "@/lib/ui";
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+const MAX_SECTION_HEIGHT = 1000;
+
 /* Swap these paths for your real photos (portrait 2:3 works best). */
 const imageFor = (id) => `/images/home/packages/${id}.jpg`;
 
@@ -558,7 +560,8 @@ export default function PackagesSection({ content, lang }) {
       id="packages"
       aria-labelledby="packages-heading"
       onKeyDown={onKeyDown}
-      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 md:py-20 lg:h-svh lg:min-h-[44rem] lg:py-[clamp(1.25rem,4svh,3rem)]"
+      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 md:py-20 lg:h-svh lg:max-h-[var(--max-section-height)] lg:min-h-[44rem] lg:py-[clamp(1.25rem,4svh,3rem)]"
+      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide flex w-full flex-col lg:h-full">
         {/* Filter row */}

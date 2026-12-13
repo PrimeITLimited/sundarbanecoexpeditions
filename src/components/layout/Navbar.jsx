@@ -69,7 +69,7 @@ export default function Navbar({ navbarData }) {
     const reduceMotion = reduced();
 
     const DURATION = 0.25; // slide speed in seconds
-    const REVEAL_ZONE = 24; // px from the top that reveals the navbar
+    const REVEAL_ZONE = 90; // px from the top that reveals the navbar
     const SCROLL_STEP = 6; // px of scrolling before it reacts
     const TOP_AREA = 80; // always visible this close to the page top
 

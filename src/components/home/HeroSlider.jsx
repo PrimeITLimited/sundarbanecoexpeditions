@@ -10,6 +10,8 @@ import { cx, focusRing } from "@/lib/ui";
 import AwardHeader from "@/components/home/AwardHeader";
 import BookingCard from "@/components/home/BookingCard";
 
+const MAX_SECTION_HEIGHT = 1000;
+
 // Keeps hyphenated words like "ALL-in-one" on one line when the title wraps.
 function Title({ text }) {
   return text.split(" ").map((word, index) => (
@@ -140,7 +142,10 @@ export default function HeroSlider({ content, lang }) {
 
   return (
     <section ref={rootRef}>
-      <div className="relative h-[clamp(560px,59svh,640px)] overflow-hidden bg-ink lg:h-[clamp(640px,82svh,1000px)]">
+      <div
+        className="relative h-[clamp(560px,59svh,640px)] overflow-hidden bg-ink lg:h-[clamp(640px,82svh,var(--max-section-height))]"
+        style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
+      >
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src={heroVideo}
