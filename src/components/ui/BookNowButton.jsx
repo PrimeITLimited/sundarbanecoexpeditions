@@ -339,7 +339,7 @@ export default function BookNowButton({
         </span>
         <span
           ref={label}
-          className="whitespace-nowrap pl-14 pr-5 text-lg font-semibold"
+          className="whitespace-nowrap pl-5 pr-5 text-lg font-semibold"
         >
           <span className="sr-only">{text}</span>
           <span aria-hidden="true" className="flex">
