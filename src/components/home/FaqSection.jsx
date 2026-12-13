@@ -13,6 +13,8 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
+const MAX_SECTION_HEIGHT = 1000;
+
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -350,10 +352,11 @@ export default function FaqSection({ content, lang }) {
       ref={rootRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 [--pad:clamp(1.25rem,5svh,3.5rem)] md:py-20 lg:py-[var(--pad)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] max-h-[var(--max-section-height)] items-center overflow-hidden bg-surface py-16 [--pad:clamp(1.25rem,5svh,3.5rem)] md:py-20 lg:py-[var(--pad)]"
+      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide">
-        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(100svh-var(--pad)*2)] lg:grid-cols-[38fr_62fr] lg:grid-rows-[auto_1fr]">
+        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(min(100svh,var(--max-section-height))-var(--pad)*2)] lg:grid-cols-[38fr_62fr] lg:grid-rows-[auto_1fr]">
           {/* Headline */}
           <div data-title className="lg:col-start-1 lg:row-start-1">
             <h2
