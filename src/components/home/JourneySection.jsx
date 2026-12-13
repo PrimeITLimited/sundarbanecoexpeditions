@@ -7,8 +7,6 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
-const MAX_SECTION_HEIGHT = 1000;
-
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -466,13 +464,12 @@ export default function JourneySection({ content, lang }) {
       ref={rootRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative flex min-h-svh items-center overflow-hidden bg-cream/50 py-16 md:py-20 lg:h-svh lg:max-h-[var(--max-section-height)] lg:min-h-[42rem] lg:py-[clamp(1.5rem,6svh,4.5rem)]"
-      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
+      className="relative flex min-h-svh items-center overflow-hidden bg-cream/50 py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
     >
       <div className="container-wide lg:h-full">
         <div className="grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-12 lg:h-full lg:grid-cols-[961fr_707fr]">
           {/* ---------- Left column ---------- */}
-          <div className="flex min-h-0 flex-col lg:h-full">
+          <div className="flex flex-col lg:h-full">
             <div data-title className="flex items-start justify-between gap-6">
               <h2
                 id="journey-heading"
@@ -573,7 +570,7 @@ export default function JourneySection({ content, lang }) {
               {/* Guide details */}
               <div
                 data-info
-                className="flex min-h-0 flex-col justify-between gap-10"
+                className="flex flex-col justify-between gap-10"
               >
                 <div>
                   <p className="overflow-hidden pb-[0.1em]">

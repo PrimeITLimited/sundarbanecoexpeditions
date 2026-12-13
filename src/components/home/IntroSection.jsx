@@ -7,8 +7,6 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
-const MAX_SECTION_HEIGHT = 1000;
-
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -408,8 +406,7 @@ export default function IntroSection({ content, lang }) {
       ref={rootRef}
       id="intro"
       aria-labelledby="intro-heading"
-      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 md:py-20 lg:h-svh lg:max-h-[var(--max-section-height)] lg:min-h-[42rem] lg:py-[clamp(1.5rem,6svh,4.5rem)]"
-      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
+      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
     >
       <div className="container-wide lg:h-full">
         <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:h-full lg:grid-cols-[400fr_333fr_491fr] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-0">
