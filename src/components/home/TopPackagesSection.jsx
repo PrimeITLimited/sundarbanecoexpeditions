@@ -17,6 +17,8 @@ import { cx } from "@/lib/ui";
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+const MAX_SECTION_HEIGHT = 1000;
+
 /* Swap these paths for your real photos (portrait 4:5 works best). */
 const imageFor = (id) => `/images/home/packages/${id}.jpg`;
 
@@ -622,7 +624,8 @@ export default function TopPackagesSection({ content, lang }) {
       ref={rootRef}
       id="top-packages"
       aria-labelledby="top-packages-heading"
-      className="relative flex min-h-svh items-center overflow-hidden bg-surface py-16 md:py-20 lg:py-[clamp(1.25rem,4.5svh,3.5rem)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface py-16 md:py-20 lg:py-[clamp(1.25rem,4.5svh,3.5rem)]"
+      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">
         <div className="grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-8 lg:h-full lg:grid-cols-[501fr_579fr] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-[clamp(1.25rem,4svh,3rem)]">
@@ -680,7 +683,7 @@ export default function TopPackagesSection({ content, lang }) {
           {/* Left stage: photo + data card (desktop) */}
           <div
             data-stage
-            className="relative isolate hidden overflow-hidden rounded-card bg-line lg:block lg:min-h-0"
+            className="relative isolate hidden aspect-[4/3] overflow-hidden rounded-card bg-line lg:block lg:self-start"
           >
             <div data-parallax className="absolute -inset-[8%]">
               {items.map((item, i) => (

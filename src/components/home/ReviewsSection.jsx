@@ -14,6 +14,8 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
+const MAX_SECTION_HEIGHT = 1000;
+
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -582,7 +584,8 @@ export default function ReviewsSection({ content, lang }) {
       id="reviews"
       aria-labelledby="reviews-heading"
       onKeyDown={onKeyDown}
-      className="flex min-h-svh bg-surface p-3 sm:p-4 lg:p-[clamp(0.75rem,2.2svh,1.5rem)]"
+      className="flex min-h-[min(100svh,var(--max-section-height))] bg-surface p-3 sm:p-4 lg:p-[clamp(0.75rem,2.2svh,1.5rem)]"
+      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div
         data-panel

@@ -7,6 +7,8 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
+const MAX_SECTION_HEIGHT = 1000;
+
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -464,7 +466,8 @@ export default function JourneySection({ content, lang }) {
       ref={rootRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative flex min-h-svh items-center overflow-hidden bg-cream/50 py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-cream/50 py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
+      style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">
         <div className="grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-12 lg:h-full lg:grid-cols-[961fr_707fr]">
@@ -531,7 +534,7 @@ export default function JourneySection({ content, lang }) {
               <div
                 data-portrait-block
                 data-portrait
-                className="relative isolate aspect-[411/512] overflow-hidden rounded-card bg-line md:aspect-auto md:h-full md:min-h-[24rem] lg:min-h-0"
+                className="relative isolate aspect-[411/512] self-start overflow-hidden rounded-card bg-line"
               >
                 <div data-parallax className="absolute -inset-[10%]">
                   <Image
@@ -632,7 +635,7 @@ export default function JourneySection({ content, lang }) {
           {/* ---------- Right column: scenery + stats card ---------- */}
           <div
             data-showcase
-            className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-line md:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-0"
+            className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-line md:aspect-[4/3] md:self-start"
           >
             <div data-parallax className="absolute -inset-[10%]">
               <div data-drift className="absolute inset-0">
