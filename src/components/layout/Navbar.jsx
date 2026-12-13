@@ -461,7 +461,7 @@ export default function Navbar({ navbarData }) {
                               href={child.href}
                               role="menuitem"
                               onClick={closePinnedDropdown}
-                              className="block px-4 py-2 text-sm font-medium text-ink transition-ui hover:bg-cream hover:text-primary focus-visible:bg-cream focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                              className="block px-4 py-2 text-sm font-medium text-ink transition-ui hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                             >
                               {child.label}
                             </Link>

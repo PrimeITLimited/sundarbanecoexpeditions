@@ -186,7 +186,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
                   closeMenu();
                   onNavigate?.();
                 }}
-                className="flex min-h-11 items-center gap-3 px-3 text-sm font-medium text-ink transition-ui hover:bg-cream hover:text-primary focus-visible:bg-cream focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex min-h-11 items-center gap-3 px-3 text-sm font-medium text-ink transition-ui hover:bg-primary/5 focus-visible:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-cream text-[17px]"
