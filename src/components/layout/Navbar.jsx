@@ -601,7 +601,7 @@ export default function Navbar({ navbarData }) {
               role="search"
               onSubmit={(event) => event.preventDefault()}
               data-search-item
-              className="flex h-12 items-center rounded-field border border-line bg-cream/40 px-3 transition-ui focus-within:border-primary md:h-14"
+              className="flex h-12 items-center rounded-field border border-line bg-surface px-3 transition-ui focus-within:border-primary md:h-14"
             >
               <FaSearch
                 className="mr-3 shrink-0 text-muted"
@@ -622,7 +622,7 @@ export default function Navbar({ navbarData }) {
                   aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
                   data-search-item
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink focus-visible:ring-2 focus-visible:ring-primary"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <FaTimes className="text-xs" aria-hidden="true" />
                 </button>
@@ -647,7 +647,7 @@ export default function Navbar({ navbarData }) {
                       href={suggestion.href}
                       onClick={() => setSearchOpen(false)}
                       data-search-item
-                      className="group flex min-h-16 items-center gap-3 rounded-field border border-line px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-cream focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary"
+                      className="group flex min-h-16 items-center gap-3 rounded-field border border-line px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:border-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-ui group-hover:bg-primary group-hover:text-on-primary">
                         <FaSearch className="text-sm" aria-hidden="true" />
