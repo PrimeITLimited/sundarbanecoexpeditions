@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { isSupportedLocale } from "@/lib/i18n/config";
 
-export default async function LoginPage({ params }) {
+async function LoginPageContent({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) notFound();
   const language = lang === "bn" ? "Bangla" : "English";
@@ -9,5 +10,13 @@ export default async function LoginPage({ params }) {
     <main className="min-h-screen pt-32 text-center text-3xl font-bold">
       Hello from {language} Login
     </main>
+  );
+}
+
+export default function LoginPage({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <LoginPageContent params={params} />
+    </Suspense>
   );
 }
