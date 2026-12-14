@@ -34,6 +34,7 @@ async function LocaleHomeContent({ params }) {
   return (
     <main>
       <HeroSlider content={dictionary.hero} lang={lang} />
+      <div className="h-5"></div>
       <SectionDivider
         label={dictionary.homeSections.intro}
         number={2}
