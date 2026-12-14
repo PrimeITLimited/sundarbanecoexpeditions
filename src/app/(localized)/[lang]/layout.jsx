@@ -1,4 +1,4 @@
-import "../globals.css";
+import "../../globals.css";
 import { Anton, Playfair_Display, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -40,6 +40,10 @@ export async function generateMetadata({ params }) {
   if (!isSupportedLocale(lang)) return {};
 
   return {
+    metadataBase: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    title: "Sundarban Tour & Travels",
+    description:
+      "Explore the beauty of Sundarban with our guided tours and travel packages.",
     alternates: {
       canonical: `/${lang}`,
       languages: {
@@ -50,20 +54,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
-async function LocaleLayoutContent({ children, params }) {
-  const { lang } = await params;
-  if (!isSupportedLocale(lang)) notFound();
-
+async function LocaleLayoutContent({ children, lang }) {
   const navbarData = await getNavbarData(lang);
   const dictionary = await getDictionary(lang);
 
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(lang)};`,
-        }}
-      />
       <Navbar navbarData={navbarData} />
       {children}
       <Footer content={dictionary.footer} lang={lang} />
@@ -71,10 +67,20 @@ async function LocaleLayoutContent({ children, params }) {
   );
 }
 
-export default function LocaleLayout({ children, params }) {
+export default async function LocaleLayout({ children, params }) {
+  const { lang } = await params;
+  if (!isSupportedLocale(lang)) notFound();
+
   return (
-    <Suspense fallback={null}>
-      <LocaleLayoutContent params={params}>{children}</LocaleLayoutContent>
-    </Suspense>
+    <html
+      lang={lang}
+      className={`${poppins.variable} ${playfair.variable} ${anton.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <Suspense fallback={null}>
+          <LocaleLayoutContent lang={lang}>{children}</LocaleLayoutContent>
+        </Suspense>
+      </body>
+    </html>
   );
 }

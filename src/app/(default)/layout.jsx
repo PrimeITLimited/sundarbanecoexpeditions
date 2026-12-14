@@ -1,4 +1,4 @@
-import "./globals.css";
+import "../globals.css";
 import { Anton, Playfair_Display, Poppins } from "next/font/google";
 
 const poppins = Poppins({
