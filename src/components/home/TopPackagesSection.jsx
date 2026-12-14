@@ -10,7 +10,7 @@ import {
 } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -1104,12 +1104,12 @@ export default function TopPackagesSection({ content, lang }) {
         .add(title(), 0)
         .add(stage(), 0.2)
         .add(list(), 0.55);
-      ambient(true);
+      return deferGsap(() => ambient(true));
     });
 
     mm.add(MOBILE, () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
-      ambient(false);
+      return deferGsap(() => ambient(false));
     });
 
     mm.add(

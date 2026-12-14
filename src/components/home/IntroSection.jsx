@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -376,7 +376,7 @@ export default function IntroSection({ content, lang }) {
         .add(scenery(), 0.35)
         .add(side(), 0.65)
         .add(card(), 0.85);
-      gsap.delayedCall(0, ambient);
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -385,7 +385,7 @@ export default function IntroSection({ content, lang }) {
       scrollTl(one("[data-scenery]"), "top 85%").add(scenery());
       scrollTl(one("[data-side]"), "top 88%").add(side());
       scrollTl(one("[data-card-row]"), "top 90%").add(card());
-      gsap.delayedCall(0, ambient);
+      return deferGsap(ambient);
     });
 
     mm.add(
@@ -408,7 +408,7 @@ export default function IntroSection({ content, lang }) {
       ref={rootRef}
       id="intro"
       aria-labelledby="intro-heading"
-      className="relative flex min-h-[min(20svh,var(--max-section-height))] items-center overflow-hidden bg-surface py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
+      className="relative flex min-h-[min(20svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">

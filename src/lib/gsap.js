@@ -11,4 +11,30 @@ export function registerGsapPlugins() {
   return gsap;
 }
 
+export function deferGsap(callback) {
+  let animations = [];
+  let triggers = [];
+  const timer = window.setTimeout(() => {
+    const existingAnimations = new Set(
+      gsap.globalTimeline.getChildren(true, true, true),
+    );
+    const existingTriggers = new Set(ScrollTrigger.getAll());
+
+    callback();
+
+    animations = gsap.globalTimeline
+      .getChildren(true, true, true)
+      .filter((animation) => !existingAnimations.has(animation));
+    triggers = ScrollTrigger.getAll().filter(
+      (trigger) => !existingTriggers.has(trigger),
+    );
+  }, 0);
+
+  return () => {
+    window.clearTimeout(timer);
+    triggers.forEach((trigger) => trigger.kill());
+    animations.forEach((animation) => animation.revert());
+  };
+}
+
 export { gsap, ScrollTrigger };

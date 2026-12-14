@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { deferGsap, gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 import {
@@ -70,14 +70,14 @@ export default function AboutStats({ content, lang }) {
         .add(title(), 0)
         .add(grid(), 0.3)
         .add(ticker(), 0.9);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(MOBILE, () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-grid]"), "top 85%").add(grid());
       scrollTl(one("[data-ticker]"), "top 95%").add(ticker());
-      ambient();
+      return deferGsap(ambient);
     });
   });
 

@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import BookNowButton from "@/components/ui/BookNowButton";
 import { cx } from "@/lib/ui";
@@ -346,7 +346,7 @@ export default function Footer({ content, lang }) {
         .add(rows("places"), 0.45)
         .add(links(), 0.7)
         .add(bottom(), 1.0);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -355,7 +355,7 @@ export default function Footer({ content, lang }) {
       scrollTl(one('[data-block="places"]'), "top 92%").add(rows("places"));
       scrollTl(one('[data-block="links"]'), "top 92%").add(links());
       scrollTl(one('[data-block="bottom"]'), "top 96%").add(bottom());
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(

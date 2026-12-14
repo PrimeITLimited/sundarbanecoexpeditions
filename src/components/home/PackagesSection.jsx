@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BookNowButton from "@/components/ui/BookNowButton";
 import { Flip } from "gsap/Flip";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
 
@@ -604,7 +604,7 @@ export default function PackagesSection({ content, lang }) {
         .add(stage(), 0.35)
         .add(info(), 1.0)
         .add(controls(), 1.15);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -613,7 +613,7 @@ export default function PackagesSection({ content, lang }) {
       scrollTl(one("[data-stage]"), "top 85%").add(stage());
       scrollTl(one("[data-info]"), "top 90%").add(info());
       scrollTl(one("[data-controls]"), "top 95%").add(controls());
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(
@@ -637,7 +637,7 @@ export default function PackagesSection({ content, lang }) {
       id="packages"
       aria-labelledby="packages-heading"
       onKeyDown={onKeyDown}
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface py-16 md:py-20 lg:py-[clamp(1.25rem,4svh,3rem)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide flex w-full flex-col lg:h-full">

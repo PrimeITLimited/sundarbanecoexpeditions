@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -436,7 +436,7 @@ export default function JourneySection({ content, lang }) {
         .add(pills(), 0.35)
         .add(portrait(), 0.55)
         .add(info(), 0.75);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -445,7 +445,7 @@ export default function JourneySection({ content, lang }) {
       scrollTl(one("[data-portrait-block]"), "top 85%").add(portrait());
       scrollTl(one("[data-info]"), "top 88%").add(info());
       scrollTl(one("[data-showcase]"), "top 85%").add(showcase());
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(
@@ -466,7 +466,7 @@ export default function JourneySection({ content, lang }) {
       ref={rootRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-cream/50 py-16 md:py-20 lg:py-[clamp(1.5rem,6svh,4.5rem)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-cream/50 pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">

@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -335,14 +335,14 @@ export default function FaqSection({ content, lang }) {
         .add(title(), 0)
         .add(list(), 0.2)
         .add(cta(), 0.55);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-list]"), "top 85%").add(list());
       scrollTl(one("[data-cta]"), "top 92%").add(cta());
-      ambient();
+      return deferGsap(ambient);
     });
 
     return () => {
@@ -360,11 +360,11 @@ export default function FaqSection({ content, lang }) {
       ref={rootRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface py-16 [--pad:clamp(1.25rem,5svh,3.5rem)] md:py-20 lg:py-[var(--pad)]"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide">
-        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(min(100svh,var(--max-section-height))-var(--pad)*2)] lg:grid-cols-[38fr_62fr] lg:grid-rows-[auto_1fr]">
+        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(min(100svh,var(--max-section-height))-0.75rem)] lg:grid-cols-[38fr_62fr] lg:grid-rows-[auto_1fr]">
           {/* Headline */}
           <div data-title className="lg:col-start-1 lg:row-start-1">
             <h2

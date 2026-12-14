@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { gsap } from "@/lib/gsap";
+import { deferGsap, gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 import {
@@ -102,14 +102,14 @@ export default function AboutStory({ content, lang }) {
         .add(title(), 0)
         .add(media(), 0.1)
         .add(cta(), 0.6);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(MOBILE, () => {
       scrollTl(one("[data-title]"), "top 85%").add(title());
       scrollTl(one("[data-collage]"), "top 80%").add(media());
       scrollTl(one("[data-cta]"), "top 92%").add(cta());
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(POINTER, () => {

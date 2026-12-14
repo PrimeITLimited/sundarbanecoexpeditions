@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Image from "next/image";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -558,14 +558,14 @@ export default function ReviewsSection({ content, lang }) {
         .add(panel(), 0)
         .add(title(), 0.25)
         .add(stage(), 0.55);
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
       scrollTl(root, "top 80%").add(panel(), 0);
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-stage]"), "top 85%").add(stage());
-      ambient();
+      return deferGsap(ambient);
     });
 
     mm.add(
@@ -584,7 +584,7 @@ export default function ReviewsSection({ content, lang }) {
       id="reviews"
       aria-labelledby="reviews-heading"
       onKeyDown={onKeyDown}
-      className="flex min-h-[min(100svh,var(--max-section-height))] bg-surface p-3 sm:p-4 lg:p-[clamp(0.75rem,2.2svh,1.5rem)]"
+      className="flex min-h-[min(100svh,var(--max-section-height))] bg-surface px-3 pt-0 pb-3 sm:px-4 lg:px-[clamp(0.75rem,2.2svh,1.5rem)] lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div
