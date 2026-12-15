@@ -83,6 +83,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
   return (
     <div
       ref={wrapperRef}
+      data-nav-action={!drawer ? "" : undefined}
       className={`relative flex items-center ${drawer ? "w-full" : "min-h-11"}`}
       onMouseEnter={() => {
         if (!drawer && !pinned) openMenu();

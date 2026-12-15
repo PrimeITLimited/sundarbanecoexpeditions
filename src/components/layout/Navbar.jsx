@@ -121,34 +121,179 @@ export default function Navbar({ navbarData }) {
       if (desktopQuery.matches && event.clientY <= REVEAL_ZONE) slide(false);
     };
 
+    const m = getMotion();
+    const q = (selector) => gsap.utils.toArray(selector, nav);
+    const one = (selector) => nav.querySelector(selector);
+    let introTl;
+    let ringSpin;
+    let glowPulse;
+
     const handleViewportChange = () => {
       hidden = false;
       lastScrollY = window.scrollY;
+      introTl?.progress(1);
       gsap.killTweensOf(nav);
       gsap.set(nav, { clearProps: "transform,visibility,opacity" });
+      gsap.set(q("[data-nav-item], [data-nav-action]"), {
+        clearProps: "opacity,visibility,transform",
+      });
     };
 
-    // Page load animation
+    // Page load animation (orchestrated navbar + logo intro)
     if (!reduceMotion) {
+      const emblem = one("[data-nav-emblem]");
+      const ring = one("[data-nav-ring]");
+      const glow = one("[data-nav-glow]");
+      const title = one("[data-nav-title]");
+      const tagline = one("[data-nav-tagline]");
+      const navItems = q("[data-nav-item]");
+      const navActions = q("[data-nav-action]");
+
+      ringSpin = ring
+        ? gsap.to(ring, {
+            rotation: "+=360",
+            duration: 24,
+            ease: "none",
+            repeat: -1,
+            paused: true,
+          })
+        : null;
+
+      glowPulse = glow
+        ? gsap.to(glow, {
+            scale: 1.15,
+            duration: 2.8,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            paused: true,
+          })
+        : null;
+
+      introTl = gsap.timeline({ defaults: { ease: EASE.out } });
+
       if (desktopQuery.matches) {
-        gsap.fromTo(
+        introTl.fromTo(
           nav,
           { yPercent: -100 },
-          { yPercent: 0, duration: DURATION, ease: "none" },
+          { yPercent: 0, duration: m.slide, ease: EASE.out },
+          0,
         );
       } else {
-        // Mobile: same as before
-        gsap.fromTo(
+        introTl.fromTo(
           nav,
           { y: -30, autoAlpha: 0 },
           {
             y: 0,
             autoAlpha: 1,
-            duration: getMotion().navbarLoad,
+            duration: m.navbarLoad,
             ease: EASE.out,
           },
+          0,
         );
       }
+
+      if (emblem) {
+        introTl.fromTo(
+          emblem,
+          { autoAlpha: 0, scale: 0.65, rotate: -18 },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            rotate: 0,
+            duration: m.reveal * 0.85,
+            ease: "back.out(1.7)",
+            clearProps: "opacity,visibility,transform",
+          },
+          0.08,
+        );
+      }
+
+      if (ring) {
+        introTl.fromTo(
+          ring,
+          { autoAlpha: 0, scale: 0.72, rotation: -60 },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            rotation: 0,
+            duration: m.reveal,
+            ease: EASE.out,
+          },
+          0.12,
+        );
+      }
+
+      if (title) {
+        introTl.fromTo(
+          title,
+          { yPercent: 115, rotate: 3 },
+          {
+            yPercent: 0,
+            rotate: 0,
+            duration: m.reveal * 0.8,
+            ease: EASE.out,
+            clearProps: "transform",
+          },
+          0.16,
+        );
+      }
+
+      if (tagline) {
+        introTl.fromTo(
+          tagline,
+          { autoAlpha: 0, y: 8 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: m.enter,
+            ease: EASE.out,
+            clearProps: "opacity,visibility,transform",
+          },
+          0.28,
+        );
+      }
+
+      if (desktopQuery.matches && navItems.length) {
+        introTl.fromTo(
+          navItems,
+          { autoAlpha: 0, y: -10 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: m.enter,
+            stagger: m.stagger,
+            ease: EASE.out,
+            clearProps: "opacity,visibility,transform",
+          },
+          0.18,
+        );
+      }
+
+      const visibleActions = navActions.filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (visibleActions.length) {
+        introTl.fromTo(
+          visibleActions,
+          { autoAlpha: 0, y: -8, scale: 0.94 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: m.enter,
+            stagger: m.stagger,
+            ease: EASE.out,
+            clearProps: "opacity,visibility,transform",
+          },
+          0.26,
+        );
+      }
+
+      introTl.add(() => {
+        ringSpin?.play();
+        glowPulse?.play();
+      });
     }
     setScrolled(window.scrollY > TOP_AREA);
 
@@ -160,6 +305,9 @@ export default function Navbar({ navbarData }) {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
       desktopQuery.removeEventListener("change", handleViewportChange);
+      introTl?.kill();
+      ringSpin?.kill();
+      glowPulse?.kill();
       gsap.killTweensOf(nav);
       cleanupPrimaryButtons();
     };
@@ -358,35 +506,62 @@ export default function Navbar({ navbarData }) {
           <Link
             href={navbarData.logo.href}
             aria-label={`${navbarData.logo.name} ${navbarData.logo.tagline} home`}
-            className="group relative flex min-h-10 items-center justify-center rounded-full p-0.5 transition-ui focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative flex min-h-10 items-center gap-2.5 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 rounded-full bg-primary/25 opacity-0 blur-sm transition-opacity duration-500 group-hover:opacity-100"
-            />
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 64 64"
-              className="pointer-events-none absolute -inset-1 h-[calc(100%+8px)] w-[calc(100%+8px)] animate-spin fill-none stroke-accent/80 [animation-duration:18s] motion-reduce:animate-none group-hover:stroke-accent"
+              data-nav-emblem
+              className="relative grid h-10 w-10 shrink-0 place-items-center lg:h-12 lg:w-12"
             >
-              <circle
-                cx="32"
-                cy="32"
-                r="30.5"
-                strokeWidth="1.25"
-                strokeDasharray="3 5"
-                strokeLinecap="round"
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-full opacity-35 transition-opacity duration-500 group-hover:opacity-100"
+              >
+                <span
+                  data-nav-glow
+                  className="block h-full w-full rounded-full bg-primary/35 blur-sm transition-colors duration-500 group-hover:bg-accent/40"
+                />
+              </span>
+              <svg
+                data-nav-ring
+                aria-hidden="true"
+                viewBox="0 0 64 64"
+                className="pointer-events-none absolute -inset-1 h-[calc(100%+8px)] w-[calc(100%+8px)] fill-none stroke-accent/85 transition-colors duration-500 group-hover:stroke-accent"
+              >
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="30.5"
+                  strokeWidth="1.35"
+                  strokeDasharray="3 5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <Image
+                src="/logo.svg"
+                alt=""
+                width={48}
+                height={48}
+                unoptimized
+                priority
+                className="relative h-full w-full rounded-full object-contain shadow-soft transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105"
               />
-            </svg>
-            <Image
-              src="/logo.svg"
-              alt={`${navbarData.logo.name} ${navbarData.logo.tagline}`}
-              width={56}
-              height={56}
-              unoptimized
-              priority
-              className="relative h-11 w-11 shrink-0 rounded-full object-contain shadow-soft transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105 lg:h-14 lg:w-14"
-            />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="-my-[0.08em] overflow-hidden py-[0.08em]">
+                <span
+                  data-nav-title
+                  className="block font-display text-[22px] tracking-wide transition-colors duration-300 group-hover:text-accent lg:text-[26px]"
+                >
+                  {navbarData.logo.name}
+                </span>
+              </span>
+              <span
+                data-nav-tagline
+                className="mt-0.5 text-[11px] font-semibold text-on-dark/80 transition-colors duration-300 group-hover:text-on-dark lg:text-[13px]"
+              >
+                {navbarData.logo.tagline}
+              </span>
+            </span>
           </Link>
 
           <nav
@@ -399,6 +574,7 @@ export default function Navbar({ navbarData }) {
               return (
                 <div
                   key={item.label}
+                  data-nav-item
                   className="group relative flex min-h-11 items-center"
                   onMouseEnter={(event) => {
                     if (
@@ -500,6 +676,7 @@ export default function Navbar({ navbarData }) {
           <div className="hidden h-full items-center gap-2 xl:flex 2xl:gap-5">
             <a
               href={navbarData.help.href}
+              data-nav-action
               className="group flex min-h-11 items-center gap-3 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
@@ -518,6 +695,7 @@ export default function Navbar({ navbarData }) {
 
             <button
               type="button"
+              data-nav-action
               aria-label="Open search"
               aria-expanded={searchOpen}
               aria-controls="navbar-search-panel"
@@ -536,6 +714,7 @@ export default function Navbar({ navbarData }) {
 
             <Link
               href={navbarData.login.href}
+              data-nav-action
               className={`${primaryButton} flex h-11 items-center gap-2 rounded-field px-3 2xl:px-5 font-semibold active:scale-[0.98]`}
               data-primary-button
             >
@@ -549,6 +728,7 @@ export default function Navbar({ navbarData }) {
             <div className="hidden">{renderLanguageSwitcher(true)}</div>
             <button
               type="button"
+              data-nav-action
               aria-label="Open search"
               aria-expanded={searchOpen}
               aria-controls="navbar-search-panel"
@@ -563,6 +743,7 @@ export default function Navbar({ navbarData }) {
             </button>
             <button
               type="button"
+              data-nav-action
               aria-label="Open menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}

@@ -148,30 +148,40 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
             href={navbarData.logo.href}
             onClick={onClose}
             aria-label={`${navbarData.logo.name} ${navbarData.logo.tagline} home`}
-            className="group relative flex items-center justify-center rounded-full p-0.5 transition-ui focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative flex items-center gap-2 text-ink transition-ui focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 64 64"
-              className="pointer-events-none absolute -inset-1 h-[calc(100%+8px)] w-[calc(100%+8px)] animate-spin fill-none stroke-primary/70 [animation-duration:18s] motion-reduce:animate-none"
-            >
-              <circle
-                cx="32"
-                cy="32"
-                r="30.5"
-                strokeWidth="1.25"
-                strokeDasharray="3 5"
-                strokeLinecap="round"
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 64"
+                className="pointer-events-none absolute -inset-1 h-[calc(100%+8px)] w-[calc(100%+8px)] animate-spin fill-none stroke-primary/70 [animation-duration:18s] motion-reduce:animate-none"
+              >
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="30.5"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <Image
+                src="/logo-transparent.svg"
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+                className="relative h-full w-full rounded-full object-contain transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105"
               />
-            </svg>
-            <Image
-              src="/logo-transparent.svg"
-              alt={`${navbarData.logo.name} ${navbarData.logo.tagline}`}
-              width={48}
-              height={48}
-              unoptimized
-              className="relative h-12 w-12 shrink-0 rounded-full object-contain transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105"
-            />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[22px] tracking-wide">
+                {navbarData.logo.name}
+              </span>
+              <span className="mt-0.5 text-[11px] font-semibold text-ink/70">
+                {navbarData.logo.tagline}
+              </span>
+            </span>
           </Link>
 
           <button
