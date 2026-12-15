@@ -6,11 +6,11 @@ import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
+import BookNowButton from "@/components/ui/BookNowButton";
 import {
   ALWAYS,
   POINTER,
   ArrowIcon,
-  BookButton,
   Roll,
   Words,
   fadeUp,
@@ -127,7 +127,7 @@ export default function AboutHero({ content, lang }) {
       <div
         data-shade
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-t from-scrim/80 via-scrim/30 to-scrim/55"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/40 to-ink/65"
       />
 
       <div
@@ -182,10 +182,13 @@ export default function AboutHero({ content, lang }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
               <div data-cta>
-                <div data-magnet className="inline-block">
-                  <BookButton href={href} variant="light">
-                    {content.bookNow}
-                  </BookButton>
+                <div className="inline-block">
+                  <BookNowButton
+                    text={content.bookNow}
+                    href={href}
+                    variant="footer"
+                    className="focus-visible:ring-offset-ink"
+                  />
                 </div>
               </div>
               <a

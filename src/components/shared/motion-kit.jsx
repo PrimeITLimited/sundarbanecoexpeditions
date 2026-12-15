@@ -412,6 +412,5 @@ export function useSectionMotion(rootRef, locale, setup) {
         el.textContent = finals[i];
       });
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
 }

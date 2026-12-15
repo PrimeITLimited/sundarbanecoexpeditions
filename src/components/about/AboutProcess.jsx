@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx } from "@/lib/ui";
+import BookNowButton from "@/components/ui/BookNowButton";
 import {
   ALWAYS,
-  BookButton,
   Words,
   dimFill,
   fadeUp,
@@ -111,7 +111,7 @@ export default function AboutProcess({ content, lang }) {
             {content.text}
           </p>
           <div data-cta className="mt-8">
-            <BookButton href={href}>{content.bookNow}</BookButton>
+            <BookNowButton text={content.bookNow} href={href} />
           </div>
         </div>
 

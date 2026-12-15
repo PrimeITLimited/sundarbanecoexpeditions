@@ -5,11 +5,11 @@ import Image from "next/image";
 import { deferGsap, gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx } from "@/lib/ui";
+import BookNowButton from "@/components/ui/BookNowButton";
 import {
   DESKTOP,
   MOBILE,
   POINTER,
-  BookButton,
   Rings,
   Star,
   Words,
@@ -159,8 +159,8 @@ export default function AboutStory({ content, lang }) {
           </p>
 
           <div data-cta className="mt-10">
-            <div data-magnet className="inline-block">
-              <BookButton href={href}>{content.bookNow}</BookButton>
+            <div className="inline-block">
+              <BookNowButton text={content.bookNow} href={href} />
             </div>
           </div>
         </div>

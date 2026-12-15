@@ -33,10 +33,13 @@ export default function AboutTeam({ content, lang }) {
 
   /* ---- hover / click / focus (hover is delayed and locked, mouse only) ---- */
   const activeRef = useRef(0);
-  activeRef.current = active;
   const timer = useRef(null);
   const pending = useRef(-1);
   const lock = useRef(0);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
 
   const onMove = (i, e) => {
     if (e.pointerType !== "mouse") return;

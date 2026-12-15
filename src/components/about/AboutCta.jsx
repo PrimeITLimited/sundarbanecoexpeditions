@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
+import BookNowButton from "@/components/ui/BookNowButton";
 import {
   ALWAYS,
   POINTER,
-  BookButton,
   Rings,
   Roll,
   Words,
@@ -132,14 +132,13 @@ export default function AboutCta({ content, lang }) {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
               <div data-cta>
-                <div data-magnet className="inline-block">
-                  <BookButton
+                <div className="inline-block">
+                  <BookNowButton
+                    text={content.bookNow}
                     href={href}
-                    variant="light"
-                    className="before:bg-ink"
-                  >
-                    {content.bookNow}
-                  </BookButton>
+                    variant="footer"
+                    className="[--book-now-ink:var(--color-ink)] focus-visible:ring-on-primary focus-visible:ring-offset-primary"
+                  />
                 </div>
               </div>
 
