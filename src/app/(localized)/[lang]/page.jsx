@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) return {};
   return {
-    title: lang === "bn" ? "গোফ্লাই হোম" : "GoFly Home",
+    title: lang === "bn" ? "সুন্দরবনস হোম" : "Sundarbans Home",
     description:
       lang === "bn"
         ? "সুন্দরবন ভ্রমণ ও ভ্রমণ প্যাকেজ"

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) return {};
   return {
-    title: lang === "bn" ? "আমাদের সম্পর্কে | গোফ্লাই" : "About us | GoFly",
+    title: lang === "bn" ? "আমাদের সম্পর্কে | সুন্দরবনস" : "About us | Sundarbans",
     description:
       lang === "bn"
         ? "স্থানীয় গাইড আর ছোট দলের সঙ্গে সুন্দরবন ভ্রমণ, এবং আমাদের গল্প।"

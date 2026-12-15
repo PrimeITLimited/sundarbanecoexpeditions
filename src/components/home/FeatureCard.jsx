@@ -38,7 +38,7 @@ export default function FeatureCard() {
         <h2 className="max-w-[760px] text-2xl font-semibold leading-snug text-ink md:text-3xl lg:text-[40px]">
           To Go Your Desired Place Through our{" "}
           <span className="relative inline-block">
-            GoFly.
+            Sundarbans.
             <svg
               aria-hidden="true"
               viewBox="0 0 170 70"

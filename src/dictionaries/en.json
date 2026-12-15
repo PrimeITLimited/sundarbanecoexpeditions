@@ -1,7 +1,7 @@
 {
   "navbar": {
     "logo": {
-      "name": "GoFly",
+      "name": "Sundarbans",
       "tagline": "Travel.co"
     },
     "menu": [
@@ -547,7 +547,7 @@
       { "label": "YouTube", "href": "https://www.youtube.com/" },
       { "label": "WhatsApp", "href": "https://wa.me/8801711533865" }
     ],
-    "copyright": "© {year} GoFly Travel.co. All rights reserved.",
+    "copyright": "© {year} Sundarbans Travel.co. All rights reserved.",
     "legal": [
       { "label": "Terms & conditions", "href": "/terms" },
       { "label": "Privacy policy", "href": "/privacy" }
@@ -563,7 +563,7 @@
         "current": "About us"
       },
       "title": "Born on the river, guided by the people who call it home",
-      "text": "GoFly Travel.co plans small-group Sundarban journeys and trips abroad, with local guides, honest planning and no rush.",
+      "text": "Sundarbans Travel.co plans small-group Sundarban journeys and trips abroad, with local guides, honest planning and no rush.",
       "bookNow": "Plan my trip",
       "scrollLabel": "Our story",
       "badge": "Local guides • Small groups • Honest planning • ",
@@ -706,7 +706,7 @@
       "title": "Ready for the river?",
       "text": "Tell us when you want to go and we will plan the rest.",
       "bookNow": "Book now",
-      "bigText": "GoFly",
+      "bigText": "Sundarbans",
       "callLabel": "Or call us",
       "phone": { "text": "+880 1711 533 865", "href": "tel:+8801711533865" }
     }

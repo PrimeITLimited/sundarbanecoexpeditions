@@ -370,7 +370,7 @@ export default function Footer({ content, lang }) {
     <footer
       ref={rootRef}
       id="site-footer"
-      className="relative isolate overflow-hidden bg-ink text-on-dark"
+      className="relative isolate overflow-hidden bg-ink text-on-dark mt-6 md:mt-8 lg:mt-10"
     >
       {/* drifting light */}
       <div

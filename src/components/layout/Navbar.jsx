@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import {
   FaCaretDown,
-  FaPassport,
   FaSearch,
   FaUser,
   FaTimes,
@@ -358,20 +358,35 @@ export default function Navbar({ navbarData }) {
           <Link
             href={navbarData.logo.href}
             aria-label={`${navbarData.logo.name} ${navbarData.logo.tagline} home`}
-            className="flex min-h-10 items-center gap-2 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative flex min-h-10 items-center justify-center rounded-full p-0.5 transition-ui focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <FaPassport
-              className="h-8 w-8 shrink-0 lg:h-10 lg:w-10"
+            <span
               aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 rounded-full bg-primary/25 opacity-0 blur-sm transition-opacity duration-500 group-hover:opacity-100"
             />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[24px] tracking-wide lg:text-[26px]">
-                {navbarData.logo.name}
-              </span>
-              <span className="mt-1 text-[11px] font-semibold lg:text-[14px]">
-                {navbarData.logo.tagline}
-              </span>
-            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 64 64"
+              className="pointer-events-none absolute -inset-1 h-[calc(100%+8px)] w-[calc(100%+8px)] animate-spin fill-none stroke-accent/80 [animation-duration:18s] motion-reduce:animate-none group-hover:stroke-accent"
+            >
+              <circle
+                cx="32"
+                cy="32"
+                r="30.5"
+                strokeWidth="1.25"
+                strokeDasharray="3 5"
+                strokeLinecap="round"
+              />
+            </svg>
+            <Image
+              src="/logo.svg"
+              alt={`${navbarData.logo.name} ${navbarData.logo.tagline}`}
+              width={56}
+              height={56}
+              unoptimized
+              priority
+              className="relative h-11 w-11 shrink-0 rounded-full object-contain shadow-soft transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105 lg:h-14 lg:w-14"
+            />
           </Link>
 
           <nav
