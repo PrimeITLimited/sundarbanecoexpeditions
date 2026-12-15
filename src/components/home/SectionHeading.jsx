@@ -5,7 +5,7 @@ export default function SectionHeading({ title, subtitle }) {
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-3 text-base leading-relaxed text-body">{subtitle}</p>
+        <p className="mt-3 text-base leading-relaxed text-ink/75">{subtitle}</p>
       ) : null}
     </header>
   );

@@ -83,7 +83,7 @@ export default function AboutProcess({ content, lang }) {
       ref={rootRef}
       id="about-process"
       aria-labelledby="about-process-heading"
-      className="relative overflow-x-clip bg-surface py-[clamp(4rem,12svh,9rem)]"
+      className="relative overflow-x-clip bg-bg py-[clamp(4rem,12svh,9rem)]"
     >
       <div className="container-wide grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-14 lg:grid-cols-[42fr_58fr]">
         {/* Sticky intro */}
@@ -104,7 +104,7 @@ export default function AboutProcess({ content, lang }) {
           <p
             data-intro-text
             className={cx(
-              "mt-6 max-w-[38ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-body",
+              "mt-6 max-w-[38ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-ink/75",
               isBn ? "leading-[1.7]" : "leading-relaxed",
             )}
           >
@@ -150,7 +150,7 @@ export default function AboutProcess({ content, lang }) {
 
                 <div
                   data-step-card
-                  className="rounded-card bg-cream/50 p-[clamp(1.25rem,2vw,2rem)] shadow-soft transition-shadow duration-500 [&.is-on]:shadow-card"
+                  className="rounded-card bg-surface p-[clamp(1.25rem,2vw,2rem)] shadow-soft transition-shadow duration-500 [&.is-on]:shadow-card"
                 >
                   <h3
                     className={cx(
@@ -162,7 +162,7 @@ export default function AboutProcess({ content, lang }) {
                   </h3>
                   <p
                     className={cx(
-                      "mt-3 max-w-[46ch] text-[clamp(0.9375rem,0.6rem_+_0.4vw,1.125rem)] text-body",
+                      "mt-3 max-w-[46ch] text-[clamp(0.9375rem,0.6rem_+_0.4vw,1.125rem)] text-ink/75",
                       isBn ? "leading-[1.7]" : "leading-relaxed",
                     )}
                   >

@@ -10,7 +10,7 @@ export const navPill = (active = false) =>
     "focus-visible:border-dashed focus-visible:border-on-dark/40 focus-visible:bg-on-dark/10",
     focusRing,
     active
-      ? "border-dashed border-on-dark/40 bg-on-dark/10"
+      ? "border-dashed border-primary bg-primary/20"
       : "border-transparent",
   );
 
@@ -22,7 +22,7 @@ export const circleBtn = ({
   cx(
     `grid h-9 w-9 place-items-center border ${border} text-on-dark transition-ui`,
     shape === "circle" ? "rounded-full" : "rounded-lg",
-    "hover:border-primary hover:text-primary",
+    "hover:border-primary hover:bg-primary hover:text-on-primary",
     ring && focusRing,
   );
 

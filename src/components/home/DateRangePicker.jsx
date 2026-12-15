@@ -179,9 +179,9 @@ export default function DateRangePicker({
       <span
         ref={caretRef}
         aria-hidden="true"
-        className="absolute top-0.5 z-10 size-3 -translate-x-1/2 rotate-45 border-t border-l border-line bg-surface"
+        className="absolute top-0.5 z-10 size-3 -translate-x-1/2 rotate-45 border-t border-l border-ink/15 bg-surface"
       />
-      <div className="overflow-hidden rounded-md border border-line bg-surface shadow-card">
+      <div className="overflow-hidden rounded-md border border-ink/15 bg-surface shadow-card">
         {view && (
           <>
             <div className="grid gap-4 p-2.5 md:grid-cols-2">
@@ -204,7 +204,7 @@ export default function DateRangePicker({
                     {weekdays.map((day) => (
                       <span
                         key={day}
-                        className="grid h-8 place-items-center text-xs font-bold text-muted"
+                        className="grid h-8 place-items-center text-xs font-bold text-ink/65"
                       >
                         {day}
                       </span>
@@ -249,10 +249,10 @@ export default function DateRangePicker({
                               : between
                                 ? "bg-primary/10 text-ink"
                                 : outside
-                                  ? "text-muted/70 hover:bg-primary/10"
+                                  ? "text-ink/45 hover:bg-primary/10"
                                   : "text-ink hover:bg-primary/10",
                             past &&
-                              "pointer-events-none text-muted/70 line-through",
+                              "pointer-events-none text-ink/45 line-through",
                           )}
                         >
                           {fmt.number.format(date.getDate())}
@@ -266,9 +266,9 @@ export default function DateRangePicker({
 
             <div
               data-stagger
-              className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 border-t border-line px-2 py-2"
+              className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 border-t border-ink/15 px-2 py-2"
             >
-              <p aria-live="polite" className="text-xs text-body">
+              <p aria-live="polite" className="text-xs text-ink/75">
                 {draft.start ? fmt.short(draft.start) : "—"} -{" "}
                 {draft.end ? fmt.short(draft.end) : "—"}
               </p>

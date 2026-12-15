@@ -487,7 +487,7 @@ export default function Navbar({ navbarData }) {
               href={navbarData.help.href}
               className="group flex min-h-11 items-center gap-3 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:text-primary">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
                 <FiPhone className="text-lg" aria-hidden="true" />
               </span>
               <span className="hidden flex-col leading-tight 2xl:flex">
@@ -564,7 +564,7 @@ export default function Navbar({ navbarData }) {
           data-navbar-search
           role="dialog"
           aria-label="Search"
-          className="absolute left-0 right-0 top-full max-h-[70vh] overflow-y-auto border-t border-line bg-surface text-ink shadow-card md:left-auto md:right-6 md:max-h-[min(640px,calc(100vh-7rem))] md:w-155 md:rounded-b-field md:border-x"
+          className="absolute left-0 right-0 top-full max-h-[70vh] overflow-y-auto border-t border-ink/15 bg-surface text-ink shadow-card md:left-auto md:right-6 md:max-h-[min(640px,calc(100vh-7rem))] md:w-155 md:rounded-b-field md:border-x"
           style={{
             display: "none",
             visibility: "hidden",
@@ -591,7 +591,7 @@ export default function Navbar({ navbarData }) {
                 aria-label="Close search"
                 onClick={() => setSearchOpen(false)}
                 data-search-item
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <FaTimes className="text-sm" aria-hidden="true" />
               </button>
@@ -601,10 +601,10 @@ export default function Navbar({ navbarData }) {
               role="search"
               onSubmit={(event) => event.preventDefault()}
               data-search-item
-              className="flex h-12 items-center rounded-field border border-line bg-surface px-3 transition-ui focus-within:border-primary md:h-14"
+              className="flex h-12 items-center rounded-field border border-ink/15 bg-surface px-3 transition-ui focus-within:border-primary md:h-14"
             >
               <FaSearch
-                className="mr-3 shrink-0 text-muted"
+                className="mr-3 shrink-0 text-ink/65"
                 aria-hidden="true"
               />
               <input
@@ -614,7 +614,7 @@ export default function Navbar({ navbarData }) {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search destinations, packages or services"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-muted focus:ring-0 md:text-base"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-ink/65 focus:ring-0 md:text-base"
               />
               {searchQuery && (
                 <button
@@ -622,7 +622,7 @@ export default function Navbar({ navbarData }) {
                   aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
                   data-search-item
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/65 hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <FaTimes className="text-xs" aria-hidden="true" />
                 </button>
@@ -634,7 +634,7 @@ export default function Navbar({ navbarData }) {
                 <p className="text-sm font-semibold text-ink">
                   {searchQuery ? "Matching suggestions" : "Quick suggestions"}
                 </p>
-                <span className="text-xs text-muted">
+                <span className="text-xs text-ink/65">
                   {filteredSearchSuggestions.length} results
                 </span>
               </div>
@@ -647,7 +647,7 @@ export default function Navbar({ navbarData }) {
                       href={suggestion.href}
                       onClick={() => setSearchOpen(false)}
                       data-search-item
-                      className="group flex min-h-16 items-center gap-3 rounded-field border border-line px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:border-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                      className="group flex min-h-16 items-center gap-3 rounded-field border border-ink/15 px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:border-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-ui group-hover:bg-primary group-hover:text-on-primary">
                         <FaSearch className="text-sm" aria-hidden="true" />
@@ -656,7 +656,7 @@ export default function Navbar({ navbarData }) {
                         <span className="block truncate text-sm font-semibold">
                           {suggestion.label}
                         </span>
-                        <span className="mt-0.5 block text-xs text-muted">
+                        <span className="mt-0.5 block text-xs text-ink/65">
                           {suggestion.category}
                         </span>
                       </span>
@@ -666,12 +666,12 @@ export default function Navbar({ navbarData }) {
               ) : (
                 <div
                   data-search-item
-                  className="rounded-field border border-dashed border-line px-4 py-6 text-center"
+                  className="rounded-field border border-dashed border-ink/15 px-4 py-6 text-center"
                 >
                   <p className="text-sm font-semibold text-ink">
                     No matching places yet
                   </p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-xs text-ink/65">
                     Try a destination, package, visa or service name.
                   </p>
                 </div>

@@ -8,27 +8,27 @@ const features = [
     description:
       "Plan and reserve your next journey with a fast, effortless booking experience.",
     icon: PiCursorClickFill,
-    badge: "bg-accent",
+    badge: "bg-accent text-ink",
   },
   {
     title: "Deals & Discounts",
     description:
       "Discover carefully selected offers that help you travel more for less.",
     icon: FaPercent,
-    badge: "bg-sky",
+    badge: "bg-primary text-on-primary",
   },
   {
     title: "Local Guidance",
     description:
       "Explore confidently with friendly experts who know every local detail.",
     icon: FaAward,
-    badge: "bg-accent",
+    badge: "bg-accent text-ink",
   },
 ];
 
 export default function FeatureCard() {
   return (
-    <section className="relative overflow-hidden rounded-card bg-cream p-6 lg:p-10">
+    <section className="relative overflow-hidden rounded-card bg-surface p-6 lg:p-10">
       <div
         aria-hidden="true"
         className="bg-topo pointer-events-none absolute inset-0 opacity-30"
@@ -61,7 +61,7 @@ export default function FeatureCard() {
         {features.map(({ title, description, icon: Icon, badge }) => (
           <article key={title} className="group flex items-start gap-4">
             <div
-              className={`grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full text-ink transition-ui group-hover:-translate-y-1 ${badge}`}
+              className={`grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full transition-ui group-hover:-translate-y-1 ${badge}`}
             >
               <Icon
                 className="text-xl transition-ui group-hover:rotate-12"
@@ -72,7 +72,7 @@ export default function FeatureCard() {
               <h3 className="text-xl font-medium text-ink lg:text-2xl">
                 {title}
               </h3>
-              <p className="mt-2 max-w-[320px] text-[15px] leading-relaxed text-body">
+              <p className="mt-2 max-w-[320px] text-[15px] leading-relaxed text-ink/75">
                 {description}
               </p>
             </div>

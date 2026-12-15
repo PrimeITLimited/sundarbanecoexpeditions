@@ -10,9 +10,9 @@ import { FiArrowRight } from "react-icons/fi";
 
 gsap.registerPlugin(useGSAP);
 
-// Your theme tokens. The hex values are only used if a token is missing.
-const PRIMARY = "var(--color-primary, #1677ff)";
-const INK = "var(--color-ink, #0b0b0b)";
+// Your theme tokens from globals.css.
+const PRIMARY = "var(--color-primary)";
+const INK = "var(--color-ink)";
 
 // Liquid blobs: x/y offset from the cursor, size, how fast it follows,
 // and how far and fast it drifts on its own
@@ -311,7 +311,7 @@ export default function BookNowButton({
       {...(href ? { href } : { type })}
       ref={root}
       style={{ backgroundColor: PRIMARY, ...props.style }}
-      className={`relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-white outline-none transition-transform duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
+      className={`relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-on-primary outline-none transition-transform duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
     >
       {/* Ink layer: above the blue, below the content */}
       <span
@@ -329,7 +329,7 @@ export default function BookNowButton({
         <span
           ref={box}
           aria-hidden="true"
-          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-white text-[var(--color-ink,#0b0b0b)]"
+          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-surface text-ink"
         >
           <span data-arrow className="relative block">
             <Icon className="block size-6" />

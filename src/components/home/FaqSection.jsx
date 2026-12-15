@@ -30,7 +30,7 @@ const ROW_BTN =
 const QUESTION =
   "block text-[clamp(1.375rem,min(0.7rem_+_1.8vw,0.4rem_+_4.4svh),3rem)] font-light";
 const ANSWER =
-  "max-w-[54ch] pb-[clamp(1.1rem,3.6svh,2.6rem)] pr-[calc(var(--ic)+1.5rem)] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.1875rem)] text-body";
+  "max-w-[54ch] pb-[clamp(1.1rem,3.6svh,2.6rem)] pr-[calc(var(--ic)+1.5rem)] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.1875rem)] text-ink/75";
 
 const RING_INSET =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary";
@@ -360,7 +360,7 @@ export default function FaqSection({ content, lang }) {
       ref={rootRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-bg pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide">
@@ -440,7 +440,7 @@ export default function FaqSection({ content, lang }) {
                       <span
                         data-divider
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-px origin-left bg-line"
+                        className="absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
                       />
                     )}
                     <span

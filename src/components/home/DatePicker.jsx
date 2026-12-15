@@ -12,7 +12,7 @@ const monthStart = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
 const sameDay = (a, b) => !!a && !!b && a.getTime() === b.getTime();
 
 const navButton =
-  "transition-ui grid size-10 place-items-center rounded-full text-ink hover:bg-primary/10 hover:text-primary disabled:pointer-events-none disabled:text-muted/40";
+  "transition-ui grid size-10 place-items-center rounded-full text-ink hover:bg-primary/10 hover:text-primary disabled:pointer-events-none disabled:text-ink/30";
 
 /**
  * Month calendar for the booking card. Past days are disabled.
@@ -107,7 +107,7 @@ export default function DatePicker({
         {weekdays.map((day) => (
           <span
             key={day}
-            className="grid h-8 place-items-center text-xs font-medium text-muted"
+            className="grid h-8 place-items-center text-xs font-medium text-ink/65"
           >
             {day}
           </span>
@@ -144,7 +144,7 @@ export default function DatePicker({
                     ? "bg-primary text-on-primary"
                     : "text-ink hover:bg-primary/10 hover:text-primary",
                   isToday && !selected && "border border-primary text-primary",
-                  past && "pointer-events-none text-muted/40",
+                  past && "pointer-events-none text-ink/30",
                 )}
               >
                 {fmt.day.format(date.getDate())}

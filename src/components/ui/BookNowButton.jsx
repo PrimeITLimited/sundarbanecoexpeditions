@@ -8,9 +8,9 @@ import { FiArrowRight } from "react-icons/fi";
 
 gsap.registerPlugin(useGSAP);
 
-// Your theme tokens. The hex values are only used if a token is missing.
-const PRIMARY = "var(--color-primary, #1677ff)";
-const INK = "var(--color-ink, #0b0b0b)";
+// Your theme tokens from globals.css.
+const PRIMARY = "var(--color-primary)";
+const INK = "var(--color-ink)";
 
 // Ink droplets thrown ahead of the main pool: [x, y, radius, delay]
 const DROPS = [
@@ -280,7 +280,7 @@ export default function BookNowButton({
         backgroundColor: `var(--book-now-background, ${PRIMARY})`,
         ...props.style,
       }}
-      className={`book-now-button relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-[var(--book-now-text,var(--color-on-primary,#fff))] outline-none transition-colors duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--color-primary,#1677ff)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
+      className={`book-now-button relative isolate inline-flex cursor-pointer select-none rounded-[18px] p-1.5 text-[var(--book-now-text,var(--color-on-primary))] outline-none transition-colors duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${className}`}
     >
       {/* Ink layer: above the blue, below the content */}
       <span
@@ -329,7 +329,7 @@ export default function BookNowButton({
         <span
           ref={box}
           aria-hidden="true"
-          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-[var(--book-now-icon-background,#fff)] text-[var(--book-now-icon-color,var(--color-ink,#0b0b0b))] transition-colors duration-200"
+          className="relative z-10 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-[var(--book-now-icon-background,var(--color-surface))] text-[var(--book-now-icon-color,var(--color-ink))] transition-colors duration-200"
         >
           <span data-arrow className="relative block">
             <Icon className="block size-6" />

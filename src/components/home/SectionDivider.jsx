@@ -12,9 +12,9 @@ export default function SectionDivider({ label, number, lang }) {
       aria-label={`${label}, ${sectionNumber}`}
       className="container-wide relative z-10 my-[clamp(1.25rem,3vw,2.5rem)]"
     >
-      <div aria-hidden="true" className="h-px bg-line" />
+      <div aria-hidden="true" className="h-px bg-ink/15" />
       <div
-        className={`flex items-center justify-between gap-4 pt-3 text-[10px] font-medium tracking-wide text-muted sm:text-xs ${
+        className={`flex items-center justify-between gap-4 pt-3 text-[10px] font-medium tracking-wide text-ink/65 sm:text-xs ${
           lang === "en" ? "uppercase" : ""
         }`}
       >

@@ -504,7 +504,7 @@ export default function Footer({ content, lang }) {
                     <FooterLink
                       href={item.href}
                       lang={lang}
-                      className="inline-block rounded-banner bg-on-dark/10 px-[clamp(1rem,1.4vw,1.5rem)] py-3 text-[clamp(0.875rem,0.55rem_+_0.45vw,1.125rem)] font-medium text-on-dark transition-[background-color,color] duration-300 hover:bg-primary focus-visible:bg-primary"
+                      className="inline-block rounded-banner bg-on-dark/10 px-[clamp(1rem,1.4vw,1.5rem)] py-3 text-[clamp(0.875rem,0.55rem_+_0.45vw,1.125rem)] font-medium text-on-dark transition-[background-color,color] duration-300 hover:bg-primary hover:text-on-primary focus-visible:bg-primary focus-visible:text-on-primary"
                     >
                       <Roll>{item.label}</Roll>
                     </FooterLink>
@@ -546,7 +546,7 @@ export default function Footer({ content, lang }) {
                 onClick={backToTop}
                 aria-label={content.backToTop}
                 className={cx(
-                  "group grid h-10 w-10 place-items-center rounded-full border border-on-dark/20 text-on-dark transition-[background-color,border-color,transform] duration-300 hover:border-primary hover:bg-primary active:scale-95",
+                  "group grid h-10 w-10 place-items-center rounded-full border border-on-dark/20 text-on-dark transition-[background-color,border-color,transform] duration-300 hover:border-primary hover:bg-primary hover:text-on-primary active:scale-95",
                   FOCUS,
                 )}
               >

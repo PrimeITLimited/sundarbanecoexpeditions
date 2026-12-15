@@ -126,7 +126,7 @@ export default function AboutStory({ content, lang }) {
       ref={rootRef}
       id="about-story"
       aria-labelledby="about-story-heading"
-      className="relative overflow-hidden bg-surface py-[clamp(4rem,12svh,9rem)]"
+      className="relative overflow-hidden bg-bg py-[clamp(4rem,12svh,9rem)]"
     >
       <div className="container-wide grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-14 lg:grid-cols-[55fr_45fr] lg:items-center">
         {/* Text */}
@@ -172,7 +172,7 @@ export default function AboutStory({ content, lang }) {
         >
           <div
             data-img-main
-            className="absolute left-0 top-0 isolate h-[82%] w-[70%] overflow-hidden rounded-card bg-line"
+            className="absolute left-0 top-0 isolate h-[82%] w-[70%] overflow-hidden rounded-card bg-ink/10"
           >
             <div data-parallax className="absolute -inset-[10%]">
               <Image
@@ -187,7 +187,7 @@ export default function AboutStory({ content, lang }) {
 
           <div
             data-img-side
-            className="absolute bottom-0 right-0 isolate h-[46%] w-[52%] overflow-hidden rounded-card border-[10px] border-surface bg-line"
+            className="absolute bottom-0 right-0 isolate h-[46%] w-[52%] overflow-hidden rounded-card border-[10px] border-bg bg-ink/10"
           >
             <div data-parallax className="absolute -inset-[10%]">
               <Image
@@ -216,10 +216,10 @@ export default function AboutStory({ content, lang }) {
                 {ratingText}
               </span>
             </p>
-            <p className="mt-1 text-sm text-muted">{content.rating.label}</p>
+            <p className="mt-1 text-sm text-ink/65">{content.rating.label}</p>
           </div>
 
-          <Rings className="absolute right-[2%] top-[1%] text-muted" />
+          <Rings className="absolute right-[2%] top-[1%] text-ink/65" />
         </div>
       </div>
     </section>

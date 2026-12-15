@@ -109,7 +109,7 @@ export default function AboutValues({ content, lang }) {
       ref={rootRef}
       id="about-values"
       aria-labelledby="about-values-heading"
-      className="relative overflow-hidden bg-surface py-[clamp(4rem,12svh,9rem)]"
+      className="relative overflow-hidden bg-bg py-[clamp(4rem,12svh,9rem)]"
     >
       <div className="container-wide">
         <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-6 lg:grid-cols-[1fr_minmax(0,30rem)] lg:items-end">
@@ -129,7 +129,7 @@ export default function AboutValues({ content, lang }) {
           <p
             data-intro-text
             className={cx(
-              "max-w-[40ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-body",
+              "max-w-[40ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-ink/75",
               isBn ? "leading-[1.7]" : "leading-relaxed",
             )}
           >
@@ -149,7 +149,7 @@ export default function AboutValues({ content, lang }) {
             >
               <div
                 data-tilt
-                className="relative flex min-h-[clamp(17rem,38svh,26rem)] flex-col justify-between overflow-hidden rounded-card bg-ink/[0.04] p-[clamp(1.5rem,2.2vw,2.5rem)]"
+                className="relative flex min-h-[clamp(17rem,38svh,26rem)] flex-col justify-between overflow-hidden rounded-card bg-surface p-[clamp(1.5rem,2.2vw,2.5rem)]"
               >
                 <span
                   aria-hidden="true"
@@ -174,7 +174,7 @@ export default function AboutValues({ content, lang }) {
                   </h3>
                   <p
                     className={cx(
-                      "mt-3 text-[clamp(0.9375rem,0.6rem_+_0.4vw,1.0625rem)] text-body transition-colors duration-500 group-hover:text-on-primary/85",
+                      "mt-3 text-[clamp(0.9375rem,0.6rem_+_0.4vw,1.0625rem)] text-ink/75 transition-colors duration-500 group-hover:text-on-primary/85",
                       isBn ? "leading-[1.7]" : "leading-relaxed",
                     )}
                   >

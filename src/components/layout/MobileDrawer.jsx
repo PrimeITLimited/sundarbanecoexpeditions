@@ -164,7 +164,7 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-ink/15 text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
           >
             <FiX className="text-xl" aria-hidden="true" />
           </button>
@@ -181,7 +181,7 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
             return (
               <div
                 key={item.label}
-                className="drawer-menu-item border-b border-line/60 last:border-b-0"
+                className="drawer-menu-item border-b border-ink/10 last:border-b-0"
               >
                 {item.children ? (
                   <>
@@ -207,7 +207,7 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
                             key={child.label}
                             href={child.href}
                             onClick={onClose}
-                            className="block border-b border-line/60 py-2 pl-4 text-sm text-body last:border-b-0 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                            className="block border-b border-ink/10 py-2 pl-4 text-sm text-ink/75 last:border-b-0 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                           >
                             {child.label}
                           </Link>
@@ -237,11 +237,11 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
             href={navbarData.help.href}
             className="flex items-center gap-3 text-ink"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15">
               <FiPhone aria-hidden="true" />
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="text-xs text-body">{navbarData.help.label}</span>
+              <span className="text-xs text-ink/75">{navbarData.help.label}</span>
               <span className="mt-1 text-[16px] font-semibold">
                 {navbarData.help.phone}
               </span>

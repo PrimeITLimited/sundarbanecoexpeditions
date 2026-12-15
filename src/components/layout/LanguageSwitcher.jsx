@@ -114,11 +114,11 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
               openMenu();
             }
           }}
-          className="flex h-11 w-full items-center justify-between rounded-field border border-line px-3 text-ink transition-ui hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex h-11 w-full items-center justify-between rounded-field border border-ink/15 px-3 text-ink transition-ui hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span className="flex items-center gap-2">
             <span
-              className="grid h-7 w-7 place-items-center rounded-full bg-cream text-[17px]"
+              className="grid h-7 w-7 place-items-center rounded-full bg-bg text-[17px]"
               aria-hidden="true"
             >
               {current.flag}
@@ -126,10 +126,10 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
             <span className="text-sm font-semibold">{current.label}</span>
           </span>
           <span className="flex items-center gap-2">
-            <span className="text-xs font-bold text-muted">
+            <span className="text-xs font-bold text-ink/65">
               {current.code.toUpperCase()}
             </span>
-            <FaCaretDown className="text-[9px] text-muted" aria-hidden="true" />
+            <FaCaretDown className="text-[9px] text-ink/65" aria-hidden="true" />
           </span>
         </button>
       ) : (
@@ -147,7 +147,7 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
               openMenu();
             }
           }}
-          className="flex h-11 items-center gap-2 rounded-pill border border-on-dark/40 px-3 text-on-dark transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex h-11 items-center gap-2 rounded-pill border border-on-dark/40 px-3 text-on-dark transition-ui hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span
             className="grid h-5 w-5 shrink-0 place-items-center overflow-hidden rounded-full bg-surface text-[13px] leading-none"
@@ -189,13 +189,13 @@ export default function LanguageSwitcher({ variant = "navbar", onNavigate }) {
                 className="flex min-h-11 items-center gap-3 px-3 text-sm font-medium text-ink transition-ui hover:bg-primary/5 focus-visible:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-cream text-[17px]"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-bg text-[17px]"
                   aria-hidden="true"
                 >
                   {option.flag}
                 </span>
                 <span className="flex-1">{option.label}</span>
-                <span className="text-xs font-bold text-muted">
+                <span className="text-xs font-bold text-ink/65">
                   {option.code.toUpperCase()}
                 </span>
               </Link>

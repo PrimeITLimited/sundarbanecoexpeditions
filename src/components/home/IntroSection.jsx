@@ -408,7 +408,7 @@ export default function IntroSection({ content, lang }) {
       ref={rootRef}
       id="intro"
       aria-labelledby="intro-heading"
-      className="relative flex min-h-[min(20svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
+      className="relative flex min-h-[min(20svh,var(--max-section-height))] items-center overflow-hidden bg-bg pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">
@@ -439,7 +439,7 @@ export default function IntroSection({ content, lang }) {
           >
             <div
               data-portrait
-              className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-line"
+              className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-ink/10"
             >
               <div data-parallax className="absolute -inset-[10%]">
                 <Image
@@ -480,7 +480,7 @@ export default function IntroSection({ content, lang }) {
                   {ratingText}
                 </span>
               </p>
-              <p data-rating-label className="mt-1 text-sm text-muted">
+              <p data-rating-label className="mt-1 text-sm text-ink/65">
                 {content.rating.label}
               </p>
             </div>
@@ -489,7 +489,7 @@ export default function IntroSection({ content, lang }) {
           {/* Scenery image */}
           <div
             data-scenery
-            className="relative isolate aspect-[333/403] overflow-hidden rounded-card bg-line lg:col-start-2 lg:row-start-2 lg:self-start"
+            className="relative isolate aspect-[333/403] overflow-hidden rounded-card bg-ink/10 lg:col-start-2 lg:row-start-2 lg:self-start"
           >
             <div data-parallax className="absolute -inset-[10%]">
               <Image
@@ -510,7 +510,7 @@ export default function IntroSection({ content, lang }) {
             <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-6">
               <p
                 data-side-text
-                className="max-w-[18rem] text-[clamp(1.125rem,0.7rem_+_0.9vw,1.75rem)] font-light leading-snug text-body"
+                className="max-w-[18rem] text-[clamp(1.125rem,0.7rem_+_0.9vw,1.75rem)] font-light leading-snug text-ink/75"
               >
                 {content.cta.text}
               </p>
@@ -523,7 +523,7 @@ export default function IntroSection({ content, lang }) {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 30"
-                className="mb-1 h-8 w-12 shrink-0 text-muted"
+                className="mb-1 h-8 w-12 shrink-0 text-ink/65"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"

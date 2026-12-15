@@ -140,7 +140,7 @@ export default function AboutStats({ content, lang }) {
                 data-count={item.value}
                 data-decimals={item.decimals || 0}
                 data-suffix={item.suffix || ""}
-                className="text-[clamp(2.75rem,min(1rem_+_4.4vw,0.5rem_+_10svh),7rem)] font-light leading-none tracking-tight tabular-nums transition-colors duration-500 group-hover:text-sky"
+                className="text-[clamp(2.75rem,min(1rem_+_4.4vw,0.5rem_+_10svh),7rem)] font-light leading-none tracking-tight tabular-nums transition-colors duration-500 group-hover:text-accent"
               >
                 {format(item)}
               </p>
@@ -170,7 +170,7 @@ export default function AboutStats({ content, lang }) {
               {content.ticker.map((word) => (
                 <li
                   key={`${group}-${word}`}
-                  className="flex items-center gap-[clamp(1.5rem,3vw,3rem)] pr-[clamp(1.5rem,3vw,3rem)] text-[clamp(3rem,9vw,8.5rem)] font-light leading-[1.2] tracking-[-0.03em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_rgb(255_255_255/0.5)] hover:text-on-dark"
+                  className="flex items-center gap-[clamp(1.5rem,3vw,3rem)] pr-[clamp(1.5rem,3vw,3rem)] text-[clamp(3rem,9vw,8.5rem)] font-light leading-[1.2] tracking-[-0.03em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--color-on-dark)_50%,transparent)] hover:text-on-dark"
                 >
                   {word}
                   <span className="h-[0.18em] w-[0.18em] shrink-0 rounded-full bg-primary" />

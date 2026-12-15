@@ -5,7 +5,7 @@ import { guestLimits } from "@/data/booking";
 import { cx, focusRing } from "@/lib/ui";
 
 const stepButton =
-  "transition-ui grid size-8 place-items-center rounded-full border border-line text-ink hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40";
+  "transition-ui grid size-8 place-items-center rounded-full border border-ink/15 text-ink hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40";
 
 /** Adults / children / rooms counters for the Hotels tab. */
 export default function GuestPicker({ value, onChange, onDone, labels, format }) {

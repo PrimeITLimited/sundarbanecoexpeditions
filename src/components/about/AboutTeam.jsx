@@ -149,7 +149,7 @@ export default function AboutTeam({ content, lang }) {
       ref={rootRef}
       id="about-team"
       aria-labelledby="about-team-heading"
-      className="relative overflow-hidden bg-cream/50 py-[clamp(4rem,12svh,9rem)]"
+      className="relative overflow-hidden bg-surface py-[clamp(4rem,12svh,9rem)]"
     >
       <div className="container-wide">
         <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-6 lg:grid-cols-[1fr_minmax(0,30rem)] lg:items-end">
@@ -169,7 +169,7 @@ export default function AboutTeam({ content, lang }) {
           <p
             data-intro-text
             className={cx(
-              "max-w-[40ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-body",
+              "max-w-[40ch] text-[clamp(1rem,0.7rem_+_0.6vw,1.375rem)] font-light text-ink/75",
               isBn ? "leading-[1.7]" : "leading-relaxed",
             )}
           >
@@ -190,7 +190,7 @@ export default function AboutTeam({ content, lang }) {
                 onPointerMove={(e) => onMove(i, e)}
                 onPointerLeave={onLeave}
                 style={{ "--g": on ? 4.2 : 1 }}
-                className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-line text-on-dark lg:aspect-auto lg:min-w-0 lg:[flex:var(--g)_1_0%] lg:[transition:flex-grow_var(--motion-slide)_var(--ease-smooth-out)]"
+                className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-ink/10 text-on-dark lg:aspect-auto lg:min-w-0 lg:[flex:var(--g)_1_0%] lg:[transition:flex-grow_var(--motion-slide)_var(--ease-smooth-out)]"
               >
                 <div
                   data-zoom

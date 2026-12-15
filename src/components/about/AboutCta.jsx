@@ -77,7 +77,7 @@ export default function AboutCta({ content, lang }) {
       ref={rootRef}
       id="about-cta"
       aria-labelledby="about-cta-heading"
-      className="bg-surface py-[clamp(2rem,6svh,4rem)] md:py-[clamp(3rem,8svh,6rem)]"
+      className="bg-bg py-[clamp(2rem,6svh,4rem)] md:py-[clamp(3rem,8svh,6rem)]"
     >
       <div className="container-wide">
         <div
@@ -94,11 +94,11 @@ export default function AboutCta({ content, lang }) {
             />
             <div
               data-blob
-              className="absolute -bottom-[45%] -right-[8%] h-[90%] w-[42%] rounded-full bg-sky/40 blur-3xl"
+              className="absolute -bottom-[45%] -right-[8%] h-[90%] w-[42%] rounded-full bg-accent/25 blur-3xl"
             />
             <p
               data-bg-text
-              className="absolute left-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(8rem,26vw,30rem)] font-light leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.22)]"
+              className="absolute left-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(8rem,26vw,30rem)] font-light leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--color-on-primary)_22%,transparent)]"
             >
               {content.bigText}
             </p>

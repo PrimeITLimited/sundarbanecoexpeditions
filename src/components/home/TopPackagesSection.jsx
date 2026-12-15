@@ -216,7 +216,7 @@ function Chart({ chart }) {
     <div className="relative aspect-[5/2] w-full max-w-[17rem] justify-self-end">
       <span
         aria-hidden="true"
-        className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle,rgb(0_0_0/0.2)_1px,transparent_1.2px)] [background-size:9px_9px] [mask-image:radial-gradient(closest-side,#000_30%,transparent)]"
+        className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle,color-mix(in_srgb,var(--color-ink)_22%,transparent)_1px,transparent_1.2px)] [background-size:9px_9px] [mask-image:radial-gradient(closest-side,#000_30%,transparent)]"
       />
       <svg
         viewBox="0 0 200 80"
@@ -227,7 +227,7 @@ function Chart({ chart }) {
       >
         <defs>
           <linearGradient id="tp-chart-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" style={{ stopColor: "var(--color-sky)" }} />
+            <stop offset="0%" style={{ stopColor: "var(--color-accent)" }} />
             <stop offset="100%" style={{ stopColor: "var(--color-primary)" }} />
           </linearGradient>
         </defs>
@@ -476,7 +476,7 @@ function MobilePackages({
             data-open={on}
             className={cx(
               "overflow-hidden rounded-[1.5rem] border bg-surface text-ink transition-[border-color,box-shadow] duration-500",
-              on ? "relative z-10 border-transparent shadow-card" : "border-line",
+              on ? "relative z-10 border-transparent shadow-card" : "border-ink/15",
             )}
           >
             <button
@@ -494,7 +494,7 @@ function MobilePackages({
               {/* Photo: thumbnail when closed, full banner when open */}
               <span
                 className={cx(
-                  "absolute block overflow-hidden bg-line",
+                  "absolute block overflow-hidden bg-ink/10",
                   MORPH,
                   on
                     ? "left-0 top-0 h-full w-full rounded-[1.5rem]"
@@ -520,7 +520,7 @@ function MobilePackages({
                 <span
                   data-m-shine
                   aria-hidden="true"
-                  className="invisible absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/30 to-transparent"
+                  className="invisible absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-on-dark/30 to-transparent"
                 />
               </span>
 
@@ -538,7 +538,7 @@ function MobilePackages({
                 <svg
                   viewBox="0 0 48 48"
                   className={cx(
-                    "absolute -inset-[6px] h-[calc(100%+12px)] w-[calc(100%+12px)] animate-spin fill-none stroke-white transition-opacity duration-500 [animation-duration:14s] motion-reduce:animate-none",
+                    "absolute -inset-[6px] h-[calc(100%+12px)] w-[calc(100%+12px)] animate-spin fill-none stroke-on-dark transition-opacity duration-500 [animation-duration:14s] motion-reduce:animate-none",
                     on ? "opacity-90" : "opacity-0",
                   )}
                 >
@@ -571,14 +571,14 @@ function MobilePackages({
                   >
                     {item.name}
                   </span>
-                  <span className="mt-1 line-clamp-1 text-[0.8125rem] leading-normal text-muted">
+                  <span className="mt-1 line-clamp-1 text-[0.8125rem] leading-normal text-ink/65">
                     {item.short}
                   </span>
                   <span className="mt-1 block text-sm font-semibold tabular-nums text-primary">
                     {price}
                   </span>
                 </span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-4 w-4 fill-none stroke-current"
@@ -681,16 +681,16 @@ function MobilePackages({
                         <div
                           key={stat.label}
                           data-m-pop
-                          className="rounded-2xl border border-line px-2.5 py-3"
+                          className="rounded-2xl border border-ink/15 px-2.5 py-3"
                         >
-                          <dt className="break-words text-[10.5px] font-medium uppercase leading-tight text-muted">
+                          <dt className="break-words text-[10.5px] font-medium uppercase leading-tight text-ink/65">
                             {stat.label}
                           </dt>
                           <dd className="mt-1.5 flex flex-wrap items-baseline gap-x-1">
                             <span className="text-[1.375rem] font-medium leading-none tabular-nums">
                               {nf.format(stat.value)}
                             </span>
-                            <span className="text-xs text-muted">
+                            <span className="text-xs text-ink/65">
                               {stat.unit}
                             </span>
                           </dd>
@@ -700,7 +700,7 @@ function MobilePackages({
 
                     <p
                       data-m-item
-                      className="mt-4 text-[0.9375rem] leading-relaxed text-body"
+                      className="mt-4 text-[0.9375rem] leading-relaxed text-ink/75"
                     >
                       {item.description}
                     </p>
@@ -1133,7 +1133,7 @@ export default function TopPackagesSection({ content, lang }) {
       ref={rootRef}
       id="top-packages"
       aria-labelledby="top-packages-heading"
-      className="relative overflow-clip bg-surface pb-3 pt-0 lg:pb-2"
+      className="relative overflow-clip bg-bg pb-3 pt-0 lg:pb-2"
       style={{ "--stage-top": `${DESKTOP_TOP_OFFSET}px` }}
     >
       <div className="container-wide w-full">
@@ -1159,7 +1159,7 @@ export default function TopPackagesSection({ content, lang }) {
             <svg
               aria-hidden="true"
               viewBox="0 0 48 30"
-              className="mt-1 hidden h-10 w-16 shrink-0 text-muted sm:block"
+              className="mt-1 hidden h-10 w-16 shrink-0 text-ink/65 sm:block"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -1183,7 +1183,7 @@ export default function TopPackagesSection({ content, lang }) {
             </svg>
             <p
               data-tagline
-              className="max-w-[32ch] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.25rem)] font-light leading-relaxed text-body lg:max-w-[26ch]"
+              className="max-w-[32ch] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.25rem)] font-light leading-relaxed text-ink/75 lg:max-w-[26ch]"
             >
               {content.tagline}
             </p>
@@ -1207,7 +1207,7 @@ export default function TopPackagesSection({ content, lang }) {
               screen while the list on the right is scrolled. */}
           <div
             data-stage
-            className="relative isolate hidden aspect-[4/3] overflow-hidden rounded-card bg-line lg:sticky lg:top-[var(--stage-top)] lg:block lg:self-start"
+            className="relative isolate hidden aspect-[4/3] overflow-hidden rounded-card bg-ink/10 lg:sticky lg:top-[var(--stage-top)] lg:block lg:self-start"
           >
             <div data-parallax className="absolute -inset-[8%]">
               {items.map((item, i) => (
@@ -1271,7 +1271,7 @@ export default function TopPackagesSection({ content, lang }) {
                 <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
                   <p
                     data-card-fade
-                    className="max-w-[22ch] text-[clamp(0.8125rem,0.5rem_+_0.4vw,1rem)] leading-normal text-body"
+                    className="max-w-[22ch] text-[clamp(0.8125rem,0.5rem_+_0.4vw,1rem)] leading-normal text-ink/75"
                   >
                     {active.blurb}
                   </p>
@@ -1288,7 +1288,7 @@ export default function TopPackagesSection({ content, lang }) {
                           >
                             {nf.format(stat.value)}
                           </span>
-                          <span className="text-xs text-muted">{stat.unit}</span>
+                          <span className="text-xs text-ink/65">{stat.unit}</span>
                         </p>
                       </div>
                     ))}
@@ -1320,7 +1320,7 @@ export default function TopPackagesSection({ content, lang }) {
                     <span
                       data-divider
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-px origin-left bg-line"
+                      className="absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
                     />
                   )}
                   <span
@@ -1422,7 +1422,7 @@ export default function TopPackagesSection({ content, lang }) {
                       <div className="pb-[clamp(1rem,2.8svh,2rem)] pt-4">
                         <p
                           data-panel-item
-                          className="max-w-[46ch] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.25rem)] leading-relaxed text-body"
+                          className="max-w-[46ch] text-[clamp(0.9375rem,0.6rem_+_0.5vw,1.25rem)] leading-relaxed text-ink/75"
                         >
                           {item.description}
                         </p>

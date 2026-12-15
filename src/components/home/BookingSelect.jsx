@@ -15,22 +15,22 @@ export const BookingField = forwardRef(function BookingField(
       type="button"
       {...props}
       className={cx(
-        "transition-ui flex h-14 w-full items-center gap-2 rounded-field border border-line bg-surface px-4 text-left lg:h-16 lg:px-5",
+        "transition-ui flex h-14 w-full items-center gap-2 rounded-field border border-ink/15 bg-surface px-4 text-left lg:h-16 lg:px-5",
         "hover:border-primary aria-expanded:border-primary",
         focusRing,
       )}
     >
-      <Icon className="size-5 shrink-0 text-body" aria-hidden="true" />
+      <Icon className="size-5 shrink-0 text-ink/75" aria-hidden="true" />
       <span className="min-w-0 flex-1">
         <span
           className={cx(
             "block truncate text-base font-medium leading-5 lg:leading-5.5",
-            muted ? "text-muted" : "text-ink",
+            muted ? "text-ink/65" : "text-ink",
           )}
         >
           {title}
         </span>
-        <span className="block truncate text-xs leading-4 text-body lg:mt-1">
+        <span className="block truncate text-xs leading-4 text-ink/75 lg:mt-1">
           {label}
         </span>
       </span>
@@ -140,7 +140,7 @@ export default function BookingSelect({
         aria-label={panelLabel}
         data-open="false"
         onKeyDown={onPanelKeyDown}
-        className="absolute inset-x-0 top-[calc(100%+6px)] z-40 hidden origin-top overflow-hidden rounded-field border border-line bg-surface shadow-card"
+        className="absolute inset-x-0 top-[calc(100%+6px)] z-40 hidden origin-top overflow-hidden rounded-field border border-ink/15 bg-surface shadow-card"
       >
         {children}
       </div>

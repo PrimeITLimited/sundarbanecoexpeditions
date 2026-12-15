@@ -149,7 +149,7 @@ function PackageInfo({ item, ratingText, ratingLabel, isBn, live = false }) {
         </p>
         <p
           {...anim}
-          className="mt-4 max-w-[34ch] text-[clamp(1rem,0.6rem_+_0.6vw,1.375rem)] font-light leading-relaxed text-body"
+          className="mt-4 max-w-[34ch] text-[clamp(1rem,0.6rem_+_0.6vw,1.375rem)] font-light leading-relaxed text-ink/75"
         >
           {item.description}
         </p>
@@ -173,7 +173,7 @@ function PackageInfo({ item, ratingText, ratingLabel, isBn, live = false }) {
             {ratingText}
           </span>
         </p>
-        <p className="mt-1 text-sm text-muted">{ratingLabel}</p>
+        <p className="mt-1 text-sm text-ink/65">{ratingLabel}</p>
       </div>
     </div>
   );
@@ -637,7 +637,7 @@ export default function PackagesSection({ content, lang }) {
       id="packages"
       aria-labelledby="packages-heading"
       onKeyDown={onKeyDown}
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-surface pt-0 pb-3 lg:pb-2"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-bg pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide flex w-full flex-col lg:h-full">
@@ -676,7 +676,7 @@ export default function PackagesSection({ content, lang }) {
                       "relative z-10 whitespace-nowrap rounded-banner px-4 py-2.5 text-[clamp(0.875rem,0.6rem_+_0.4vw,1.0625rem)] transition-colors duration-300 focus-visible:ring-offset-2",
                       on
                         ? "text-on-primary"
-                        : "bg-ink/5 text-ink hover:bg-ink/10",
+                        : "bg-surface text-ink hover:bg-ink/5",
                       focusRing,
                     )}
                   >
@@ -689,9 +689,9 @@ export default function PackagesSection({ content, lang }) {
 
           <label
             data-filter-item
-            className="ml-auto flex w-full items-center gap-3 rounded-banner bg-ink/5 p-1.5 focus-within:ring-2 focus-within:ring-primary sm:w-72 lg:w-[clamp(15rem,22vw,26rem)]"
+            className="ml-auto flex w-full items-center gap-3 rounded-banner bg-surface p-1.5 focus-within:ring-2 focus-within:ring-primary sm:w-72 lg:w-[clamp(15rem,22vw,26rem)]"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-surface text-ink">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-bg text-ink">
               <SearchIcon />
             </span>
             <input
@@ -700,7 +700,7 @@ export default function PackagesSection({ content, lang }) {
               onChange={onQuery}
               placeholder={content.searchPlaceholder}
               aria-label={content.searchLabel}
-              className="min-w-0 flex-1 bg-transparent pr-3 text-[15px] text-ink placeholder:text-muted focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent pr-3 text-[15px] text-ink placeholder:text-ink/65 focus:outline-none"
             />
           </label>
         </div>
@@ -794,7 +794,7 @@ export default function PackagesSection({ content, lang }) {
                 {featured && item.discount > 0 && (
                   <span
                     data-extra
-                    className="absolute left-[5%] top-[3.5%] z-20 rounded-banner bg-danger/10 px-3.5 py-2 text-sm font-medium text-danger backdrop-blur-sm"
+                    className="absolute left-[5%] top-[3.5%] z-20 rounded-banner bg-accent px-3.5 py-2 text-sm font-medium text-ink backdrop-blur-sm"
                   >
                     {content.badge.replace("{percent}", nf.format(item.discount))}
                   </span>
@@ -858,7 +858,7 @@ export default function PackagesSection({ content, lang }) {
                       {nf.format(activeIndex + 1)}
                     </span>
                   </span>
-                  <span className="ml-2 text-muted">{`/ ${nf.format(n)}`}</span>
+                  <span className="ml-2 text-ink/65">{`/ ${nf.format(n)}`}</span>
                 </>
               )}
             </p>
@@ -890,14 +890,14 @@ export default function PackagesSection({ content, lang }) {
           {/* Nothing matches the search */}
           {n === 0 && (
             <div className="z-20 grid place-items-center gap-4 text-center [grid-area:1/1/4/5] lg:[grid-area:1/1/4/6]">
-              <p className="text-xl font-light text-body">
+              <p className="text-xl font-light text-ink/75">
                 {content.empty.text}
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className={cx(
-                  "rounded-banner bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary transition-ui hover:bg-primary-dark",
+                  "rounded-banner bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary transition-ui hover:bg-ink",
                   focusRing,
                 )}
               >

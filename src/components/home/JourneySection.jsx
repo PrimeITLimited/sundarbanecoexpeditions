@@ -466,7 +466,7 @@ export default function JourneySection({ content, lang }) {
       ref={rootRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-cream/50 pt-0 pb-3 lg:pb-2"
+      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-bg pt-0 pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide lg:h-full">
@@ -492,7 +492,7 @@ export default function JourneySection({ content, lang }) {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 30"
-                className="mt-[0.6em] hidden h-10 w-16 shrink-0 text-muted sm:block"
+                className="mt-[0.6em] hidden h-10 w-16 shrink-0 text-ink/65 sm:block"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -522,7 +522,7 @@ export default function JourneySection({ content, lang }) {
             >
               {content.pills.map((pill) => (
                 <li key={pill} data-pill>
-                  <span className="block rounded-banner bg-surface px-5 py-3.5 text-[clamp(0.875rem,0.55rem_+_0.55vw,1.125rem)] text-ink shadow-soft transition-ui hover:-translate-y-0.5 hover:bg-primary">
+                  <span className="block rounded-banner bg-surface px-5 py-3.5 text-[clamp(0.875rem,0.55rem_+_0.55vw,1.125rem)] text-ink shadow-soft transition-ui hover:-translate-y-0.5 hover:bg-primary hover:text-on-primary">
                     {pill}
                   </span>
                 </li>
@@ -534,7 +534,7 @@ export default function JourneySection({ content, lang }) {
               <div
                 data-portrait-block
                 data-portrait
-                className="relative isolate aspect-[411/512] self-start overflow-hidden rounded-card bg-line"
+                className="relative isolate aspect-[411/512] self-start overflow-hidden rounded-card bg-ink/10"
               >
                 <div data-parallax className="absolute -inset-[10%]">
                   <Image
@@ -591,7 +591,7 @@ export default function JourneySection({ content, lang }) {
                   </p>
                   <p
                     data-role
-                    className="mt-3 text-[clamp(1.0625rem,0.6rem_+_0.9vw,1.625rem)] font-light text-muted"
+                    className="mt-3 text-[clamp(1.0625rem,0.6rem_+_0.9vw,1.625rem)] font-light text-ink/65"
                   >
                     {content.guide.role}
                   </p>
@@ -620,7 +620,7 @@ export default function JourneySection({ content, lang }) {
                 <div>
                   <p
                     data-quote
-                    className="max-w-[26ch] text-[clamp(1.0625rem,0.6rem_+_0.9vw,1.75rem)] font-light leading-snug text-body"
+                    className="max-w-[26ch] text-[clamp(1.0625rem,0.6rem_+_0.9vw,1.75rem)] font-light leading-snug text-ink/75"
                   >
                     “{content.quote}”
                   </p>
@@ -635,7 +635,7 @@ export default function JourneySection({ content, lang }) {
           {/* ---------- Right column: scenery + stats card ---------- */}
           <div
             data-showcase
-            className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-line md:aspect-[4/3] md:self-start"
+            className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-ink/10 md:aspect-[4/3] md:self-start"
           >
             <div data-parallax className="absolute -inset-[10%]">
               <div data-drift className="absolute inset-0">
@@ -671,7 +671,7 @@ export default function JourneySection({ content, lang }) {
                       </span>
                       <span
                         data-stat-fade
-                        className="text-xs uppercase text-muted"
+                        className="text-xs uppercase text-ink/65"
                       >
                         {stat.unit}
                       </span>
@@ -686,7 +686,7 @@ export default function JourneySection({ content, lang }) {
               >
                 <p
                   data-stat-fade
-                  className="text-[clamp(0.875rem,0.5rem_+_0.5vw,1.125rem)] font-light text-muted"
+                  className="text-[clamp(0.875rem,0.5rem_+_0.5vw,1.125rem)] font-light text-ink/65"
                 >
                   {card.tracking.label}
                 </p>

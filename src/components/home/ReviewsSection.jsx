@@ -31,11 +31,11 @@ const getAutoplayDefault = () => !reduced();
 const getServerAutoplayDefault = () => false;
 
 const RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-forest";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
 
 const NAV_BTN = cx(
   "group grid h-[clamp(3rem,7svh,3.75rem)] w-[clamp(3.25rem,7.5svh,4rem)] place-items-center rounded-banner border border-on-dark/15 bg-on-dark/10 text-on-dark transition-ui",
-  "hover:border-sage hover:bg-sage hover:text-ink active:scale-95",
+  "hover:border-primary hover:bg-primary hover:text-on-primary active:scale-95",
   "disabled:pointer-events-none disabled:opacity-40",
   RING,
 );
@@ -584,12 +584,12 @@ export default function ReviewsSection({ content, lang }) {
       id="reviews"
       aria-labelledby="reviews-heading"
       onKeyDown={onKeyDown}
-      className="flex min-h-[min(100svh,var(--max-section-height))] bg-surface px-3 pt-0 pb-3 sm:px-4 lg:px-[clamp(0.75rem,2.2svh,1.5rem)] lg:pb-2"
+      className="flex min-h-[min(100svh,var(--max-section-height))] bg-bg px-3 pt-0 pb-3 sm:px-4 lg:px-[clamp(0.75rem,2.2svh,1.5rem)] lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div
         data-panel
-        className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-forest px-[clamp(1.25rem,3.4vw,3.5rem)] py-[clamp(1.5rem,5svh,3.5rem)] text-on-dark"
+        className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-ink px-[clamp(1.25rem,3.4vw,3.5rem)] py-[clamp(1.5rem,5svh,3.5rem)] text-on-dark"
       >
         {/* drifting light */}
         <div
@@ -598,11 +598,11 @@ export default function ReviewsSection({ content, lang }) {
         >
           <div
             data-blob
-            className="absolute -right-[12%] -top-[28%] h-[70%] w-[48%] rounded-full bg-sage/10 blur-3xl"
+            className="absolute -right-[12%] -top-[28%] h-[70%] w-[48%] rounded-full bg-primary/20 blur-3xl"
           />
           <div
             data-blob
-            className="absolute -bottom-[30%] -left-[10%] h-[60%] w-[40%] rounded-full bg-sage/[0.07] blur-3xl"
+            className="absolute -bottom-[30%] -left-[10%] h-[60%] w-[40%] rounded-full bg-primary/15 blur-3xl"
           />
         </div>
 
@@ -689,7 +689,7 @@ export default function ReviewsSection({ content, lang }) {
           <div
             data-card
             aria-live="polite"
-            className="flex min-h-0 flex-col justify-between gap-10 overflow-hidden rounded-card bg-sage p-[clamp(1.5rem,3.4vw,3.5rem)] text-ink md:col-start-2 md:row-span-2 md:row-start-1"
+            className="flex min-h-0 flex-col justify-between gap-10 overflow-hidden rounded-card bg-bg p-[clamp(1.5rem,3.4vw,3.5rem)] text-ink md:col-start-2 md:row-span-2 md:row-start-1"
           >
             <div>
               <svg
@@ -760,7 +760,7 @@ export default function ReviewsSection({ content, lang }) {
                 aria-label={playing ? content.pause : content.play}
                 aria-pressed={playing}
                 className={cx(
-                  "grid h-9 w-9 place-items-center rounded-full border border-on-dark/20 text-on-dark transition-ui hover:border-sage hover:text-sage",
+                  "grid h-9 w-9 place-items-center rounded-full border border-on-dark/20 text-on-dark transition-ui hover:border-primary hover:bg-primary hover:text-on-primary",
                   RING,
                 )}
               >
@@ -791,7 +791,7 @@ export default function ReviewsSection({ content, lang }) {
             >
               <div
                 data-progress-bar
-                className="h-full origin-left scale-x-0 bg-sage"
+                className="h-full origin-left scale-x-0 bg-primary"
               />
             </div>
           </div>

@@ -63,7 +63,7 @@ export function SearchList({
 
   return (
     <>
-      <div className="flex h-12 items-center gap-2 border-b border-line px-4">
+      <div className="flex h-12 items-center gap-2 border-b border-ink/15 px-4">
         <FiSearch aria-hidden="true" className="size-4.5 shrink-0 text-primary" />
         <input
           type="text"
@@ -82,7 +82,7 @@ export function SearchList({
           placeholder={placeholder}
           aria-label={placeholder}
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink/65"
         />
       </div>
 
@@ -92,7 +92,7 @@ export function SearchList({
         className="scroll-thin max-h-58 overflow-y-auto p-1.5"
       >
         {visible.length === 0 && (
-          <p className="px-3 py-4 text-sm text-muted">{emptyText}</p>
+          <p className="px-3 py-4 text-sm text-ink/65">{emptyText}</p>
         )}
         {visible.map(({ id, text, sub, badge }) => (
           <button
@@ -116,7 +116,7 @@ export function SearchList({
                 {text}
               </span>
               {sub && (
-                <span className="block text-xs leading-4 text-muted">{sub}</span>
+                <span className="block text-xs leading-4 text-ink/65">{sub}</span>
               )}
             </span>
             {badge && (

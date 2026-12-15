@@ -42,7 +42,7 @@ export default function BackToTop() {
           cy="22"
           r="19"
           fill="none"
-          stroke="var(--color-line)"
+          stroke="color-mix(in srgb, var(--color-ink) 15%, transparent)"
           strokeWidth="2"
         />
         <circle

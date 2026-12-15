@@ -59,7 +59,7 @@ const tabIcon = {
       className={cx(
         "grid place-items-center rounded-md",
         iconSize,
-        active ? "bg-surface text-primary" : "bg-accent text-on-primary",
+        active ? "bg-surface text-primary" : "bg-accent text-ink",
       )}
     >
       <FiActivity aria-hidden="true" className="size-3.5" />
@@ -452,7 +452,7 @@ export default function BookingCard({ content, lang }) {
                 focusRing,
                 active
                   ? "border-primary bg-primary text-on-primary"
-                  : "border-line bg-surface text-ink shadow-soft hover:border-primary",
+                  : "border-ink/15 bg-surface text-ink shadow-soft hover:border-primary",
               )}
             >
               {tabIcon[id](active)}
@@ -510,7 +510,7 @@ export default function BookingCard({ content, lang }) {
         )}
       </div>
 
-      <p className="mt-3 text-sm text-body lg:mt-4">
+      <p className="mt-3 text-sm text-ink/75 lg:mt-4">
         {content.custom}{" "}
         <Link
           href={localizeHref(lang, customItineraryHref)}

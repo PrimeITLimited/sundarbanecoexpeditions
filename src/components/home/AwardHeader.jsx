@@ -27,7 +27,7 @@ export default function AwardHeader({ award, starsLabel }) {
         data-hero-item
         role="img"
         aria-label={starsLabel}
-        className="mt-2 flex items-center gap-1 text-star lg:mt-2.5"
+        className="mt-2 flex items-center gap-1 text-accent lg:mt-2.5"
       >
         <span
           aria-hidden="true"
