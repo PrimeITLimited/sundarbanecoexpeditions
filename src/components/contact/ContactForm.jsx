@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { FiMessageCircle, FiMinus, FiPlus, FiSend } from "react-icons/fi";
 import BookNowButton from "@/components/ui/BookNowButton";
 import { gsap } from "@/lib/gsap";
@@ -45,10 +45,19 @@ function validate(v, msg) {
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
+const subscribeToToday = () => () => {};
+const getToday = () => {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+const getServerToday = () => "";
+
 /* Error text that slides open and shut. */
 function FieldError({ id, message }) {
-  const last = useRef(message);
-  if (message) last.current = message;
+  const [lastMessage, setLastMessage] = useState(message);
+  if (message && message !== lastMessage) setLastMessage(message);
+
   return (
     <div
       className={cx(
@@ -66,7 +75,7 @@ function FieldError({ id, message }) {
             aria-hidden="true"
             className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-accent"
           />
-          {message || last.current}
+          {message || lastMessage}
         </span>
       </p>
     </div>
@@ -74,7 +83,16 @@ function FieldError({ id, message }) {
 }
 
 /* Floating-label input or textarea. */
-function TextField({ id, label, error, multiline, raised, className, wrap, ...props }) {
+function TextField({
+  id,
+  label,
+  error,
+  multiline,
+  raised,
+  className,
+  wrap,
+  ...props
+}) {
   const Tag = multiline ? "textarea" : "input";
   const errId = `${id}-error`;
   return (
@@ -124,13 +142,11 @@ export default function ContactForm({ content, whatsapp, lang }) {
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [today, setToday] = useState("");
-
-  useEffect(() => {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, "0");
-    setToday(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
-  }, []);
+  const today = useSyncExternalStore(
+    subscribeToToday,
+    getToday,
+    getServerToday,
+  );
 
   const errors = useMemo(
     () => validate(values, content.errors),
