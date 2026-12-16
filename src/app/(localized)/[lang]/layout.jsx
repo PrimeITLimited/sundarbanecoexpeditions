@@ -3,6 +3,8 @@ import { Anton, Playfair_Display, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import BackToTop from "@/components/layout/BackToTop";
+import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
 import { getNavbarData } from "@/lib/i18n/routes";
 import Footer from "@/components/layout/Footer";
@@ -63,6 +65,15 @@ async function LocaleLayoutContent({ children, lang }) {
       <Navbar navbarData={navbarData} />
       {children}
       <Footer content={dictionary.footer} lang={lang} />
+      <BackToTop />
+      <FloatingContactButtons
+        call={dictionary.contact.hero.channels.find(
+          (channel) => channel.id === "call",
+        )}
+        whatsapp={dictionary.contact.hero.channels.find(
+          (channel) => channel.id === "whatsapp",
+        )}
+      />
     </>
   );
 }
