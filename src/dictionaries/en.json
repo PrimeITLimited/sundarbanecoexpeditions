@@ -710,5 +710,183 @@
       "callLabel": "Or call us",
       "phone": { "text": "+880 1711 533 865", "href": "tel:+8801711533865" }
     }
+  },
+  "contact": {
+    "whatsapp": "8801711533865",
+    "schedule": {
+      "timeZone": "Asia/Dhaka",
+      "open": 9,
+      "close": 20,
+      "closedDays": [5]
+    },
+    "live": {
+      "open": "Open now · closes {time}",
+      "closed": "Closed now · opens {time}",
+      "loading": "Checking our hours…",
+      "clockLabel": "Dhaka time",
+      "today": "Today",
+      "closedAll": "Closed"
+    },
+    "hero": {
+      "breadcrumb": {
+        "label": "Breadcrumb",
+        "home": "Home",
+        "current": "Contact"
+      },
+      "title": "Let's plan your river journey",
+      "text": "Tell us when you want to go and who is coming. A real person will reply with a plan, not a sales script.",
+      "channels": [
+        {
+          "id": "call",
+          "label": "Call us",
+          "value": "+880 1711 533 865",
+          "href": "tel:+8801711533865"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp",
+          "value": "Chat with us",
+          "href": "https://wa.me/8801711533865"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "value": "hello@example.com",
+          "href": "mailto:hello@example.com"
+        }
+      ]
+    },
+    "main": {
+      "title": "Tell us about your trip",
+      "text": "A few details are enough to start. You can change everything later.",
+      "steps": [
+        {
+          "title": "You send your plan",
+          "text": "Dates, group size and what you hope to see."
+        },
+        {
+          "title": "We reply with a route",
+          "text": "A suggested itinerary with stays, meals and permits."
+        },
+        {
+          "title": "You confirm, we book",
+          "text": "Adjust anything you like, then we take care of the rest."
+        }
+      ],
+      "promise": "We usually reply within a few hours during opening hours.",
+      "socialLabel": "Follow us",
+      "social": [
+        {
+          "id": "facebook",
+          "label": "Facebook",
+          "href": "https://www.facebook.com/"
+        },
+        {
+          "id": "instagram",
+          "label": "Instagram",
+          "href": "https://www.instagram.com/"
+        },
+        {
+          "id": "youtube",
+          "label": "YouTube",
+          "href": "https://www.youtube.com/"
+        }
+      ]
+    },
+    "form": {
+      "title": "Send us a message",
+      "text": "Fill in what you know. Only name, phone, trip type and a short message are required.",
+      "fields": {
+        "name": "Your name",
+        "phone": "Phone number",
+        "email": "Email (optional)",
+        "trip": "What are you interested in?",
+        "travellers": "Travellers",
+        "date": "Preferred date (optional)",
+        "message": "Tell us about your trip"
+      },
+      "trips": [
+        { "id": "sundarban", "label": "Sundarban tour" },
+        { "id": "river", "label": "River cruise" },
+        { "id": "wildlife", "label": "Wildlife" },
+        { "id": "international", "label": "International trip" },
+        { "id": "visa", "label": "Visa support" },
+        { "id": "other", "label": "Something else" }
+      ],
+      "travellersDec": "Fewer travellers",
+      "travellersInc": "More travellers",
+      "consent": "I agree that GoFly may contact me about this enquiry.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "or": "Prefer to chat?",
+      "whatsappAlt": "Send this on WhatsApp",
+      "whatsappIntro": "Hello GoFly, I would like to plan a trip.",
+      "errors": {
+        "name": "Please enter your name.",
+        "phone": "Please enter a phone number we can reach you on.",
+        "email": "That email address does not look right.",
+        "trip": "Pick the kind of trip you want.",
+        "message": "Please write at least a short message (10 characters).",
+        "consent": "Please tick the box so we can reply to you."
+      },
+      "error": {
+        "title": "We could not send your message.",
+        "text": "Your details are still here. Try again, or reach us directly:",
+        "whatsapp": "Send on WhatsApp",
+        "email": {
+          "text": "hello@example.com",
+          "href": "mailto:hello@example.com"
+        }
+      },
+      "success": {
+        "title": "Message sent. Thank you!",
+        "text": "We will get back to you as soon as we can, usually within a few hours of opening time.",
+        "whatsapp": "Also message us on WhatsApp",
+        "again": "Send another message"
+      }
+    },
+    "location": {
+      "title": "Come say hello",
+      "text": "Visit our office, or just tell us where you are and we will plan from there.",
+      "address": {
+        "lines": ["House 00, Road 00", "Dhaka 1200", "Bangladesh"],
+        "mapQuery": "House 00, Road 00, Dhaka 1200, Bangladesh"
+      },
+      "directions": "Get directions",
+      "copy": "Copy address",
+      "copied": "Copied!",
+      "hoursTitle": "Opening hours"
+    },
+    "faq": {
+      "title": "Before you write",
+      "text": "Quick answers to what people ask us first.",
+      "items": [
+        {
+          "id": "reply",
+          "q": "How fast will you reply?",
+          "a": "We aim to answer within a few hours during opening hours. Messages sent at night are answered the next morning."
+        },
+        {
+          "id": "price",
+          "q": "How much does a trip cost?",
+          "a": "It depends on dates, group size and stay. Send us the details and we will give you a clear price before you commit to anything."
+        },
+        {
+          "id": "private",
+          "q": "Can I book a private trip?",
+          "a": "Yes. Families and small groups can have their own boat and itinerary. Tell us your dates and group size."
+        },
+        {
+          "id": "visa",
+          "q": "Do you help with visas?",
+          "a": "For international packages we guide you through the document checklist and application. The final decision always rests with the embassy."
+        },
+        {
+          "id": "change",
+          "q": "Can I change my plan after booking?",
+          "a": "Usually yes, with notice. Weather and tides can also shift a river itinerary, and we will help you find another date if needed."
+        }
+      ]
+    }
   }
 }
