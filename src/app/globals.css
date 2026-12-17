@@ -1,0 +1,689 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f6f3ea;
+  --color-surface: #fffdf8;
+  --color-ink: #1c2b23;
+  --color-primary: #2c8553;
+  --color-accent: #f2a73b;
+
+  --color-on-dark: #fffdf8;
+  --color-on-primary: #fffdf8;
+  --color-scrim: #000000;
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-script: var(--font-playfair), serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+
+  --radius-pill: 9999px;
+  --radius-field: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-banner: 1rem;
+
+  --shadow-card: 0 10px 40px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 2px 10px rgb(0 0 0 / 0.06);
+
+  --ease-smooth-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-smooth-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-smooth-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+:root {
+  --motion-exit: 180ms;
+  --motion-enter: 380ms;
+  --motion-slide: 480ms;
+  --motion-reveal: 800ms;
+  --motion-stagger: 55ms;
+  --motion-distance: 8px;
+
+  --motion-navbar-load: 600ms;
+  --motion-navbar-scroll: 400ms;
+  --motion-search-enter: 350ms;
+  --motion-search-exit: 250ms;
+  --motion-dropdown-items-enter: 240ms;
+  --motion-drawer-backdrop-enter: 220ms;
+  --motion-drawer-backdrop-exit: 240ms;
+  --motion-drawer-slide-offset: 80ms;
+  --motion-drawer-menu-enter: 320ms;
+  --motion-drawer-menu-stagger: 45ms;
+  --motion-drawer-menu-offset: 220ms;
+  --motion-drawer-bottom-enter: 280ms;
+  --motion-drawer-bottom-offset: 420ms;
+  --motion-drawer-backdrop-exit-offset: 80ms;
+  --motion-drawer-close: 380ms;
+  --motion-hero-slide: 6500ms;
+  --motion-primary-hover: 380ms;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-ink))
+      transparent;
+  }
+
+  html::-webkit-scrollbar,
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-button,
+  .scroll-thin::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html::-webkit-scrollbar-track,
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .scroll-thin::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-color: var(--color-primary);
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 55%,
+      var(--color-ink)
+    );
+    background-clip: padding-box;
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 45%,
+      var(--color-ink)
+    );
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-[1300px] px-4 md:px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-[1720px] px-4 md:px-6;
+  }
+
+  .transition-ui {
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity, transform,
+      fill, stroke;
+    transition-duration: var(--motion-exit);
+    transition-timing-function: var(--ease-smooth-in);
+  }
+
+  .transition-ui:hover,
+  .transition-ui:focus-visible,
+  .group:hover .transition-ui,
+  .group:focus-within .transition-ui,
+  .transition-ui[aria-expanded="true"],
+  .transition-ui[data-active="true"] {
+    transition-duration: var(--motion-enter);
+    transition-timing-function: var(--ease-smooth-out);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-ink))
+      transparent;
+  }
+
+  .bg-hatch {
+    --hatch: color-mix(in srgb, var(--color-ink) 45%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      var(--hatch) 0 12.5%,
+      transparent 12.5% 50%,
+      var(--hatch) 50% 62.5%,
+      transparent 62.5% 100%
+    );
+    background-size: 7px 7px;
+    animation: hatch-drift 1.2s linear infinite;
+  }
+
+  @keyframes hatch-drift {
+    to {
+      background-position: 7px 0;
+    }
+  }
+
+  /* Reusable Book Now / CTA: text and chip swap in opposite directions */
+  .secondary-button {
+    position: relative;
+    isolation: isolate;
+    min-height: 3.5rem;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    padding: 0.5rem 1.25rem 0.5rem 4.5rem;
+    transition:
+      color var(--motion-enter) var(--ease-smooth-out),
+      padding var(--motion-slide) var(--ease-smooth-out);
+    --button-motion: 620ms;
+  }
+
+  .secondary-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .secondary-button__label,
+  .intro-book-button__label {
+    display: grid;
+    min-width: max-content;
+    overflow: hidden;
+  }
+
+  .secondary-button__text,
+  .intro-book-button__text {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    will-change: transform;
+    transition:
+      transform var(--motion-exit) var(--ease-smooth-in),
+      opacity var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .secondary-button__text--in,
+  .intro-book-button__text--in {
+    transform: translateX(-101%);
+    opacity: 0;
+  }
+
+  .secondary-button__text--out,
+  .intro-book-button__text--out {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .secondary-button:is(:hover, :focus-visible) {
+    color: var(--color-on-primary);
+    padding-right: 4.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .secondary-button:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out {
+    transform: translateX(101%);
+    opacity: 0;
+    transition:
+      transform var(--motion-slide) var(--ease-smooth-out),
+      opacity calc(var(--motion-slide) * 0.55) var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in {
+    transform: translateX(0);
+    opacity: 1;
+    transition:
+      transform var(--motion-slide) var(--ease-smooth-out),
+      opacity calc(var(--motion-slide) * 0.55) var(--ease-smooth-out);
+  }
+
+  .secondary-button__chip,
+  .intro-book-button__chip {
+    --chip-w: 3.5rem;
+  }
+
+  .secondary-button__chip {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: var(--chip-w);
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition:
+      left var(--motion-slide) var(--ease-smooth-out),
+      right var(--motion-slide) var(--ease-smooth-out),
+      background-color var(--motion-exit) var(--ease-smooth-in),
+      color var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .secondary-button__arrow,
+  .intro-book-button__arrow {
+    grid-area: 1 / 1;
+    will-change: transform;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .secondary-button__arrow--in,
+  .intro-book-button__arrow--in {
+    transform: translateX(calc(var(--chip-w) * -1));
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__chip {
+    right: 0.5rem;
+    left: auto;
+    background: var(--color-ink);
+    color: var(--color-primary);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--out {
+    transform: translateX(var(--chip-w));
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--in {
+    transform: translateX(0);
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .secondary-button:active,
+  .intro-book-button:active {
+    transform: scale(0.98);
+  }
+
+  .bg-topo {
+    background-image:
+      radial-gradient(
+        ellipse at 20% 30%,
+        transparent 0 28%,
+        color-mix(in srgb, var(--color-accent) 25%, transparent) 29% 30%,
+        transparent 31%
+      ),
+      radial-gradient(
+        ellipse at 80% 20%,
+        transparent 0 32%,
+        color-mix(in srgb, var(--color-accent) 18%, transparent) 33% 34%,
+        transparent 35%
+      );
+  }
+
+  .primary-button {
+    --primary-button-text: var(--color-on-primary);
+    --primary-button-text-hover: var(--color-ink);
+    --primary-button-hover: var(--color-surface);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-primary);
+    color: var(--primary-button-text);
+  }
+
+  .primary-button__fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--primary-button-hover);
+    pointer-events: none;
+  }
+
+  .primary-button__fill::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% 0;
+    width: 32%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-surface) 75%, transparent),
+      transparent
+    );
+    transform: skewX(-18deg) translateX(-180%);
+  }
+
+  .primary-button:hover .primary-button__fill::after,
+  .primary-button:focus-visible .primary-button__fill::after {
+    animation: primary-button-glint var(--motion-primary-hover)
+      var(--ease-smooth-out) 90ms;
+  }
+
+  .primary-button-dark {
+    --primary-button-hover: var(--color-ink);
+    --primary-button-text-hover: var(--color-on-primary);
+  }
+
+  @keyframes primary-button-glint {
+    to {
+      transform: skewX(-18deg) translateX(520%);
+    }
+  }
+  /* IntroSection Book Now button theme */
+  .intro-book-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--radius-banner);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 0.5rem 1.25rem 0.5rem 4.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    transition:
+      background-color var(--motion-enter) var(--ease-smooth-out),
+      color var(--motion-enter) var(--ease-smooth-out),
+      padding var(--motion-slide) var(--ease-smooth-out);
+    --button-motion: 620ms;
+  }
+
+  .intro-book-button__chip {
+    --chip-w: 3.5rem;
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: var(--chip-w);
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition:
+      left var(--motion-slide) var(--ease-smooth-out),
+      right var(--motion-slide) var(--ease-smooth-out),
+      background-color var(--motion-exit) var(--ease-smooth-in),
+      color var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .intro-book-button:is(:hover, :focus-visible) {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__chip {
+    right: 0.5rem;
+    left: auto;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  /* Shared polished hover motion for both CTA variants */
+  .secondary-button,
+  .intro-book-button {
+    transition-duration: var(--button-motion);
+    width: 12.5rem;
+    min-width: 12.5rem;
+  }
+
+  .secondary-button {
+    padding: 0.5rem 1.25rem 0.5rem 4.5rem;
+  }
+
+  .secondary-button:is(:hover, :focus-visible),
+  .intro-book-button:is(:hover, :focus-visible) {
+    padding-right: 4.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .secondary-button__chip,
+  .intro-book-button__chip {
+    transition:
+      left var(--button-motion) var(--ease-smooth-out),
+      right var(--button-motion) var(--ease-smooth-out),
+      background-color var(--motion-enter) var(--ease-smooth-out),
+      color var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .secondary-button__text,
+  .intro-book-button__text,
+  .secondary-button__arrow,
+  .intro-book-button__arrow {
+    transition-timing-function: var(--ease-smooth-out);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--out,
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__arrow--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__arrow--in {
+    transition-duration: var(--button-motion);
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--out,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--out {
+    opacity: 0;
+  }
+
+  .secondary-button:is(:hover, :focus-visible) .secondary-button__text--in,
+  .intro-book-button:is(:hover, :focus-visible) .intro-book-button__text--in {
+    opacity: 1;
+  }
+  /* ---- Package "Book now" bar: ink, blue sweep left to right, arrow slides in sync ---- */
+  .package-cta {
+    --chip-w: 3.25rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    border-radius: var(--radius-banner);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    font-size: clamp(0.875rem, 0.7rem + 0.4vw, 1rem);
+    font-weight: 600;
+    box-shadow: var(--shadow-card);
+  }
+
+  .package-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .package-cta__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .package-cta__chip {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    width: var(--chip-w);
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: color var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__chip {
+    color: var(--color-primary);
+    transition: color var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .package-cta__arrow {
+    grid-area: 1 / 1;
+    will-change: transform;
+    transition: transform var(--motion-exit) var(--ease-smooth-in);
+  }
+
+  .package-cta__arrow--in {
+    transform: translateX(calc(var(--chip-w) * -1));
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__arrow--out {
+    transform: translateX(var(--chip-w));
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+
+  .package-cta:is(:hover, :focus-visible) .package-cta__arrow--in {
+    transform: translateX(0);
+    transition: transform var(--motion-slide) var(--ease-smooth-out);
+  }
+  .intro-book-button--blue::before {
+    background: var(--color-primary);
+  }
+
+  .intro-book-button--blue:is(:hover, :focus-visible) {
+    color: var(--color-on-primary);
+  }
+
+  .intro-book-button--blue:is(:hover, :focus-visible) .intro-book-button__chip {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+  /* ---- Footer: light version of the Book now button (needs the --blue rules) ---- */
+  .intro-book-button--light {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .intro-book-button--light .intro-book-button__chip {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .intro-book-button--light:is(:hover, :focus-visible) {
+    color: var(--color-on-primary);
+  }
+
+  .intro-book-button--light:is(:hover, :focus-visible)
+    .intro-book-button__chip {
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  .book-now-button[data-variant="footer"] {
+    --book-now-background: var(--color-surface);
+    --book-now-ink: var(--color-primary);
+    --book-now-text: var(--color-ink);
+    --book-now-icon-background: var(--color-ink);
+    --book-now-icon-color: var(--color-on-dark);
+  }
+
+  .book-now-button[data-variant="footer"]:is(:hover, :focus-visible) {
+    --book-now-text: var(--color-on-primary);
+    --book-now-icon-background: var(--color-surface);
+    --book-now-icon-color: var(--color-primary);
+  }
+
+  /* ---- Footer: text that rolls up on hover ---- */
+  .footer-roll {
+    display: inline-grid;
+    overflow: hidden;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+
+  .footer-roll > span {
+    grid-area: 1 / 1;
+    transition: transform var(--motion-enter) var(--ease-smooth-out);
+  }
+
+  .footer-roll > span:last-child {
+    transform: translateY(125%);
+  }
+
+  .footer-link:is(:hover, :focus-visible) .footer-roll > span:first-child {
+    transform: translateY(-125%);
+  }
+
+  .footer-link:is(:hover, :focus-visible) .footer-roll > span:last-child {
+    transform: translateY(0);
+  }
+  /* Marquee ticker (stats section) */
+  .marquee {
+    overflow: hidden;
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 45s) linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
