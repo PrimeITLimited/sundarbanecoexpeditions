@@ -42,3 +42,12 @@ The locale layout provides dynamic language metadata and reciprocal English/Bang
 Future translation changes must not alter the existing Navbar markup, CSS classes, animations, dropdown behavior, or mobile drawer behavior.
 
 ---
+
+# requirements
+1. Glassy(navbar, footer) Sections-Redesign( make small FAQ, Package section animation),
+## new addon
+2. implement parallax bg, better UI/UX design flow and colors palate change.
+## Must Do
+3. Repo Setup and Vercel Deploy ( in new vercel ).
+## New Pages add
+4. Package page and details page.
