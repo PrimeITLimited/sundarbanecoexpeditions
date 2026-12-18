@@ -31,6 +31,9 @@ const EXPAND_AT = 20; // scrollY below this -> expand to full
 const COMPACT_MAX_WIDTH = 1280; // max width of the floating pill (px)
 const SHELL_DURATION = 0.7;
 const HELP_GAP = 12; // px between phone icon and its text (ml-3)
+// When expanding, the menu icon stays until the shell has (almost) settled,
+// and only then swaps to the full actions.
+const EXPAND_SWAP_DELAY = SHELL_DURATION * 0.42;
 
 // Surface states. Every state shares `border`, only the colour changes,
 // so nothing jumps by 1px when the border appears.
@@ -96,9 +99,15 @@ export default function Navbar({ navbarData }) {
   const pinnedDropdownRef = useRef(null);
   const compactRef = useRef(false);
   const shellMounted = useRef(false);
+  const actionsOutMounted = useRef(false);
+  const actionsInMounted = useRef(false);
   const actionsMenuRef = useRef(null);
+  const actionsMenuPanelRef = useRef(null);
 
   const [compact, setCompact] = useState(false);
+  // Lags behind `compact` so the actions swap can wait for the shell,
+  // fade out, swap, then fade in.
+  const [actionsCompact, setActionsCompact] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
@@ -393,6 +402,84 @@ export default function Navbar({ navbarData }) {
     { dependencies: [compact] },
   );
 
+  /* ---------------- Actions swap: OUT ----------------
+     Shrinking: swap right away.
+     Expanding: the menu icon stays put until the shell has settled, then
+     fades out and the full actions take its place. */
+  useGSAP(
+    () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      if (!actionsOutMounted.current) {
+        actionsOutMounted.current = true;
+        return;
+      }
+
+      const outgoing = nav.querySelectorAll("[data-swap]");
+      gsap.killTweensOf(outgoing);
+
+      // Already showing the right actions (e.g. fast scroll back and forth)
+      if (actionsCompact === compact) {
+        gsap.set(outgoing, { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      if (reduced() || !outgoing.length) {
+        setActionsCompact(compact);
+        return;
+      }
+
+      gsap.to(outgoing, {
+        autoAlpha: 0,
+        y: -6,
+        scale: 0.96,
+        duration: 0.22,
+        delay: compact ? 0 : EXPAND_SWAP_DELAY,
+        ease: "power2.in",
+        overwrite: "auto",
+        onComplete: () => setActionsCompact(compact),
+      });
+    },
+    { dependencies: [compact] },
+  );
+
+  /* ---------------- Actions swap: IN ---------------- */
+  useGSAP(
+    () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      if (!actionsInMounted.current) {
+        actionsInMounted.current = true;
+        return;
+      }
+
+      const incoming = nav.querySelectorAll("[data-swap]");
+      if (!incoming.length) return;
+
+      if (reduced()) {
+        gsap.set(incoming, { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      gsap.fromTo(
+        incoming,
+        { autoAlpha: 0, y: 8, scale: 0.96 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.5,
+          delay: 0.04,
+          stagger: 0.07,
+          ease: "power3.out",
+          overwrite: "auto",
+          clearProps: "opacity,visibility,transform",
+        },
+      );
+    },
+    { dependencies: [actionsCompact] },
+  );
+
   /* ---------------- Keyboard / search focus / outside click ---------------- */
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -417,6 +504,30 @@ export default function Navbar({ navbarData }) {
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [actionsMenuOpen]);
+
+  useEffect(() => {
+    const panel = actionsMenuPanelRef.current;
+    if (!actionsCompact || !panel) return;
+
+    const items = panel.querySelectorAll("[role='menuitem']");
+    if (actionsMenuOpen) openPanel(panel, items);
+    else if (panel.dataset.open === "true") closePanel(panel, items);
+  }, [actionsMenuOpen, actionsCompact]);
+
+  useGSAP(
+    () => {
+      const panel = actionsMenuPanelRef.current;
+      if (!panel) return;
+      panel.dataset.open = "false";
+      gsap.set(panel, {
+        display: "none",
+        autoAlpha: 0,
+        scaleY: 0.12,
+        y: -4,
+      });
+    },
+    { dependencies: [actionsCompact] },
+  );
 
   useEffect(() => {
     if (searchOpen) {
@@ -761,9 +872,12 @@ export default function Navbar({ navbarData }) {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden h-full items-center gap-2 ml-4 xl:flex 2xl:ml-8 2xl:gap-5">
-            {!compact && (
-              <>
+          <div
+            data-desktop-full-actions
+            className="hidden h-full items-center gap-2 ml-4 xl:flex 2xl:ml-8 2xl:gap-5"
+          >
+            {!actionsCompact && (
+              <div data-swap className="flex items-center gap-2 2xl:gap-5">
                 {/* Need help: the text part collapses on the pill (icon stays) */}
                 <a
                   href={navbarData.help.href}
@@ -785,7 +899,7 @@ export default function Navbar({ navbarData }) {
                 </a>
 
                 <LanguageSwitcher variant="navbar" />
-              </>
+              </div>
             )}
 
             <button
@@ -807,20 +921,40 @@ export default function Navbar({ navbarData }) {
               )}
             </button>
 
-            {!compact ? (
+            {!actionsCompact ? (
               <Link
                 href={navbarData.login.href}
                 data-nav-action
-                className={`${primaryButton} flex h-11 items-center gap-2 rounded-field px-3 2xl:px-5 font-semibold active:scale-[0.98] ${
+                data-swap
+                className={`${primaryButton} group/login relative isolate flex h-11 items-center gap-2 overflow-hidden rounded-field px-3 font-semibold transition-[transform,box-shadow] duration-500 ease-(--ease-smooth-out) hover:-translate-y-0.5 hover:bg-primary! hover:shadow-[0_10px_24px_-8px_rgb(255_253_248/0.55)] active:scale-[0.98] 2xl:px-5 ${
                   onPrimaryBar ? "ring-1 ring-on-primary/50" : ""
                 }`}
-                data-primary-button
               >
-                <FaUser className="text-[14px]" aria-hidden="true" />
-                {navbarData.login.label}
+                {/* white swipe */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-[inherit] bg-surface transition-transform duration-500 ease-(--ease-smooth-in-out) group-hover/login:scale-x-100 group-focus-visible/login:scale-x-100"
+                />
+                {/* soft sheen that runs across on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -translate-x-full -skew-x-12 bg-primary/15 blur-[2px] transition-transform duration-700 ease-(--ease-smooth-in-out) group-hover/login:translate-x-[450%]"
+                />
+                <FaUser
+                  className="relative text-[14px] transition-[transform,color] duration-500 group-hover/login:-rotate-12 group-hover/login:scale-110 group-hover/login:text-primary"
+                  aria-hidden="true"
+                />
+                <span className="relative transition-colors duration-300 group-hover/login:text-primary">
+                  {navbarData.login.label}
+                </span>
               </Link>
             ) : (
-              <div ref={actionsMenuRef} className="relative">
+              <div
+                ref={actionsMenuRef}
+                data-desktop-compact-actions
+                data-swap
+                className="relative"
+              >
                 <button
                   type="button"
                   data-nav-action
@@ -836,10 +970,11 @@ export default function Navbar({ navbarData }) {
                   <HiOutlineMenuAlt3 className="text-xl" aria-hidden="true" />
                 </button>
 
-                {actionsMenuOpen && (
                   <div
+                    ref={actionsMenuPanelRef}
                     role="menu"
-                    className="absolute right-0 top-full mt-3 w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card"
+                    data-actions-menu
+                    className="absolute right-0 top-full mt-3 hidden w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card opacity-0"
                   >
                     <a
                       href={navbarData.help.href}
@@ -887,17 +1022,32 @@ export default function Navbar({ navbarData }) {
 
                     <div className="my-2 h-px bg-ink/10" />
 
+                    {/* Same white-swipe hover as the main login button.
+                        The panel is already light, so a primary ring shows
+                        the white fill on hover. */}
                     <Link
                       href={navbarData.login.href}
                       role="menuitem"
                       onClick={() => setActionsMenuOpen(false)}
-                      className={`${primaryButton} flex h-11 items-center justify-center gap-2 rounded-field px-3 font-semibold`}
+                      className={`${primaryButton} group/login2 relative isolate flex h-11 items-center justify-center gap-2 overflow-hidden rounded-field px-3 font-semibold ring-1 ring-transparent transition-[transform,box-shadow] duration-500 ease-(--ease-smooth-out) hover:-translate-y-0.5 hover:bg-primary! hover:ring-primary hover:shadow-[0_10px_24px_-10px_rgb(44_133_83/0.55)] active:scale-[0.98]`}
                     >
-                      <FaUser className="text-[14px]" aria-hidden="true" />
-                      {navbarData.login.label}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-[inherit] bg-surface transition-transform duration-500 ease-(--ease-smooth-in-out) group-hover/login2:scale-x-100 group-focus-visible/login2:scale-x-100"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -translate-x-full -skew-x-12 bg-primary/15 blur-[2px] transition-transform duration-700 ease-(--ease-smooth-in-out) group-hover/login2:translate-x-[450%]"
+                      />
+                      <FaUser
+                        className="relative text-[14px] transition-[transform,color] duration-500 group-hover/login2:-rotate-12 group-hover/login2:scale-110 group-hover/login2:text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="relative transition-colors duration-300 group-hover/login2:text-primary">
+                        {navbarData.login.label}
+                      </span>
                     </Link>
                   </div>
-                )}
               </div>
             )}
           </div>
