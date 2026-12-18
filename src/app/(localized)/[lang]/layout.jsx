@@ -65,15 +65,15 @@ async function LocaleLayoutContent({ children, lang }) {
       <Navbar navbarData={navbarData} />
       {children}
       <Footer content={dictionary.footer} lang={lang} />
-      <BackToTop />
-      <FloatingContactButtons
+      <BackToTop whatsapp={dictionary.contact.hero.channels.find((channel) => channel.id === "whatsapp")}/>
+      {/* <FloatingContactButtons
         call={dictionary.contact.hero.channels.find(
           (channel) => channel.id === "call",
         )}
         whatsapp={dictionary.contact.hero.channels.find(
           (channel) => channel.id === "whatsapp",
         )}
-      />
+      /> */}
     </>
   );
 }
