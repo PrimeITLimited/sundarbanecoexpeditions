@@ -2,6 +2,7 @@
 
 import {
   Fragment,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -9,8 +10,8 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import BookNowButton from "@/components/ui/BookNowButton";
+import { ArrowControls } from "@/components/ui/ArrowButton";
 import { Flip } from "gsap/Flip";
 import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
@@ -39,12 +40,11 @@ const SLOT_CLASS = {
   r2: cx(SMALL, "[grid-area:3/4/4/5] lg:[grid-area:3/5/4/6]"),
 };
 
-const NAV_BTN = cx(
-  "group grid h-[clamp(3.25rem,7.5svh,4.75rem)] w-[clamp(3.5rem,8svh,5rem)] place-items-center rounded-banner border border-ink/25 bg-surface text-ink transition-ui",
-  "hover:border-primary hover:bg-primary hover:text-on-primary active:scale-95",
-  "disabled:pointer-events-none disabled:opacity-40",
-  focusRing,
-);
+const CLEAR = "opacity,visibility,transform";
+
+/* One duration + one ease for every moving card, so it all moves as one piece. */
+const MOVE_DURATION = 0.8;
+const MOVE_EASE = "power3.inOut";
 
 let flipReady = false;
 function ensureFlip() {
@@ -52,6 +52,33 @@ function ensureFlip() {
   registerGsapPlugins();
   gsap.registerPlugin(Flip);
   flipReady = true;
+}
+
+/* Pure helpers: which card sits in which slot for a given list + open index. */
+function slotsFor(list, idx) {
+  const n = list.length;
+  const map = {};
+  if (!n) return map;
+  const left = n >= 5 ? 2 : Math.floor((n - 1) / 2);
+  const right = n >= 5 ? 2 : Math.ceil((n - 1) / 2);
+  map[list[idx].id] = "c";
+  for (let k = 1; k <= left; k++) {
+    map[list[(idx - k + n) % n].id] = k === 1 ? "l1" : "l2";
+  }
+  for (let k = 1; k <= right; k++) {
+    map[list[(idx + k) % n].id] = k === 1 ? "r1" : "r2";
+  }
+  return map;
+}
+
+function applyFilter(items, category, query, locale) {
+  const q = query.trim().toLocaleLowerCase(locale);
+  return items.filter(
+    (it) =>
+      (category === "all" || it.category === category) &&
+      (!q ||
+        `${it.name} ${it.description}`.toLocaleLowerCase(locale).includes(q)),
+  );
 }
 
 function countTween(el, locale, duration = 1.2) {
@@ -70,21 +97,6 @@ function countTween(el, locale, duration = 1.2) {
       el.textContent = format.format(state.v);
     },
   });
-}
-
-function ArrowIcon({ className }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={cx("h-5 w-5 fill-none stroke-current", className)}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
 }
 
 function SearchIcon() {
@@ -181,10 +193,13 @@ function PackageInfo({ item, ratingText, ratingLabel, isBn, live = false }) {
 
 export default function PackagesSection({ content, lang }) {
   const rootRef = useRef(null);
-  const flipRef = useRef(null);
   const swipeRef = useRef(null);
   const indicatorFirst = useRef(true);
   const lastActiveRef = useRef(content.items[0]?.id ?? null);
+
+  /* Transition bookkeeping (refs: never cause a re-render). */
+  const navRef = useRef(null); // data handed from transition() to the layout effect
+  const lastNavRef = useRef(0); // throttle for very fast repeated clicks
 
   const isBn = lang === "bn";
   const locale = isBn ? "bn-BD" : "en-US";
@@ -204,15 +219,10 @@ export default function PackagesSection({ content, lang }) {
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState(content.items[0]?.id);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase(locale);
-    return content.items.filter(
-      (it) =>
-        (category === "all" || it.category === category) &&
-        (!q ||
-          `${it.name} ${it.description}`.toLocaleLowerCase(locale).includes(q)),
-    );
-  }, [content.items, category, query, locale]);
+  const filtered = useMemo(
+    () => applyFilter(content.items, category, query, locale),
+    [content.items, category, query, locale],
+  );
 
   const n = filtered.length;
   const activeIndex = Math.max(
@@ -222,58 +232,128 @@ export default function PackagesSection({ content, lang }) {
   const active = filtered[activeIndex];
 
   /* id -> slot name. Anything not in the map is parked behind the open card. */
-  const slots = useMemo(() => {
-    const map = {};
-    if (!n) return map;
-    const left = n >= 5 ? 2 : Math.floor((n - 1) / 2);
-    const right = n >= 5 ? 2 : Math.ceil((n - 1) / 2);
-    map[filtered[activeIndex].id] = "c";
-    for (let k = 1; k <= left; k++) {
-      map[filtered[(activeIndex - k + n) % n].id] = k === 1 ? "l1" : "l2";
-    }
-    for (let k = 1; k <= right; k++) {
-      map[filtered[(activeIndex + k) % n].id] = k === 1 ? "r1" : "r2";
-    }
-    return map;
-  }, [filtered, activeIndex, n]);
+  const slots = useMemo(
+    () => slotsFor(filtered, activeIndex),
+    [filtered, activeIndex],
+  );
 
-  /* Slots that need an invisible cell to hold the grid open while cards fly. */
+  /* Slots that need an invisible cell to hold the grid open while cards move. */
   const cells = ["c", ...Object.values(slots).filter((s) => s !== "c")];
 
-  /* ---------- navigation (records the Flip state, then changes React state) ---------- */
+  /* ---------- navigation ----------
+   *
+   * Only the cards travel. Title, filters, details and counter stay where they
+   * are (the details just cross-fade).
+   *
+   * Everything starts at the same moment and uses the same duration + ease:
+   *  - cards that stay on screen move into their new slot together (GSAP Flip),
+   *    on desktop AND on phones (there the end thumbnail rises into the open
+   *    card's place while the open card shrinks down into the row);
+   *  - the card that falls off the row slides out as a ghost copy;
+   *  - the card that joins the row slides in from the far side.
+   *
+   * Next = the row moves left, Previous = the row moves right.
+   * Only transform / opacity are animated: layout and scroll are never touched.
+   */
 
-  const capture = () => {
+  const transition = useCallback((dir, nextSlots, commit) => {
     const root = rootRef.current;
-    if (!root || reduced()) return;
+    if (!root || reduced()) {
+      commit();
+      return;
+    }
+    const now = performance.now();
+    if (dir !== 0 && now - lastNavRef.current < 220) return;
+    if (dir !== 0) lastNavRef.current = now;
+
     ensureFlip();
+
+    const stage = root.querySelector("[data-stage]");
+    const ghostLayer = root.querySelector("[data-ghosts]");
     const cards = gsap.utils.toArray("[data-card-item]", root);
+    const fades = gsap.utils.toArray("[data-info-item],[data-extra]", root);
+
+    /* Settle anything still moving from a previous click. */
     Flip.killFlipsOf(cards, true);
-    flipRef.current = Flip.getState(cards, { props: "opacity" });
-  };
+    gsap.killTweensOf([...cards, ...fades]);
+    gsap.set([...cards, ...fades], { clearProps: CLEAR });
+
+    const prevSlots = slots;
+    const sr = stage.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(stage).columnGap) || 12;
+    const sample = cards.find((c) => /^(l1|l2|r1|r2)$/.test(c.dataset.slot));
+    /* Distance between two neighbouring small slots. */
+    const shift = (sample ? sample.getBoundingClientRect().width : 140) + gap;
+
+    const ghosts = [];
+    const ghostFor = (card) => {
+      const r = card.getBoundingClientRect();
+      const g = card.cloneNode(true);
+      ["data-card-item", "data-slot", "data-id"].forEach((a) =>
+        g.removeAttribute(a),
+      );
+      g.querySelectorAll("button,[data-extra]").forEach((el) => el.remove());
+      g.className =
+        "absolute overflow-hidden rounded-card bg-ink/5 pointer-events-none";
+      g.setAttribute("aria-hidden", "true");
+      Object.assign(g.style, {
+        left: `${r.left - sr.left}px`,
+        top: `${r.top - sr.top}px`,
+        width: `${r.width}px`,
+        height: `${r.height}px`,
+        opacity: "1",
+      });
+      ghostLayer.appendChild(g);
+      ghosts.push(g);
+    };
+
+    const flipEls = [];
+    cards.forEach((c) => {
+      const id = c.dataset.id;
+      const was = prevSlots[id] ?? "park";
+      const next = nextSlots[id] ?? "park";
+      if (was === "park") return; // joins the row: animated after the swap
+      if (next === "park") return ghostFor(c); // falls off the row
+      flipEls.push(c); // stays on screen: moves to its new slot
+    });
+
+    const state = flipEls.length ? Flip.getState(flipEls) : null;
+
+    navRef.current = { dir, shift, state, ghosts, prevSlots };
+    commit();
+  }, [slots]);
 
   const goTo = (id) => {
     if (!id || id === active?.id) return;
-    capture();
-    setActiveId(id);
+    const idx = filtered.findIndex((it) => it.id === id);
+    if (idx < 0) return;
+    const s = slots[id];
+    const dir = s === "l1" || s === "l2" ? -1 : 1;
+    transition(dir, slotsFor(filtered, idx), () => setActiveId(id));
   };
   const step = (dir) => {
     if (n < 2) return;
-    goTo(filtered[(activeIndex + dir + n) % n].id);
+    const idx = (activeIndex + dir + n) % n;
+    transition(dir, slotsFor(filtered, idx), () =>
+      setActiveId(filtered[idx].id),
+    );
+  };
+  const changeFilters = (nextCategory, nextQuery) => {
+    const list = applyFilter(content.items, nextCategory, nextQuery, locale);
+    const idx = Math.max(
+      0,
+      list.findIndex((it) => it.id === activeId),
+    );
+    transition(0, slotsFor(list, idx), () => {
+      setCategory(nextCategory);
+      setQuery(nextQuery);
+    });
   };
   const pickCategory = (id) => {
-    if (id === category) return;
-    capture();
-    setCategory(id);
+    if (id !== category) changeFilters(id, query);
   };
-  const onQuery = (e) => {
-    capture();
-    setQuery(e.target.value);
-  };
-  const resetFilters = () => {
-    capture();
-    setCategory("all");
-    setQuery("");
-  };
+  const onQuery = (e) => changeFilters(category, e.target.value);
+  const resetFilters = () => changeFilters("all", "");
 
   const onKeyDown = (e) => {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -281,83 +361,157 @@ export default function PackagesSection({ content, lang }) {
     if (e.key === "ArrowLeft") step(-1);
   };
   const onPointerDown = (e) => {
-    swipeRef.current = e.pointerType === "mouse" ? null : e.clientX;
+    swipeRef.current =
+      e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY };
   };
   const onPointerUp = (e) => {
-    if (swipeRef.current == null) return;
-    const dx = e.clientX - swipeRef.current;
+    const s = swipeRef.current;
     swipeRef.current = null;
-    if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
+    if (!s) return;
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    /* Mostly-horizontal swipes only, so vertical scrolling is never hijacked. */
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      step(dx < 0 ? 1 : -1);
+    }
+  };
+  const onPointerCancel = () => {
+    swipeRef.current = null;
   };
 
-  /* ---------- the card transition (Flip) ---------- */
+  /* ---------- play the transition right after React swapped the cards ---------- */
 
   useIsoLayoutEffect(() => {
-    const state = flipRef.current;
     const root = rootRef.current;
-    if (!state || !root) return;
-    flipRef.current = null;
-
-    const m = getMotion();
-    const q = (s) => gsap.utils.toArray(s, root);
-
-    Flip.from(state, {
-      duration: m.reveal * 1.1,
-      ease: "power3.inOut",
-      scale: false,
-      /* Take flying cards out of the layout, so their size can't stretch the grid. */
-      absolute: true,
-    });
+    const nav = navRef.current;
+    navRef.current = null;
 
     const id = active?.id ?? null;
-    if (lastActiveRef.current === id) return;
+    const activeChanged = lastActiveRef.current !== id;
     lastActiveRef.current = id;
 
-    // Details, counter, badge + button and the photo settle in after the cards move.
-    gsap.fromTo(
-      q("[data-info-item]"),
-      { autoAlpha: 0, y: 26 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: m.slide,
-        ease: EASE.out,
-        stagger: 0.07,
-        delay: m.enter * 0.9,
-        clearProps: "opacity,visibility,transform",
-      },
+    if (!root || !nav) return;
+
+    const { dir, shift, state, ghosts, prevSlots } = nav;
+    const q = (s) => gsap.utils.toArray(s, root);
+    const all = q("[data-card-item]");
+
+    gsap.set(
+      all.filter((c) => c.dataset.slot === "park"),
+      { clearProps: CLEAR },
     );
-    const num = root.querySelector("[data-counter-num]");
-    if (num) {
+
+    /* 1) Cards that stay visible glide into their new slots, all together. */
+    if (state) {
+      Flip.from(state, {
+        duration: MOVE_DURATION,
+        ease: MOVE_EASE,
+        scale: false,
+        absolute: true,
+      });
+    }
+
+    /* 2) The card joining the row slides in from the far side, same timing. */
+    const entrants = all.filter(
+      (c) =>
+        c.dataset.slot !== "park" &&
+        (prevSlots[c.dataset.id] ?? "park") === "park",
+    );
+    if (entrants.length) {
       gsap.fromTo(
-        num,
-        { yPercent: 100 },
-        { yPercent: 0, duration: m.slide, ease: EASE.out },
+        entrants,
+        dir ? { x: dir * shift } : { scale: 0.94 },
+        {
+          x: 0,
+          scale: 1,
+          duration: MOVE_DURATION,
+          ease: MOVE_EASE,
+          clearProps: "transform",
+        },
+      );
+      gsap.fromTo(
+        entrants,
+        { autoAlpha: 0 },
+        {
+          autoAlpha: 1,
+          duration: MOVE_DURATION * 0.5,
+          ease: "power1.out",
+          clearProps: "opacity,visibility",
+        },
       );
     }
-    gsap.fromTo(
-      q('[data-slot="c"] [data-extra]'),
-      { autoAlpha: 0, y: 28 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: m.slide,
-        ease: EASE.out,
-        stagger: 0.08,
-        delay: m.reveal * 0.7,
-        clearProps: "opacity,visibility,transform",
-      },
-    );
-    gsap.fromTo(
-      q('[data-slot="c"] [data-card-img]'),
-      { scale: 1.18 },
-      { scale: 1, duration: m.reveal * 1.8, ease: "power3.out" },
-    );
-    const rating = root.querySelector("[data-info] [data-count]");
-    if (rating) countTween(rating, locale, 1.1).delay(m.enter);
+
+    /* 3) The card leaving the row slides out the opposite side, same timing. */
+    ghosts.forEach((el) => {
+      const done = () => el.remove();
+      if (dir) {
+        gsap.to(el, {
+          x: -dir * shift,
+          duration: MOVE_DURATION,
+          ease: MOVE_EASE,
+          onComplete: done,
+        });
+        gsap.to(el, {
+          autoAlpha: 0,
+          duration: MOVE_DURATION * 0.6,
+          ease: "power1.in",
+        });
+      } else {
+        gsap.to(el, {
+          autoAlpha: 0,
+          scale: 0.96,
+          duration: 0.35,
+          ease: "power1.out",
+          onComplete: done,
+        });
+      }
+    });
+
+    /* 4) Details cross-fade (no movement). Badge + button settle in after the card lands. */
+    if (activeChanged) {
+      const img = root.querySelector('[data-slot="c"] [data-card-img]');
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            duration: MOVE_DURATION * 1.3,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+        );
+      }
+      gsap.fromTo(
+        q("[data-info-item]"),
+        { autoAlpha: 0 },
+        {
+          autoAlpha: 1,
+          duration: 0.45,
+          delay: 0.15,
+          ease: "power1.out",
+          clearProps: CLEAR,
+        },
+      );
+      gsap.fromTo(
+        q('[data-slot="c"] [data-extra]'),
+        { autoAlpha: 0, y: 14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          delay: MOVE_DURATION * 0.6,
+          ease: "power3.out",
+          stagger: 0.08,
+          clearProps: CLEAR,
+        },
+      );
+      const rating = root.querySelector("[data-info] [data-count]");
+      if (rating) countTween(rating, locale, 0.9).delay(0.25);
+    }
   }, [activeId, category, query]);
 
-  /* ---------- sliding blue pill behind the active filter ---------- */
+  /* ---------- sliding pill behind the active filter ---------- */
 
   useIsoLayoutEffect(() => {
     const root = rootRef.current;
@@ -387,7 +541,7 @@ export default function PackagesSection({ content, lang }) {
     return () => ro.disconnect();
   }, [category, locale]);
 
-  /* ---------- scroll reveal + live motion ---------- */
+  /* ---------- intro (scroll reveal) + light live motion ---------- */
 
   useIsoLayoutEffect(() => {
     const root = rootRef.current;
@@ -406,14 +560,14 @@ export default function PackagesSection({ content, lang }) {
       const tl = gsap.timeline();
       tl.fromTo(
         $("[data-filter-item]"),
-        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 0, y: 18 },
         {
           autoAlpha: 1,
           y: 0,
           duration: m.slide,
-          ease: EASE.out,
+          ease: "power3.out",
           stagger: 0.06,
-          clearProps: "opacity,visibility,transform",
+          clearProps: CLEAR,
         },
       );
       return tl;
@@ -423,12 +577,12 @@ export default function PackagesSection({ content, lang }) {
       const tl = gsap.timeline();
       tl.fromTo(
         $("[data-word]"),
-        { yPercent: 125, rotate: 4 },
+        { yPercent: 115, rotate: 5 },
         {
           yPercent: 0,
           rotate: 0,
-          duration: m.reveal,
-          ease: EASE.out,
+          duration: m.reveal * 1.05,
+          ease: "power4.out",
           stagger: m.stagger * 1.2,
         },
       );
@@ -436,46 +590,52 @@ export default function PackagesSection({ content, lang }) {
     };
 
     const stage = () => {
-      const tl = gsap.timeline({ defaults: { ease: EASE.out } });
+      const tl = gsap.timeline();
       const cards = $('[data-card-item]:not([data-slot="park"])');
       const from = Math.max(
         0,
         cards.findIndex((c) => c.dataset.slot === "c"),
       );
+      const each = { each: 0.08, from };
+
+      /* Cards rise from the middle outwards while each photo is unveiled bottom-to-top. */
       tl.fromTo(
         cards,
-        { autoAlpha: 0, y: 90, scale: 0.92 },
+        { autoAlpha: 0, y: 70, scale: 0.94 },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
           duration: m.reveal * 1.1,
           ease: "power4.out",
-          stagger: { each: 0.09, from },
-          clearProps: "opacity,visibility,transform",
+          stagger: each,
+          clearProps: CLEAR,
         },
         0,
       )
         .fromTo(
           $('[data-card-item]:not([data-slot="park"]) [data-card-img]'),
-          { scale: 1.3 },
+          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.25 },
           {
+            clipPath: "inset(0% 0% 0% 0%)",
             scale: 1,
-            duration: m.reveal * 2,
+            duration: m.reveal * 1.6,
             ease: "power3.out",
-            stagger: { each: 0.09, from },
+            stagger: each,
+            clearProps: "clipPath,transform",
           },
           0,
         )
         .fromTo(
           $('[data-slot="c"] [data-extra]'),
-          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 0, y: 24 },
           {
             autoAlpha: 1,
             y: 0,
             duration: m.slide,
+            ease: "power3.out",
             stagger: 0.1,
-            clearProps: "opacity,visibility,transform",
+            clearProps: CLEAR,
           },
           0.75,
         );
@@ -483,16 +643,16 @@ export default function PackagesSection({ content, lang }) {
     };
 
     const info = () => {
-      const tl = gsap.timeline({ defaults: { ease: EASE.out } });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
         $("[data-info-item]"),
-        { autoAlpha: 0, y: 30 },
+        { autoAlpha: 0, y: 28 },
         {
           autoAlpha: 1,
           y: 0,
           duration: m.slide,
           stagger: 0.09,
-          clearProps: "opacity,visibility,transform",
+          clearProps: CLEAR,
         },
         0,
       ).fromTo(
@@ -513,7 +673,7 @@ export default function PackagesSection({ content, lang }) {
     };
 
     const controls = () => {
-      const tl = gsap.timeline({ defaults: { ease: EASE.out } });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
         $("[data-counter]"),
         { autoAlpha: 0, x: -24 },
@@ -521,7 +681,7 @@ export default function PackagesSection({ content, lang }) {
           autoAlpha: 1,
           x: 0,
           duration: m.slide,
-          clearProps: "opacity,visibility,transform",
+          clearProps: CLEAR,
         },
         0,
       ).fromTo(
@@ -534,13 +694,14 @@ export default function PackagesSection({ content, lang }) {
           duration: m.slide,
           ease: "back.out(1.6)",
           stagger: 0.1,
-          clearProps: "opacity,visibility,transform",
+          clearProps: CLEAR,
         },
         0.1,
       );
       return tl;
     };
 
+    /* Scroll-linked (scrub) only: it follows the scrollbar, never fights it. */
     const ambient = () => {
       gsap.fromTo(
         $("[data-word]"),
@@ -601,9 +762,9 @@ export default function PackagesSection({ content, lang }) {
       scrollTl(root, "top 70%")
         .add(filters(), 0)
         .add(title(), 0.1)
-        .add(stage(), 0.35)
-        .add(info(), 1.0)
-        .add(controls(), 1.15);
+        .add(stage(), 0.3)
+        .add(info(), 0.95)
+        .add(controls(), 1.1);
       return deferGsap(ambient);
     });
 
@@ -732,6 +893,7 @@ export default function PackagesSection({ content, lang }) {
           aria-label={content.title}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
           className="relative mt-10 grid touch-pan-y grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 lg:mt-[clamp(1rem,4svh,2.5rem)] lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,270fr)_minmax(0,270fr)_minmax(0,526fr)_minmax(0,270fr)_minmax(0,270fr)] lg:grid-rows-[minmax(0,352fr)_minmax(0,68fr)_minmax(0,352fr)] lg:gap-x-[clamp(1rem,3.3vw,4rem)] lg:gap-y-0"
         >
           {/* Invisible cells: they keep every row the same size during a transition */}
@@ -743,7 +905,7 @@ export default function PackagesSection({ content, lang }) {
             />
           ))}
 
-          {/* Cards: one flat, keyed list so every card keeps its identity while it moves */}
+          {/* Cards: one flat, keyed list so every card keeps its identity */}
           {content.items.map((item) => {
             const slot = slots[item.id] ?? "park";
             const featured = slot === "c";
@@ -752,6 +914,7 @@ export default function PackagesSection({ content, lang }) {
               <div
                 key={item.id}
                 data-card-item
+                data-id={item.id}
                 data-slot={slot}
                 aria-hidden={parked || undefined}
                 className={cx(
@@ -816,6 +979,13 @@ export default function PackagesSection({ content, lang }) {
             );
           })}
 
+          {/* Cards that just left the row slide out here (copies, removed when done) */}
+          <div
+            data-ghosts
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[5]"
+          />
+
           {/* Details of the open package */}
           <div
             data-info
@@ -853,38 +1023,20 @@ export default function PackagesSection({ content, lang }) {
             >
               {n > 0 && (
                 <>
-                  <span className="inline-block overflow-hidden">
-                    <span data-counter-num className="inline-block">
-                      {nf.format(activeIndex + 1)}
-                    </span>
-                  </span>
+                  <span>{nf.format(activeIndex + 1)}</span>
                   <span className="ml-2 text-ink/65">{`/ ${nf.format(n)}`}</span>
                 </>
               )}
             </p>
 
-            <div className="flex gap-3">
-              <button
-                type="button"
-                data-nav-btn
-                onClick={() => step(-1)}
-                disabled={n < 2}
-                aria-label={content.prev}
-                className={NAV_BTN}
-              >
-                <ArrowIcon className="rotate-180 transition-transform duration-300 group-hover:-translate-x-1" />
-              </button>
-              <button
-                type="button"
-                data-nav-btn
-                onClick={() => step(1)}
-                disabled={n < 2}
-                aria-label={content.next}
-                className={NAV_BTN}
-              >
-                <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-            </div>
+            <ArrowControls
+              onPrev={() => step(-1)}
+              onNext={() => step(1)}
+              disabled={n < 2}
+              prevLabel={content.prev}
+              nextLabel={content.next}
+              buttonProps={{ "data-nav-btn": true }}
+            />
           </div>
 
           {/* Nothing matches the search */}

@@ -1,27 +1,30 @@
 "use client";
 
 /*
- * Reusable prev / next arrow buttons.
+ * Reusable prev / next arrow buttons.        -> components/ui/ArrowButton.jsx
  *
  *   import ArrowButton, { ArrowControls } from "@/components/ui/ArrowButton";
  *
  *   <ArrowControls onPrev={prev} onNext={next} prevLabel="Previous" nextLabel="Next" />
  *   <ArrowButton direction="next" label="Next" onClick={next} />
  *
- * What it does
- *  - Hover: a circle of the primary colour grows out of the exact point where
- *    the cursor entered, and shrinks back towards the point where it left.
- *    (Touch: the fill follows the tap point. Keyboard focus: fills from the centre.)
- *  - Click: the arrow flies out in its own direction and glides back in.
- *  - Only opacity + transforms are animated, so layout and scroll are never touched.
- *  - Respects prefers-reduced-motion (falls back to a plain colour change).
+ * Behaviour
+ *  - Mouse:    a circle of the primary colour grows out of the exact point the
+ *              cursor entered, and collapses towards the point where it left.
+ *  - Touch:    the same circle grows out of the finger on press and stays long
+ *              enough to be seen, then collapses (a tap ripple). The icon
+ *              colour switches with it, so it works without :hover.
+ *  - Keyboard: fills from the centre on :focus-visible.
+ *  - Click / tap: the arrow flies out in its own direction and glides back in.
+ *  - Only opacity + transforms are animated: layout and scroll are never touched.
+ *  - prefers-reduced-motion: plain colour change, no motion.
  *
  * Props
- *  direction  "next" | "prev"           (default "next")
- *  label      accessible name           (aria-label)
- *  sizeClass  Tailwind size classes     (default: responsive 3.5rem-ish)
+ *  direction  "next" | "prev"        (default "next")
+ *  label      accessible name        (aria-label)
+ *  sizeClass  Tailwind size classes  (default: responsive ~3.5rem)
  *  className  extra classes
- *  ...rest    any button prop (data-*, id, onKeyDown, ...)
+ *  ...rest    any button prop (data-*, id, ...)
  */
 
 import { useEffect, useLayoutEffect, useRef } from "react";
@@ -64,8 +67,8 @@ export default function ArrowButton({
   const btnRef = useRef(null);
   const fillRef = useRef(null);
   const arrowRef = useRef(null);
-  /* Current circle: centre (cx, cy), full radius R, and the running tween. */
-  const circle = useRef({ cx: 0, cy: 0, R: 0, tween: null });
+  /* Current circle: centre (cx, cy), full radius R, running tween, pending touch release. */
+  const circle = useRef({ cx: 0, cy: 0, R: 0, tween: null, hold: null });
 
   const isPrev = direction === "prev";
   const dir = isPrev ? -1 : 1;
@@ -75,13 +78,25 @@ export default function ArrowButton({
     const c = circle.current;
     return () => {
       c.tween?.kill();
+      c.hold?.kill();
     };
   }, []);
 
-  /* Where the pointer is, relative to the button (centre when it is a keyboard event). */
+  const setActive = (on) => {
+    const b = btnRef.current;
+    if (!b) return;
+    if (on) b.dataset.active = "true";
+    else delete b.dataset.active;
+  };
+
+  /* Pointer position relative to the button (centre for keyboard events). */
   const pointOf = (e) => {
     const r = btnRef.current.getBoundingClientRect();
-    if (!e || typeof e.clientX !== "number" || (e.clientX === 0 && e.clientY === 0)) {
+    if (
+      !e ||
+      typeof e.clientX !== "number" ||
+      (e.clientX === 0 && e.clientY === 0)
+    ) {
       return { x: r.width / 2, y: r.height / 2, w: r.width, h: r.height };
     }
     return {
@@ -96,6 +111,7 @@ export default function ArrowButton({
     if (reduced() || disabled) return;
     const f = fillRef.current;
     const c = circle.current;
+    c.hold?.kill();
     const { x, y, w, h } = pointOf(e);
     const R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
     /* Keep whatever is already visible, so re-entering mid-shrink never flashes. */
@@ -109,20 +125,22 @@ export default function ArrowButton({
       y: y - R,
       scale: visible / R,
     });
+    setActive(true);
     c.tween = gsap.to(f, { scale: 1, duration: 0.55, ease: "power3.out" });
   };
 
-  const shrink = (e) => {
+  /* Collapse the circle towards a point (where the cursor / finger left). */
+  const shrinkTo = ({ x: ox, y: oy }) => {
     if (reduced()) return;
     const f = fillRef.current;
     const c = circle.current;
     if (!c.R) return;
-    const { x: ox, y: oy } = pointOf(e);
     const s0 = Number(gsap.getProperty(f, "scale")) || 0;
     const from = { x: c.cx, y: c.cy };
     const t = { p: 0 };
+    c.hold?.kill();
     c.tween?.kill();
-    /* Scale about the exit point: the circle collapses towards where the cursor left. */
+    setActive(false);
     c.tween = gsap.to(t, {
       p: 1,
       duration: 0.42,
@@ -134,6 +152,19 @@ export default function ArrowButton({
         gsap.set(f, { x: c.cx - c.R, y: c.cy - c.R, scale: s0 * k });
       },
     });
+  };
+
+  /* Touch: let the ripple finish growing (and be seen) before it collapses. */
+  const releaseTouch = (e) => {
+    const c = circle.current;
+    if (!c.R) return;
+    const point = pointOf(e);
+    const left =
+      c.tween && c.tween.isActive()
+        ? c.tween.duration() * (1 - c.tween.progress())
+        : 0;
+    c.hold?.kill();
+    c.hold = gsap.delayedCall(left * 0.7 + 0.14, () => shrinkTo(point));
   };
 
   const nudge = () => {
@@ -161,6 +192,8 @@ export default function ArrowButton({
       );
   };
 
+  const isTouch = (e) => e.pointerType === "touch";
+
   return (
     <button
       ref={btnRef}
@@ -171,15 +204,29 @@ export default function ArrowButton({
         nudge();
         onClick?.(e);
       }}
-      onPointerEnter={grow}
-      onPointerLeave={shrink}
+      onPointerEnter={(e) => {
+        if (!isTouch(e)) grow(e);
+      }}
+      onPointerDown={(e) => {
+        if (isTouch(e)) grow(e);
+      }}
+      onPointerUp={(e) => {
+        if (isTouch(e)) releaseTouch(e);
+      }}
+      onPointerCancel={(e) => {
+        if (isTouch(e)) releaseTouch(e);
+      }}
+      onPointerLeave={(e) => {
+        if (isTouch(e)) releaseTouch(e);
+        else shrinkTo(pointOf(e));
+      }}
       onFocus={(e) => {
         if (e.currentTarget.matches(":focus-visible")) grow(null);
       }}
-      onBlur={() => shrink(null)}
+      onBlur={() => shrinkTo(pointOf(null))}
       className={cx(
-        "group relative isolate grid place-items-center overflow-hidden rounded-banner border border-ink/25 bg-surface text-ink",
-        "transition-[transform,border-color] duration-200 hover:border-primary active:scale-95",
+        "group relative isolate grid touch-manipulation place-items-center overflow-hidden rounded-banner border border-ink/25 bg-surface text-ink [-webkit-tap-highlight-color:transparent]",
+        "transition-[transform,border-color] duration-200 hover:border-primary data-[active=true]:border-primary active:scale-95",
         "motion-reduce:hover:bg-primary",
         "disabled:pointer-events-none disabled:opacity-40",
         sizeClass,
@@ -188,7 +235,7 @@ export default function ArrowButton({
       )}
       {...rest}
     >
-      {/* The colour that grows out of the cursor. Sits behind the arrow. */}
+      {/* The colour that grows out of the cursor / finger. Sits behind the arrow. */}
       <span
         ref={fillRef}
         aria-hidden="true"
@@ -196,7 +243,7 @@ export default function ArrowButton({
       />
       <span
         ref={arrowRef}
-        className="grid place-items-center transition-colors duration-500 group-hover:text-on-primary group-focus-visible:text-on-primary"
+        className="grid place-items-center transition-colors duration-500 group-data-[active=true]:text-on-primary motion-reduce:group-hover:text-on-primary"
       >
         <ArrowIcon
           className={cx(

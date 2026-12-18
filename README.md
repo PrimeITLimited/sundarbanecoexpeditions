@@ -48,6 +48,6 @@ Future translation changes must not alter the existing Navbar markup, CSS classe
 ## new addon
 2. implement parallax bg, better UI/UX design flow and colors palate change.
 ## Must Do
-3. Repo Setup and Vercel Deploy ( in new vercel ).
+3. Repo Setup and Vercel Deploy ( in new vercel ). [Done!]
 ## New Pages add
 4. Package page and details page.
