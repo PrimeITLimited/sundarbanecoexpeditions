@@ -1,15 +1,11 @@
+// /components/layout/Navbar.jsx
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
-import {
-  FaCaretDown,
-  FaSearch,
-  FaUser,
-  FaTimes,
-} from "react-icons/fa";
+import { FaCaretDown, FaSearch, FaUser, FaTimes } from "react-icons/fa";
 import { FiPhone } from "react-icons/fi";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { gsap, registerGsapPlugins } from "@/lib/gsap";
@@ -26,19 +22,96 @@ import MobileDrawer from "./MobileDrawer";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { usePathname } from "next/navigation";
 
+/* ------------------------------------------------------------------ */
+/* Config                                                              */
+/* ------------------------------------------------------------------ */
+
+const COMPACT_AT = 60; // scrollY past this -> shrink to pill
+const EXPAND_AT = 20; // scrollY below this -> expand to full
+const COMPACT_MAX_WIDTH = 1280; // max width of the floating pill (px)
+const SHELL_DURATION = 0.7;
+const HELP_GAP = 12; // px between phone icon and its text (ml-3)
+// When expanding, the menu icon stays until the shell has (almost) settled,
+// and only then swaps to the full actions.
+const EXPAND_SWAP_DELAY = SHELL_DURATION * 0.42;
+
+// Surface states. Every state shares `border`, only the colour changes,
+// so nothing jumps by 1px when the border appears.
+const SHELL_STYLES = {
+  // Transparent at the top on every page.
+  topTransparent:
+    "border-transparent bg-transparent",
+  // Scrolled state is transparent glass instead of the primary/dark fill.
+  compact:
+    "border-on-dark/25 bg-on-dark/10 backdrop-blur-2xl backdrop-saturate-150 backdrop-brightness-75 shadow-[inset_0_1px_0_rgb(255_253_248/0.35),0_14px_36px_-10px_rgb(28_43_35/0.45),0_4px_14px_rgb(0_0_0/0.15)]",
+};
+
+// Geometry that GSAP animates between the two states
+function getGeometry(width, compact) {
+  const desktop = width >= 1024;
+  const gutter = width >= 1280 ? 40 : width >= 640 ? 24 : 16;
+
+  if (!compact) {
+    return {
+      width,
+      marginTop: 0,
+      height: desktop ? 92 : 74,
+      borderRadius: 0,
+      paddingLeft: gutter,
+      paddingRight: gutter,
+    };
+  }
+
+  // Gap between the pill and each screen edge. It grows on big screens.
+  const side =
+    width >= 1536
+      ? width * 0.12
+      : width >= 1280
+        ? 56
+        : width >= 1024
+          ? 40
+          : width >= 640
+            ? 24
+            : 12;
+  const pad = width >= 640 ? 24 : 16;
+
+  return {
+    width: Math.round(Math.min(width - side * 2, COMPACT_MAX_WIDTH)),
+    marginTop: width >= 640 ? 16 : 12,
+    height: desktop ? 72 : 64,
+    borderRadius: 40,
+    paddingLeft: pad,
+    paddingRight: pad,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Component                                                           */
+/* ------------------------------------------------------------------ */
+
 export default function Navbar({ navbarData }) {
   const pathname = usePathname();
-  const isHome = /^\/((en)|(bn))\/?$/.test(pathname);
-  const navRef = useRef(null);
+
+  const navRef = useRef(null); // <header> (fixed wrapper)
+  const shellRef = useRef(null); // the animated bar
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
-  const dropdownRef = useRef(null);
   const pinnedDropdownRef = useRef(null);
-  const [scrolled, setScrolled] = useState(false);
+  const compactRef = useRef(false);
+  const shellMounted = useRef(false);
+  const actionsOutMounted = useRef(false);
+  const actionsInMounted = useRef(false);
+  const actionsMenuRef = useRef(null);
+  const actionsMenuPanelRef = useRef(null);
+
+  const [compact, setCompact] = useState(false);
+  // Lags behind `compact` so the actions swap can wait for the shell,
+  // fade out, swap, then fade in.
+  const [actionsCompact, setActionsCompact] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [languageOpen, setLanguageOpen] = useState(false);
   const [pinnedDropdown, setPinnedDropdown] = useState(null);
 
   const searchSuggestions = navbarData.menu.flatMap((item) =>
@@ -60,65 +133,46 @@ export default function Navbar({ navbarData }) {
   });
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+  const pathSegments = pathname.split("/").filter(Boolean);
+  const compactCurrentLocale = ["en", "bn"].includes(pathSegments[0])
+    ? pathSegments[0]
+    : "bn";
+  const compactSwitchLocale = (locale) => {
+    const segments = pathname.split("/").filter(Boolean);
+    if (["en", "bn"].includes(segments[0])) segments[0] = locale;
+    else segments.unshift(locale);
+    return `/${segments.join("/")}`;
+  };
 
+  const shellStyle = compact
+    ? SHELL_STYLES.compact
+    : SHELL_STYLES.topTransparent;
+
+  const onPrimaryBar = false;
+
+  /* ---------------- Scroll -> compact state + intro ---------------- */
   useGSAP(() => {
     registerGsapPlugins();
     const nav = navRef.current;
+    const shell = shellRef.current;
     const cleanupPrimaryButtons = setupPrimaryButtonHover(nav);
     const desktopQuery = window.matchMedia("(min-width: 1280px)");
     const reduceMotion = reduced();
 
-    const DURATION = 0.25; // slide speed in seconds
-    const REVEAL_ZONE = 90; // px from the top that reveals the navbar
-    const SCROLL_STEP = 6; // px of scrolling before it reacts
-    const TOP_AREA = 80; // always visible this close to the page top
-
-    let lastScrollY = window.scrollY;
-    let hidden = false;
-
-    const slide = (hide) => {
-      if (hide === hidden) return;
-      hidden = hide;
-      if (!hide) gsap.set(nav, { visibility: "visible" });
-      gsap.to(nav, {
-        yPercent: hide ? -100 : 0,
-        duration: DURATION,
-        ease: "none",
-        overwrite: true,
-        onComplete: () => {
-          if (hide) gsap.set(nav, { visibility: "hidden" });
-        },
-      });
-    };
-
-    // Don't hide while the user is using the navbar
-    const isInUse = () =>
-      nav.matches(":hover") ||
-      nav.querySelector(":focus-visible") !== null ||
-      searchRef.current?.dataset.open === "true";
-
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > TOP_AREA);
-
-      if (!desktopQuery.matches || reduceMotion) return;
-
-      if (y <= TOP_AREA) {
-        lastScrollY = y;
-        slide(false);
-        return;
+      if (!compactRef.current && y > COMPACT_AT) {
+        compactRef.current = true;
+        setCompact(true);
+      } else if (compactRef.current && y < EXPAND_AT) {
+        compactRef.current = false;
+        setActionsMenuOpen(false);
+        setCompact(false);
       }
-
-      const delta = y - lastScrollY;
-      if (Math.abs(delta) < SCROLL_STEP) return;
-      lastScrollY = y;
-
-      if (delta < 0) slide(false);
-      else if (!isInUse()) slide(true);
     };
 
-    const handleMouseMove = (event) => {
-      if (desktopQuery.matches && event.clientY <= REVEAL_ZONE) slide(false);
+    const handleResize = () => {
+      gsap.set(shell, getGeometry(nav.clientWidth, compactRef.current));
     };
 
     const m = getMotion();
@@ -128,18 +182,6 @@ export default function Navbar({ navbarData }) {
     let ringSpin;
     let glowPulse;
 
-    const handleViewportChange = () => {
-      hidden = false;
-      lastScrollY = window.scrollY;
-      introTl?.progress(1);
-      gsap.killTweensOf(nav);
-      gsap.set(nav, { clearProps: "transform,visibility,opacity" });
-      gsap.set(q("[data-nav-item], [data-nav-action]"), {
-        clearProps: "opacity,visibility,transform",
-      });
-    };
-
-    // Page load animation (orchestrated navbar + logo intro)
     if (!reduceMotion) {
       const emblem = one("[data-nav-emblem]");
       const ring = one("[data-nav-ring]");
@@ -172,26 +214,19 @@ export default function Navbar({ navbarData }) {
 
       introTl = gsap.timeline({ defaults: { ease: EASE.out } });
 
-      if (desktopQuery.matches) {
-        introTl.fromTo(
-          nav,
-          { yPercent: -100 },
-          { yPercent: 0, duration: m.slide, ease: EASE.out },
-          0,
-        );
-      } else {
-        introTl.fromTo(
-          nav,
-          { y: -30, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: m.navbarLoad,
-            ease: EASE.out,
-          },
-          0,
-        );
-      }
+      // The bar drops in (y / opacity only, so it never fights the
+      // geometry tween that controls width, margin and radius)
+      introTl.fromTo(
+        shell,
+        { y: -48, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: desktopQuery.matches ? m.slide : m.navbarLoad,
+          ease: EASE.out,
+        },
+        0,
+      );
 
       if (emblem) {
         introTl.fromTo(
@@ -295,35 +330,204 @@ export default function Navbar({ navbarData }) {
         glowPulse?.play();
       });
     }
-    setScrolled(window.scrollY > TOP_AREA);
+
+    handleScroll(); // page loaded already scrolled
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    desktopQuery.addEventListener("change", handleViewportChange);
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("mousemove", handleMouseMove);
-      desktopQuery.removeEventListener("change", handleViewportChange);
+      window.removeEventListener("resize", handleResize);
       introTl?.kill();
       ringSpin?.kill();
       glowPulse?.kill();
-      gsap.killTweensOf(nav);
       cleanupPrimaryButtons();
     };
   }, []);
 
+  /* ---------------- Full <-> pill geometry animation ---------------- */
+  useGSAP(
+    () => {
+      const nav = navRef.current;
+      const shell = shellRef.current;
+      if (!nav || !shell) return;
+
+      const geometry = getGeometry(nav.clientWidth, compact);
+      const helpText = nav.querySelector("[data-nav-helptext]");
+      const duration = reduced() ? 0 : SHELL_DURATION;
+
+      // first run: snap to the right state with no animation
+      if (!shellMounted.current) {
+        shellMounted.current = true;
+        gsap.set(shell, geometry);
+        if (helpText && compact) {
+          gsap.set(helpText, { width: 0, marginLeft: 0, autoAlpha: 0 });
+        }
+        return;
+      }
+
+      // bar <-> pill, always symmetric around the screen centre
+      gsap.to(shell, {
+        ...geometry,
+        duration,
+        ease: "power3.inOut",
+        overwrite: "auto",
+      });
+
+      // "Need help" text collapses into an icon-only button on the pill
+      if (helpText) {
+        if (compact) {
+          gsap.to(helpText, {
+            width: 0,
+            marginLeft: 0,
+            autoAlpha: 0,
+            duration: duration * 0.8,
+            ease: "power3.inOut",
+            overwrite: "auto",
+          });
+        } else {
+          gsap.to(helpText, {
+            width: "auto",
+            marginLeft: HELP_GAP,
+            autoAlpha: 1,
+            duration: duration * 0.8,
+            ease: "power3.inOut",
+            overwrite: "auto",
+            onComplete: () => gsap.set(helpText, { clearProps: "width" }),
+          });
+        }
+      }
+    },
+    { dependencies: [compact] },
+  );
+
+  /* ---------------- Actions swap: OUT ----------------
+     Shrinking: swap right away.
+     Expanding: the menu icon stays put until the shell has settled, then
+     fades out and the full actions take its place. */
+  useGSAP(
+    () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      if (!actionsOutMounted.current) {
+        actionsOutMounted.current = true;
+        return;
+      }
+
+      const outgoing = nav.querySelectorAll("[data-swap]");
+      gsap.killTweensOf(outgoing);
+
+      // Already showing the right actions (e.g. fast scroll back and forth)
+      if (actionsCompact === compact) {
+        gsap.set(outgoing, { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      if (reduced() || !outgoing.length) {
+        setActionsCompact(compact);
+        return;
+      }
+
+      gsap.to(outgoing, {
+        autoAlpha: 0,
+        y: -6,
+        scale: 0.96,
+        duration: 0.22,
+        delay: compact ? 0 : EXPAND_SWAP_DELAY,
+        ease: "power2.in",
+        overwrite: "auto",
+        onComplete: () => setActionsCompact(compact),
+      });
+    },
+    { dependencies: [compact] },
+  );
+
+  /* ---------------- Actions swap: IN ---------------- */
+  useGSAP(
+    () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      if (!actionsInMounted.current) {
+        actionsInMounted.current = true;
+        return;
+      }
+
+      const incoming = nav.querySelectorAll("[data-swap]");
+      if (!incoming.length) return;
+
+      if (reduced()) {
+        gsap.set(incoming, { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      gsap.fromTo(
+        incoming,
+        { autoAlpha: 0, y: 8, scale: 0.96 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.5,
+          delay: 0.04,
+          stagger: 0.07,
+          ease: "power3.out",
+          overwrite: "auto",
+          clearProps: "opacity,visibility,transform",
+        },
+      );
+    },
+    { dependencies: [actionsCompact] },
+  );
+
+  /* ---------------- Keyboard / search focus / outside click ---------------- */
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setDrawerOpen(false);
         setSearchOpen(false);
+        setActionsMenuOpen(false);
       }
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!actionsMenuOpen) return;
+
+    const handlePointerDown = (event) => {
+      if (!actionsMenuRef.current?.contains(event.target)) {
+        setActionsMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [actionsMenuOpen]);
+
+  useEffect(() => {
+    const panel = actionsMenuPanelRef.current;
+    if (!actionsCompact || !panel) return;
+
+    const items = panel.querySelectorAll("[role='menuitem']");
+    if (actionsMenuOpen) openPanel(panel, items);
+    else if (panel.dataset.open === "true") closePanel(panel, items);
+  }, [actionsMenuOpen, actionsCompact]);
+
+  useGSAP(
+    () => {
+      const panel = actionsMenuPanelRef.current;
+      if (!panel) return;
+      panel.dataset.open = "false";
+      gsap.set(panel, {
+        display: "none",
+        autoAlpha: 0,
+        scaleY: 0.12,
+        y: -4,
+      });
+    },
+    { dependencies: [actionsCompact] },
+  );
 
   useEffect(() => {
     if (searchOpen) {
@@ -336,20 +540,16 @@ export default function Navbar({ navbarData }) {
 
   useEffect(() => {
     if (!searchOpen) return;
-
     const handlePointerDown = (event) => {
-      if (!navRef.current?.contains(event.target)) {
-        setSearchOpen(false);
-      }
+      if (!navRef.current?.contains(event.target)) setSearchOpen(false);
     };
-
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [searchOpen]);
 
+  /* ---------------- Search panel animation ---------------- */
   useGSAP(() => {
     if (!searchRef.current) return;
-
     gsap.set(searchRef.current, {
       display: "none",
       clearProps: "transform",
@@ -394,12 +594,7 @@ export default function Navbar({ navbarData }) {
 
       gsap
         .timeline({ defaults: { ease: EASE.out } })
-        .to(panel, {
-          scaleY: 1,
-          y: 0,
-          autoAlpha: 1,
-          duration: m.enter,
-        })
+        .to(panel, { scaleY: 1, y: 0, autoAlpha: 1, duration: m.enter })
         .fromTo(
           items,
           { y: -m.distance, autoAlpha: 0 },
@@ -415,12 +610,7 @@ export default function Navbar({ navbarData }) {
       const m = getMotion();
 
       if (reduced()) {
-        gsap.set(panel, {
-          display: "none",
-          autoAlpha: 0,
-          scaleY: 0,
-          y: 0,
-        });
+        gsap.set(panel, { display: "none", autoAlpha: 0, scaleY: 0, y: 0 });
         panel.dataset.open = "false";
         return;
       }
@@ -446,6 +636,7 @@ export default function Navbar({ navbarData }) {
     if (searchOpen) panel.dataset.open = "true";
   }, [searchOpen]);
 
+  /* ---------------- Dropdowns ---------------- */
   const openDropdownPanel = useCallback((wrapper) => {
     const panel = wrapper.querySelector("[data-navbar-dropdown]");
     if (panel?.dataset.open === "true") return;
@@ -461,7 +652,6 @@ export default function Navbar({ navbarData }) {
   const closePinnedDropdown = useCallback(() => {
     const wrapper = pinnedDropdownRef.current;
     if (!wrapper) return;
-
     pinnedDropdownRef.current = null;
     setPinnedDropdown(null);
     closeDropdownPanel(wrapper);
@@ -469,11 +659,9 @@ export default function Navbar({ navbarData }) {
 
   useEffect(() => {
     if (!pinnedDropdown) return;
-
     const handlePointerDown = (event) => {
       if (!pinnedDropdown.contains(event.target)) closePinnedDropdown();
     };
-
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [pinnedDropdown, closePinnedDropdown]);
@@ -481,32 +669,42 @@ export default function Navbar({ navbarData }) {
   useGSAP(() => {
     const panels = document.querySelectorAll("[data-navbar-dropdown]");
     if (!panels.length) return;
-
     panels.forEach((panel) => {
       panel.dataset.open = "false";
       gsap.set(panel, { display: "none", autoAlpha: 0, scaleY: 0.12, y: -4 });
     });
   }, []);
 
-  const renderLanguageSwitcher = (mobile = false) => {
-    return null;
-  };
-
+  /* ---------------- Render ---------------- */
   return (
     <>
+      {/* Fixed wrapper. `flex justify-center` keeps the shell centred no
+          matter what width GSAP animates it to. It never blocks clicks
+          around the floating pill. */}
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-50 h-17.5 border-b text-on-dark transition-[background-color,border-color,box-shadow] duration-200 ease-linear lg:h-21.5 ${
-          scrolled || !isHome
-            ? "border-transparent bg-ink shadow-soft"
-            : "border-on-dark/20 bg-transparent"
-        }`}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center text-on-dark"
       >
-        <div className="container-wide flex h-full items-center justify-between">
+        {/* Animated shell: full-width bar <-> floating glass pill.
+            Colour/blur/shadow are CSS-transitioned; geometry is GSAP.
+            The w / h / px classes are only the pre-hydration fallback. */}
+        <div
+          ref={shellRef}
+          className={`pointer-events-auto relative isolate flex h-[74px] w-full shrink-0 items-center justify-between gap-4 border px-4 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-smooth-in-out) will-change-[width,height] sm:px-6 lg:h-[92px] xl:px-8 2xl:gap-8 2xl:px-10 ${shellStyle}`}
+        >
+          {/* Glass sheen: faint light from the top edge, only on the pill */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-linear-to-b from-on-dark/20 via-on-dark/0 to-transparent transition-opacity duration-500 ${
+              compact ? "opacity-100" : "opacity-0"
+            }`}
+          />
+
+          {/* Logo */}
           <Link
             href={navbarData.logo.href}
             aria-label={`${navbarData.logo.name} ${navbarData.logo.tagline} home`}
-            className="group relative flex min-h-10 items-center gap-2.5 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative flex min-h-10 shrink-0 items-center gap-2.5 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span
               data-nav-emblem
@@ -543,7 +741,7 @@ export default function Navbar({ navbarData }) {
                 height={48}
                 unoptimized
                 priority
-                className="relative h-full w-full rounded-full object-contain shadow-soft transition-transform duration-500 ease-[var(--ease-smooth-out)] group-hover:scale-105"
+                className="relative h-full w-full rounded-full object-contain shadow-soft transition-transform duration-500 ease-(--ease-smooth-out) group-hover:scale-105"
               />
             </span>
             <span className="flex flex-col leading-none">
@@ -564,8 +762,9 @@ export default function Navbar({ navbarData }) {
             </span>
           </Link>
 
+          {/* Desktop menu */}
           <nav
-            className="hidden items-center gap-2 xl:flex 2xl:gap-6"
+            className="hidden items-center gap-2 ml-4 xl:flex 2xl:ml-8 2xl:gap-6"
             aria-label="Primary navigation"
           >
             {navbarData.menu.map((item) => {
@@ -639,13 +838,12 @@ export default function Navbar({ navbarData }) {
                         />
                       </button>
                       <div
-                        ref={dropdownRef}
                         role="menu"
-                        className={`absolute left-0 top-full z-10 hidden min-w-55 translate-y-2 pt-5 opacity-0`}
+                        className="absolute left-0 top-full z-10 hidden min-w-55 translate-y-2 pt-5 opacity-0"
                         data-navbar-dropdown
                         data-dropdown-label={item.label}
                       >
-                        <div className="rounded-field bg-surface py-2 text-ink shadow-card">
+                        <div className="rounded-banner bg-surface py-2 text-ink shadow-card">
                           {item.children.map((child) => (
                             <Link
                               key={child.label}
@@ -673,25 +871,36 @@ export default function Navbar({ navbarData }) {
             })}
           </nav>
 
-          <div className="hidden h-full items-center gap-2 xl:flex 2xl:gap-5">
-            <a
-              href={navbarData.help.href}
-              data-nav-action
-              className="group flex min-h-11 items-center gap-3 text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
-                <FiPhone className="text-lg" aria-hidden="true" />
-              </span>
-              <span className="hidden flex-col leading-tight 2xl:flex">
-                <span className="text-[12px]">{navbarData.help.label}</span>
-                <span className="mt-1 text-[18px] font-semibold">
-                  {navbarData.help.phone}
-                </span>
-              </span>
-            </a>
+          {/* Desktop actions */}
+          <div
+            data-desktop-full-actions
+            className="hidden h-full items-center gap-2 ml-4 xl:flex 2xl:ml-8 2xl:gap-5"
+          >
+            {!actionsCompact && (
+              <div data-swap className="flex items-center gap-2 2xl:gap-5">
+                {/* Need help: the text part collapses on the pill (icon stays) */}
+                <a
+                  href={navbarData.help.href}
+                  data-nav-action
+                  className="group flex min-h-11 items-center text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-on-dark/60 transition-ui group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
+                    <FiPhone className="text-lg" aria-hidden="true" />
+                  </span>
+                  <span
+                    data-nav-helptext
+                    className="ml-3 hidden flex-col overflow-hidden whitespace-nowrap leading-tight 2xl:flex"
+                  >
+                    <span className="text-[12px]">{navbarData.help.label}</span>
+                    <span className="mt-1 text-[18px] font-semibold">
+                      {navbarData.help.phone}
+                    </span>
+                  </span>
+                </a>
 
-            <span className="hidden">{renderLanguageSwitcher(false)}</span>
-            <LanguageSwitcher variant="navbar" />
+                <LanguageSwitcher variant="navbar" />
+              </div>
+            )}
 
             <button
               type="button"
@@ -700,7 +909,7 @@ export default function Navbar({ navbarData }) {
               aria-expanded={searchOpen}
               aria-controls="navbar-search-panel"
               onClick={() => {
-                setLanguageOpen(false);
+                setActionsMenuOpen(false);
                 setSearchOpen((value) => !value);
               }}
               className={circleBtn()}
@@ -712,20 +921,139 @@ export default function Navbar({ navbarData }) {
               )}
             </button>
 
-            <Link
-              href={navbarData.login.href}
-              data-nav-action
-              className={`${primaryButton} flex h-11 items-center gap-2 rounded-field px-3 2xl:px-5 font-semibold active:scale-[0.98]`}
-              data-primary-button
-            >
-              <FaUser className="text-[14px]" aria-hidden="true" />
-              {navbarData.login.label}
-            </Link>
+            {!actionsCompact ? (
+              <Link
+                href={navbarData.login.href}
+                data-nav-action
+                data-swap
+                className={`${primaryButton} group/login relative isolate flex h-11 items-center gap-2 overflow-hidden rounded-field px-3 font-semibold transition-[transform,box-shadow] duration-500 ease-(--ease-smooth-out) hover:-translate-y-0.5 hover:bg-primary! hover:shadow-[0_10px_24px_-8px_rgb(255_253_248/0.55)] active:scale-[0.98] 2xl:px-5 ${
+                  onPrimaryBar ? "ring-1 ring-on-primary/50" : ""
+                }`}
+              >
+                {/* white swipe */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-[inherit] bg-surface transition-transform duration-500 ease-(--ease-smooth-in-out) group-hover/login:scale-x-100 group-focus-visible/login:scale-x-100"
+                />
+                {/* soft sheen that runs across on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -translate-x-full -skew-x-12 bg-primary/15 blur-[2px] transition-transform duration-700 ease-(--ease-smooth-in-out) group-hover/login:translate-x-[450%]"
+                />
+                <FaUser
+                  className="relative text-[14px] transition-[transform,color] duration-500 group-hover/login:-rotate-12 group-hover/login:scale-110 group-hover/login:text-primary"
+                  aria-hidden="true"
+                />
+                <span className="relative transition-colors duration-300 group-hover/login:text-primary">
+                  {navbarData.login.label}
+                </span>
+              </Link>
+            ) : (
+              <div
+                ref={actionsMenuRef}
+                data-desktop-compact-actions
+                data-swap
+                className="relative"
+              >
+                <button
+                  type="button"
+                  data-nav-action
+                  aria-label="Open navigation actions"
+                  aria-haspopup="menu"
+                  aria-expanded={actionsMenuOpen}
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setActionsMenuOpen((value) => !value);
+                  }}
+                  className={circleBtn()}
+                >
+                  <HiOutlineMenuAlt3 className="text-xl" aria-hidden="true" />
+                </button>
+
+                  <div
+                    ref={actionsMenuPanelRef}
+                    role="menu"
+                    data-actions-menu
+                    className="absolute right-0 top-full mt-3 hidden w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card opacity-0"
+                  >
+                    <a
+                      href={navbarData.help.href}
+                      role="menuitem"
+                      className="flex items-center gap-3 rounded-field px-3 py-3 text-sm font-semibold transition-ui hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <FiPhone className="text-lg" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-medium text-ink/65">
+                          {navbarData.help.label}
+                        </span>
+                        <span className="block truncate">{navbarData.help.phone}</span>
+                      </span>
+                    </a>
+
+                    <div className="my-2 h-px bg-ink/10" />
+
+                    <div className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                      Language
+                    </div>
+                    {[
+                      { code: "en", label: "English", flag: "🇬🇧" },
+                      { code: "bn", label: "Bangla", flag: "🇧🇩" },
+                    ].map((option) => (
+                      <Link
+                        key={option.code}
+                        href={compactSwitchLocale(option.code)}
+                        role="menuitem"
+                        scroll={false}
+                        onClick={() => setActionsMenuOpen(false)}
+                        aria-current={
+                          compactCurrentLocale === option.code ? "true" : undefined
+                        }
+                        className="flex min-h-11 items-center gap-3 rounded-field px-3 text-sm font-medium transition-ui hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <span className="text-lg" aria-hidden="true">
+                          {option.flag}
+                        </span>
+                        <span className="flex-1">{option.label}</span>
+                        {compactCurrentLocale === option.code && (
+                          <span className="text-xs font-bold text-primary">✓</span>
+                        )}
+                      </Link>
+                    ))}
+
+                    <div className="my-2 h-px bg-ink/10" />
+
+                    {/* Same white-swipe hover as the main login button.
+                        The panel is already light, so a primary ring shows
+                        the white fill on hover. */}
+                    <Link
+                      href={navbarData.login.href}
+                      role="menuitem"
+                      onClick={() => setActionsMenuOpen(false)}
+                      className={`${primaryButton} group/login2 relative isolate flex h-11 items-center justify-center gap-2 overflow-hidden rounded-field px-3 font-semibold ring-1 ring-transparent transition-[transform,box-shadow] duration-500 ease-(--ease-smooth-out) hover:-translate-y-0.5 hover:bg-primary! hover:ring-primary hover:shadow-[0_10px_24px_-10px_rgb(44_133_83/0.55)] active:scale-[0.98]`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-[inherit] bg-surface transition-transform duration-500 ease-(--ease-smooth-in-out) group-hover/login2:scale-x-100 group-focus-visible/login2:scale-x-100"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -translate-x-full -skew-x-12 bg-primary/15 blur-[2px] transition-transform duration-700 ease-(--ease-smooth-in-out) group-hover/login2:translate-x-[450%]"
+                      />
+                      <FaUser
+                        className="relative text-[14px] transition-[transform,color] duration-500 group-hover/login2:-rotate-12 group-hover/login2:scale-110 group-hover/login2:text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="relative transition-colors duration-300 group-hover/login2:text-primary">
+                        {navbarData.login.label}
+                      </span>
+                    </Link>
+                  </div>
+              </div>
+            )}
           </div>
 
+          {/* Mobile actions */}
           <div className="flex items-center gap-2 xl:hidden">
-            {renderLanguageSwitcher(true)}
-            <div className="hidden">{renderLanguageSwitcher(true)}</div>
             <button
               type="button"
               data-nav-action
@@ -752,126 +1080,125 @@ export default function Navbar({ navbarData }) {
               <HiOutlineMenuAlt3 className="text-xl" aria-hidden="true" />
             </button>
           </div>
-        </div>
 
-        <div
-          ref={searchRef}
-          id="navbar-search-panel"
-          data-navbar-search
-          role="dialog"
-          aria-label="Search"
-          className="absolute left-0 right-0 top-full max-h-[70vh] overflow-y-auto border-t border-ink/15 bg-surface text-ink shadow-card md:left-auto md:right-6 md:max-h-[min(640px,calc(100vh-7rem))] md:w-155 md:rounded-b-field md:border-x"
-          style={{
-            display: "none",
-            visibility: "hidden",
-          }}
-        >
-          <div className="px-4 py-5 md:px-6 md:py-6">
-            <div
-              className="mb-4 flex items-center justify-between gap-3"
-              data-search-item
-            >
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                  Discover
-                </p>
-                <label
-                  htmlFor="navbar-search"
-                  className="mt-1 block text-lg font-semibold text-ink md:text-xl"
-                >
-                  Find your perfect trip
-                </label>
-              </div>
-              <button
-                type="button"
-                aria-label="Close search"
-                onClick={() => setSearchOpen(false)}
+          {/* Search panel: floats below the shell. Solid surface on purpose:
+              a nested backdrop-blur inside the glass shell doesn't work. */}
+          <div
+            ref={searchRef}
+            id="navbar-search-panel"
+            data-navbar-search
+            role="dialog"
+            aria-label="Search"
+            className="absolute left-0 right-0 top-full mt-3 max-h-[70vh] overflow-y-auto rounded-card border border-ink/10 bg-surface text-ink shadow-card md:left-auto md:max-h-[min(640px,calc(100vh-7rem))] md:w-155"
+            style={{ display: "none", visibility: "hidden" }}
+          >
+            <div className="px-4 py-5 md:px-6 md:py-6">
+              <div
+                className="mb-4 flex items-center justify-between gap-3"
                 data-search-item
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <FaTimes className="text-sm" aria-hidden="true" />
-              </button>
-            </div>
-
-            <form
-              role="search"
-              onSubmit={(event) => event.preventDefault()}
-              data-search-item
-              className="flex h-12 items-center rounded-field border border-ink/15 bg-surface px-3 transition-ui focus-within:border-primary md:h-14"
-            >
-              <FaSearch
-                className="mr-3 shrink-0 text-ink/65"
-                aria-hidden="true"
-              />
-              <input
-                ref={searchInputRef}
-                id="navbar-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search destinations, packages or services"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-ink/65 focus:ring-0 md:text-base"
-              />
-              {searchQuery && (
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                    Discover
+                  </p>
+                  <label
+                    htmlFor="navbar-search"
+                    className="mt-1 block text-lg font-semibold text-ink md:text-xl"
+                  >
+                    Find your perfect trip
+                  </label>
+                </div>
                 <button
                   type="button"
-                  aria-label="Clear search"
-                  onClick={() => setSearchQuery("")}
+                  aria-label="Close search"
+                  onClick={() => setSearchOpen(false)}
                   data-search-item
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/65 hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-ui hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <FaTimes className="text-xs" aria-hidden="true" />
+                  <FaTimes className="text-sm" aria-hidden="true" />
                 </button>
-              )}
-            </form>
-
-            <div className="mt-5" data-search-item>
-              <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm font-semibold text-ink">
-                  {searchQuery ? "Matching suggestions" : "Quick suggestions"}
-                </p>
-                <span className="text-xs text-ink/65">
-                  {filteredSearchSuggestions.length} results
-                </span>
               </div>
 
-              {filteredSearchSuggestions.length ? (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {filteredSearchSuggestions.slice(0, 8).map((suggestion) => (
-                    <Link
-                      key={`${suggestion.label}-${suggestion.href}`}
-                      href={suggestion.href}
-                      onClick={() => setSearchOpen(false)}
-                      data-search-item
-                      className="group flex min-h-16 items-center gap-3 rounded-field border border-ink/15 px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:border-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-ui group-hover:bg-primary group-hover:text-on-primary">
-                        <FaSearch className="text-sm" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold">
-                          {suggestion.label}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-ink/65">
-                          {suggestion.category}
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  data-search-item
-                  className="rounded-field border border-dashed border-ink/15 px-4 py-6 text-center"
-                >
+              <form
+                role="search"
+                onSubmit={(event) => event.preventDefault()}
+                data-search-item
+                className="flex h-12 items-center rounded-field border border-ink/15 bg-surface px-3 transition-ui focus-within:border-primary md:h-14"
+              >
+                <FaSearch
+                  className="mr-3 shrink-0 text-ink/65"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={searchInputRef}
+                  id="navbar-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search destinations, packages or services"
+                  className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-ink/65 focus:ring-0 md:text-base"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => setSearchQuery("")}
+                    data-search-item
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/65 hover:bg-primary/5 hover:text-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <FaTimes className="text-xs" aria-hidden="true" />
+                  </button>
+                )}
+              </form>
+
+              <div className="mt-5" data-search-item>
+                <div className="mb-3 flex items-center justify-between">
                   <p className="text-sm font-semibold text-ink">
-                    No matching places yet
+                    {searchQuery ? "Matching suggestions" : "Quick suggestions"}
                   </p>
-                  <p className="mt-1 text-xs text-ink/65">
-                    Try a destination, package, visa or service name.
-                  </p>
+                  <span className="text-xs text-ink/65">
+                    {filteredSearchSuggestions.length} results
+                  </span>
                 </div>
-              )}
+
+                {filteredSearchSuggestions.length ? (
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {filteredSearchSuggestions.slice(0, 8).map((suggestion) => (
+                      <Link
+                        key={`${suggestion.label}-${suggestion.href}`}
+                        href={suggestion.href}
+                        onClick={() => setSearchOpen(false)}
+                        data-search-item
+                        className="group flex min-h-16 items-center gap-3 rounded-field border border-ink/15 px-3 py-2 text-ink transition-ui hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:border-primary focus-visible:bg-primary/5 focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-ui group-hover:bg-primary group-hover:text-on-primary">
+                          <FaSearch className="text-sm" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold">
+                            {suggestion.label}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-ink/65">
+                            {suggestion.category}
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    data-search-item
+                    className="rounded-field border border-dashed border-ink/15 px-4 py-6 text-center"
+                  >
+                    <p className="text-sm font-semibold text-ink">
+                      No matching places yet
+                    </p>
+                    <p className="mt-1 text-xs text-ink/65">
+                      Try a destination, package, visa or service name.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
