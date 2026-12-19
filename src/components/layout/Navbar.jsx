@@ -35,6 +35,13 @@ const HELP_GAP = 12; // px between phone icon and its text (ml-3)
 // and only then swaps to the full actions.
 const EXPAND_SWAP_DELAY = SHELL_DURATION * 0.42;
 
+// NEW: hide-on-scroll config
+const REVEAL_ZONE = 80; // cursor this close to the top (px) reveals the bar
+const SCROLL_THRESHOLD = 4; // ignore scroll jitter smaller than this (px)
+const HIDE_AFTER_SHRINK = 0.25; // extra beat (s) after the shrink finishes
+const HIDE_DURATION = 0.55;
+const SHOW_DURATION = 0.6;
+
 // Surface states. Every state shares `border`, only the colour changes,
 // so nothing jumps by 1px when the border appears.
 const SHELL_STYLES = {
@@ -104,6 +111,12 @@ export default function Navbar({ navbarData }) {
   const actionsMenuRef = useRef(null);
   const actionsMenuPanelRef = useRef(null);
 
+  // NEW: hide-on-scroll refs
+  const peekRef = useRef(null); // little glass handle shown while hidden
+  const hiddenRef = useRef(false); // is the navbar currently hidden?
+  const lockRef = useRef(false); // true while search / menus / drawer are open
+  const hoverRef = useRef(false); // true while the pointer is over the bar
+
   const [compact, setCompact] = useState(false);
   // Lags behind `compact` so the actions swap can wait for the shell,
   // fade out, swap, then fade in.
@@ -150,25 +163,165 @@ export default function Navbar({ navbarData }) {
 
   const onPrimaryBar = false;
 
+  /* ---------------- NEW: keep the "don't hide" lock in sync ---------------- */
+  useEffect(() => {
+    lockRef.current =
+      searchOpen || actionsMenuOpen || drawerOpen || !!pinnedDropdown;
+  }, [searchOpen, actionsMenuOpen, drawerOpen, pinnedDropdown]);
+
   /* ---------------- Scroll -> compact state + intro ---------------- */
   useGSAP(() => {
     registerGsapPlugins();
     const nav = navRef.current;
     const shell = shellRef.current;
+    const peek = peekRef.current;
     const cleanupPrimaryButtons = setupPrimaryButtonHover(nav);
     const desktopQuery = window.matchMedia("(min-width: 1280px)");
     const reduceMotion = reduced();
+
+    /* ---- NEW: hide / reveal on scroll ---- */
+    let lastY = window.scrollY;
+    let pointerY = Infinity; // last known mouse Y (no mouse yet -> far away)
+    let shrinkDoneAt = 0; // timestamp when the shrink animation is finished
+    let hideTimer = null;
+
+    gsap.set(nav, { transformOrigin: "50% 0%" });
+
+    const showNav = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      if (!hiddenRef.current) return;
+      hiddenRef.current = false;
+
+      gsap.to(nav, {
+        yPercent: 0,
+        scaleX: 1,
+        autoAlpha: 1,
+        duration: reduced() ? 0 : SHOW_DURATION,
+        ease: "back.out(1.25)",
+        overwrite: "auto",
+        // clear everything so the glass blur is untouched once visible
+        clearProps: "opacity,visibility,transform",
+      });
+
+      if (peek) {
+        gsap.to(peek, {
+          autoAlpha: 0,
+          y: -6,
+          scaleX: 0.6,
+          duration: reduced() ? 0 : 0.2,
+          ease: "power2.in",
+          overwrite: "auto",
+        });
+      }
+    };
+
+    const hideNav = () => {
+      if (hiddenRef.current) return;
+      hiddenRef.current = true;
+
+      // The bar lifts away, narrows a touch and fades out
+      gsap.to(nav, {
+        yPercent: -135,
+        scaleX: 0.9,
+        autoAlpha: 0,
+        duration: reduced() ? 0 : HIDE_DURATION,
+        ease: "power3.in",
+        overwrite: "auto",
+      });
+
+      // A tiny glass handle drops in as a hint that it can be brought back
+      if (peek) {
+        gsap.fromTo(
+          peek,
+          { autoAlpha: 0, y: -10, scaleX: 0.6 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scaleX: 1,
+            duration: reduced() ? 0 : 0.5,
+            delay: reduced() ? 0 : HIDE_DURATION * 0.55,
+            ease: "power3.out",
+            overwrite: "auto",
+          },
+        );
+      }
+    };
+
+    const tryHide = () => {
+      if (
+        lockRef.current || // search / menus / drawer open
+        hoverRef.current || // pointer is on the bar
+        pointerY <= REVEAL_ZONE || // cursor is parked in the reveal zone
+        !compactRef.current || // still the full bar -> never hide
+        window.scrollY <= EXPAND_AT
+      ) {
+        return;
+      }
+      hideNav();
+    };
+
+    const scheduleHide = () => {
+      if (hiddenRef.current || hideTimer || !compactRef.current) return;
+      // First time leaving the top: wait until the shrink has finished.
+      // After that `wait` is 0 and it hides immediately.
+      const wait = Math.max(0, shrinkDoneAt - performance.now());
+      if (wait === 0) {
+        tryHide();
+        return;
+      }
+      hideTimer = setTimeout(() => {
+        hideTimer = null;
+        tryHide();
+      }, wait);
+    };
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === "touch") return;
+      pointerY = event.clientY;
+      if (hiddenRef.current && pointerY <= REVEAL_ZONE) showNav();
+    };
+
+    const handleTabKey = (event) => {
+      if (event.key === "Tab" && hiddenRef.current) showNav();
+    };
+
+    const handleEnter = () => {
+      hoverRef.current = true;
+    };
+    const handleLeave = () => {
+      hoverRef.current = false;
+    };
 
     const handleScroll = () => {
       const y = window.scrollY;
       if (!compactRef.current && y > COMPACT_AT) {
         compactRef.current = true;
+        // NEW: remember when the shrink animation will be done
+        shrinkDoneAt =
+          performance.now() + (SHELL_DURATION + HIDE_AFTER_SHRINK) * 1000;
         setCompact(true);
       } else if (compactRef.current && y < EXPAND_AT) {
         compactRef.current = false;
         setActionsMenuOpen(false);
         setCompact(false);
       }
+
+      // NEW: direction handling
+      if (y <= EXPAND_AT) {
+        lastY = y;
+        showNav(); // back at the top: always visible, exactly as before
+        return;
+      }
+
+      const dy = y - lastY;
+      if (Math.abs(dy) < SCROLL_THRESHOLD) return;
+      lastY = y;
+
+      if (dy < 0) showNav(); // scrolling up -> reveal
+      else scheduleHide(); // scrolling down -> hide (after the shrink if fresh)
     };
 
     const handleResize = () => {
@@ -335,10 +488,24 @@ export default function Navbar({ navbarData }) {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
+    // NEW
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
+    window.addEventListener("keydown", handleTabKey);
+    shell.addEventListener("pointerenter", handleEnter);
+    shell.addEventListener("pointerleave", handleLeave);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+      // NEW
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("keydown", handleTabKey);
+      shell.removeEventListener("pointerenter", handleEnter);
+      shell.removeEventListener("pointerleave", handleLeave);
+      if (hideTimer) clearTimeout(hideTimer);
+      gsap.killTweensOf([nav, peek].filter(Boolean));
       introTl?.kill();
       ringSpin?.kill();
       glowPulse?.kill();
@@ -678,6 +845,18 @@ export default function Navbar({ navbarData }) {
   /* ---------------- Render ---------------- */
   return (
     <>
+      {/* NEW: tiny glass handle. Only visible while the navbar is hidden,
+          a hint that scrolling up or moving the cursor to the top brings
+          it back. It never blocks clicks. */}
+      <div
+        ref={peekRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-1.5 z-50 flex justify-center"
+        style={{ opacity: 0, visibility: "hidden" }}
+      >
+        <span className="block h-1.25 w-16 rounded-full border border-on-dark/25 bg-on-dark/55 shadow-[0_2px_10px_rgb(0_0_0/0.35)] backdrop-blur-md" />
+      </div>
+
       {/* Fixed wrapper. `flex justify-center` keeps the shell centred no
           matter what width GSAP animates it to. It never blocks clicks
           around the floating pill. */}
