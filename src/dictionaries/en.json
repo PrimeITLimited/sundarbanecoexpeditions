@@ -888,5 +888,614 @@
         }
       ]
     }
+  },
+  "packagesPage": {
+    "common": {
+      "currency": "৳",
+      "from": "From",
+      "perPerson": "per person",
+      "upTo": "Up to {count} guests",
+      "daysLabel": "days",
+      "nightsLabel": "nights",
+      "guestsLabel": "guests",
+      "bookNow": "Book now",
+      "askQuestion": "Ask a question",
+      "askWhatsapp": "Ask on WhatsApp",
+      "whatsapp": "8801711533865",
+      "whatsappText": "Hello GoFly, I would like to know more about {name}.",
+      "badge": "{percent}% off"
+    },
+    "hero": {
+      "breadcrumb": {
+        "label": "Breadcrumb",
+        "home": "Home",
+        "current": "Packages"
+      },
+      "title": "Four journeys, one river, your pace",
+      "text": "From slow days on a houseboat to a city break abroad, every package comes with local guides, clear plans and a real person to ask.",
+      "chips": ["Local guides", "Small groups", "Permits handled"],
+      "pickLabel": "Choose a journey to see what you get",
+      "view": "See details"
+    },
+    "finder": {
+      "kicker": "Find your match",
+      "title": "Not sure which one fits?",
+      "text": "Answer three quick questions and we will point you to the package that suits you best.",
+      "progress": "{count} of {total} answered",
+      "reset": "Start over",
+      "bestMatch": "Your best match",
+      "match": "match",
+      "why": "Why it fits",
+      "noMatch": "No exact match yet, this is the closest option.",
+      "partial": "Answer all three questions for a sharper match.",
+      "placeholder": "Pick an answer and your match appears here.",
+      "seeDetails": "See full details",
+      "questions": [
+        {
+          "id": "vibe",
+          "label": "What do you want most?",
+          "options": [
+            { "id": "wildlife", "label": "Wildlife and forest" },
+            { "id": "calm", "label": "Calm days on the water" },
+            { "id": "abroad", "label": "A city break abroad" }
+          ]
+        },
+        {
+          "id": "span",
+          "label": "How many days do you have?",
+          "options": [
+            { "id": "short", "label": "1 to 2 days" },
+            { "id": "mid", "label": "3 to 4 days" },
+            { "id": "long", "label": "5 days or more" }
+          ]
+        },
+        {
+          "id": "who",
+          "label": "Who is travelling?",
+          "options": [
+            { "id": "couple", "label": "Just me or a couple" },
+            { "id": "family", "label": "Family" },
+            { "id": "friends", "label": "Friends or a group" }
+          ]
+        }
+      ]
+    },
+    "story": {
+      "kicker": "Package",
+      "categories": {
+        "sundarban": "Sundarban",
+        "river": "River cruise",
+        "abroad": "Abroad"
+      },
+      "glance": {
+        "duration": "Duration",
+        "group": "Group size",
+        "difficulty": "Difficulty",
+        "rating": "Traveller rating"
+      },
+      "included": "What you get",
+      "excluded": "Not included",
+      "itinerary": "Day by day",
+      "day": "Day",
+      "times": ["Morning", "Afternoon", "Evening"],
+      "meals": { "b": "Breakfast", "l": "Lunch", "d": "Dinner" },
+      "bestTime": "Best time to go",
+      "goodToKnow": "Good to know",
+      "bring": "What to bring"
+    },
+    "compare": {
+      "title": "All four, side by side",
+      "text": "See what each package includes and pick the one that fits.",
+      "yes": "Included",
+      "no": "Not included",
+      "scrollHint": "Swipe sideways to compare",
+      "bookRow": "Book a package",
+      "rows": [
+        { "id": "days", "label": "Duration", "type": "days" },
+        { "id": "group", "label": "Group size", "type": "group" },
+        { "id": "price", "label": "Price from", "type": "price" },
+        { "id": "stay", "label": "Where you stay", "type": "text" },
+        { "id": "meals", "label": "Meals", "type": "text" },
+        { "id": "guide", "label": "Local guide", "type": "bool" },
+        { "id": "permits", "label": "Permits and fees", "type": "bool" },
+        { "id": "transfers", "label": "Transfers", "type": "bool" },
+        { "id": "flights", "label": "Flights", "type": "bool" },
+        { "id": "visa", "label": "Visa support", "type": "bool" },
+        { "id": "best", "label": "Best time", "type": "tip" },
+        { "id": "rating", "label": "Traveller rating", "type": "rating" }
+      ]
+    },
+    "promise": {
+      "title": "On every package",
+      "text": "Whichever journey you choose, these come with it.",
+      "badge": "Every trip • Every guest • ",
+      "items": [
+        {
+          "id": "guides",
+          "title": "Local guides",
+          "text": "People who grew up on these waters lead the way."
+        },
+        {
+          "id": "small",
+          "title": "Small groups",
+          "text": "Room to look, listen and breathe, with no crowds."
+        },
+        {
+          "id": "permits",
+          "title": "Permits handled",
+          "text": "We take care of the paperwork so you do not have to."
+        },
+        {
+          "id": "meals",
+          "title": "Fresh food",
+          "text": "Meals planned around what you are doing that day."
+        },
+        {
+          "id": "safe",
+          "title": "Safety first",
+          "text": "Briefings, life jackets and plans that respect the tides."
+        },
+        {
+          "id": "support",
+          "title": "A person to call",
+          "text": "A real human answers before, during and after your trip."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Before you book",
+      "text": "Quick answers to what people ask us about packages.",
+      "items": [
+        {
+          "id": "included",
+          "q": "What is included in the price?",
+          "a": "Each package lists exactly what you get and what is not included, so there are no surprises. If something is unclear, ask us before you book."
+        },
+        {
+          "id": "dates",
+          "q": "Can I choose my own dates?",
+          "a": "Yes, within the season. Tell us when you would like to go and we will confirm what is available."
+        },
+        {
+          "id": "children",
+          "q": "Are the trips suitable for children and older travellers?",
+          "a": "Most are, with a little notice. The Royal Bengal Trail involves daily walking, so tell us about your group and we will suggest the right package."
+        },
+        {
+          "id": "season",
+          "q": "When is the best time to go?",
+          "a": "Each package shows its best months in the chart. Cooler months are usually the most comfortable for river trips."
+        },
+        {
+          "id": "weather",
+          "q": "What if the weather changes our plans?",
+          "a": "Tides and weather can shift a river itinerary. If a trip cannot run safely, we will help you move to another date."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Your river is waiting.",
+      "text": "Pick a package, or tell us your dates and we will plan the rest.",
+      "bigText": "GoFly",
+      "cardTitle": "Talk to a real person",
+      "channels": [
+        {
+          "id": "call",
+          "label": "Call us",
+          "value": "+880 1711 533 865",
+          "href": "tel:+8801711533865"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp",
+          "value": "Chat with us",
+          "href": "https://wa.me/8801711533865"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "value": "hello@example.com",
+          "href": "mailto:hello@example.com"
+        }
+      ]
+    },
+    "items": [
+      {
+        "id": "classic",
+        "category": "sundarban",
+        "badge": "Great first trip",
+        "discount": 20,
+        "name": "Sundarban Classic",
+        "short": "Three days of river, mangrove and wildlife.",
+        "description": "Cruise the tidal creeks, walk the mangrove trails and watch for deer, crocodiles and birds with local guides, meals and permits included.",
+        "blurb": "Boat, meals and permits included.",
+        "price": 9500,
+        "rating": 5,
+        "days": 3,
+        "nights": 2,
+        "group": 12,
+        "difficulty": { "label": "Easy", "level": 1 },
+        "highlights": ["River cruise", "Mangrove walks", "All meals"],
+        "match": {
+          "vibes": ["wildlife", "calm"],
+          "who": ["couple", "family", "friends"]
+        },
+        "included": [
+          "Boat cabin for two nights",
+          "All meals on board",
+          "Local guide throughout",
+          "Forest permits and entry fees",
+          "Guided mangrove walk",
+          "Life jackets and safety briefing",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Personal expenses",
+          "Tips"
+        ],
+        "itinerary": [
+          {
+            "title": "Into the delta",
+            "text": "Leave the city behind, board your boat and drift into the tidal creeks.",
+            "slots": [
+              "Meet your guide and board the boat.",
+              "First cruise through the wide river channels.",
+              "Dinner on deck and a quiet night on the water."
+            ],
+            "meals": ["l", "d"]
+          },
+          {
+            "title": "Mangroves and wildlife",
+            "text": "A full day of creeks, forest walks and watchtowers.",
+            "slots": [
+              "Early cruise along the banks, looking for deer and birds.",
+              "Guided mangrove walk and a stop at a watchtower.",
+              "Dusk on the water, then dinner on board."
+            ],
+            "meals": ["b", "l", "d"]
+          },
+          {
+            "title": "Sunrise and farewell",
+            "text": "One last sunrise before the journey home.",
+            "slots": [
+              "Sunrise on the river, then breakfast.",
+              "A final creek cruise and lunch on board.",
+              "Return journey and drop-off."
+            ],
+            "meals": ["b", "l"]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          { "label": "Languages", "value": "Bangla, English" },
+          { "label": "Pace", "value": "Relaxed" },
+          { "label": "Wildlife", "value": "Sightings are never guaranteed" }
+        ],
+        "bring": [
+          "Sun hat",
+          "Light long sleeves",
+          "Insect repellent",
+          "Binoculars",
+          "Reusable bottle"
+        ],
+        "chart": {
+          "label": "Wildlife sightings by month",
+          "values": [60, 82, 94, 90, 72, 50, 38, 30, 26],
+          "startMonth": 10,
+          "tipIndex": 2,
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat cabin",
+          "meals": "All meals",
+          "guide": true,
+          "permits": true,
+          "transfers": true,
+          "flights": false,
+          "visa": false
+        }
+      },
+      {
+        "id": "trail",
+        "category": "sundarban",
+        "name": "Royal Bengal Trail",
+        "short": "Forest trails, watchtowers and quiet creeks.",
+        "description": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings, led by guides who know the forest.",
+        "blurb": "Small group with a licensed forest guide.",
+        "price": 11500,
+        "rating": 4.9,
+        "days": 4,
+        "nights": 3,
+        "group": 8,
+        "difficulty": { "label": "Moderate", "level": 2 },
+        "highlights": ["Forest trail", "Watchtowers", "Licensed guide"],
+        "match": { "vibes": ["wildlife"], "who": ["couple", "friends"] },
+        "included": [
+          "Licensed forest guide",
+          "Boat and forest lodge stay",
+          "All meals",
+          "Permits and entry fees",
+          "Watchtower visits",
+          "Safety briefing",
+          "Small group of up to eight"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Camera fees",
+          "Personal expenses"
+        ],
+        "itinerary": [
+          {
+            "title": "Arrival and briefing",
+            "text": "Meet your guide, learn the forest rules and settle in.",
+            "slots": [
+              "Pickup and transfer to the river station.",
+              "Safety briefing and departure by boat.",
+              "Dinner on board and a quiet night."
+            ],
+            "meals": ["l", "d"]
+          },
+          {
+            "title": "Into the forest",
+            "text": "Walk where the forest is deepest, with a licensed guide.",
+            "slots": [
+              "Early forest trail along marked paths.",
+              "Watchtower stop and a creek crossing.",
+              "Dusk on deck with stories from your guide."
+            ],
+            "meals": ["b", "l", "d"]
+          },
+          {
+            "title": "Quiet creeks",
+            "text": "Slow cruising through narrow creeks where wildlife comes to the water.",
+            "slots": [
+              "Narrow-creek cruise at first light.",
+              "A second forest walk, reading tracks and signs.",
+              "Dinner under a sky without city light."
+            ],
+            "meals": ["b", "l", "d"]
+          },
+          {
+            "title": "Last light",
+            "text": "One more sunrise, then the journey home.",
+            "slots": [
+              "Final sunrise cruise.",
+              "Lunch and the return journey.",
+              "Drop-off and goodbye."
+            ],
+            "meals": ["b", "l"]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          { "label": "Languages", "value": "Bangla, English" },
+          { "label": "Pace", "value": "Active, with daily walking" },
+          { "label": "Wildlife", "value": "Sightings are never guaranteed" }
+        ],
+        "bring": [
+          "Closed walking shoes",
+          "Neutral-colour clothes",
+          "Rain jacket",
+          "Binoculars",
+          "Power bank"
+        ],
+        "chart": {
+          "label": "Tiger-trail activity by month",
+          "values": [52, 76, 92, 88, 70, 46, 34, 28, 24],
+          "startMonth": 10,
+          "tipIndex": 2,
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat and forest lodge",
+          "meals": "All meals",
+          "guide": true,
+          "permits": true,
+          "transfers": true,
+          "flights": false,
+          "visa": false
+        }
+      },
+      {
+        "id": "houseboat",
+        "category": "river",
+        "discount": 15,
+        "name": "Houseboat Weekend",
+        "short": "Sleep on the river and drift between channels.",
+        "description": "Sleep on the river, wake up to birdsong and drift between channels at your own pace, with every meal cooked on board.",
+        "blurb": "Private cabin and all meals on board.",
+        "price": 14000,
+        "rating": 4.8,
+        "days": 2,
+        "nights": 1,
+        "group": 10,
+        "difficulty": { "label": "Easy", "level": 1 },
+        "highlights": ["Private cabin", "Meals on board", "Birdsong mornings"],
+        "match": { "vibes": ["calm"], "who": ["couple", "family", "friends"] },
+        "included": [
+          "Private cabin on board",
+          "Every meal cooked on board",
+          "Crew and local host",
+          "Channel cruising at your pace",
+          "Life jackets and safety briefing",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Soft drinks",
+          "Personal expenses"
+        ],
+        "itinerary": [
+          {
+            "title": "Settle onto the water",
+            "text": "Step onto your houseboat and let the river set the pace.",
+            "slots": [
+              "Meet the crew and board.",
+              "A slow drift between channels, with lunch on board.",
+              "Sunset on the deck and dinner cooked on board."
+            ],
+            "meals": ["l", "d"]
+          },
+          {
+            "title": "Birdsong morning",
+            "text": "Wake up on the river and take your time over breakfast.",
+            "slots": [
+              "Wake to birdsong and have breakfast on deck.",
+              "One more channel crossing, then lunch.",
+              "Return journey and drop-off."
+            ],
+            "meals": ["b", "l"]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          { "label": "Languages", "value": "Bangla, English" },
+          { "label": "Pace", "value": "Very relaxed" },
+          { "label": "Good for", "value": "Couples, families and friends" }
+        ],
+        "bring": [
+          "Light layers",
+          "A book or journal",
+          "Sunscreen",
+          "Camera",
+          "Any medication you need"
+        ],
+        "chart": {
+          "label": "Comfortable weather by month",
+          "values": [48, 74, 90, 96, 84, 60, 40, 30, 24],
+          "startMonth": 10,
+          "tipIndex": 3,
+          "tip": "Best: Jan"
+        },
+        "compare": {
+          "stay": "Private cabin",
+          "meals": "All meals",
+          "guide": true,
+          "permits": true,
+          "transfers": true,
+          "flights": false,
+          "visa": false
+        }
+      },
+      {
+        "id": "bangkok",
+        "category": "abroad",
+        "name": "Bangkok City Break",
+        "short": "Flights, stay and visa support in one package.",
+        "description": "Flights, a central hotel and visa support in one package for a short city holiday abroad.",
+        "blurb": "Flights, hotel and visa support included.",
+        "price": 45000,
+        "rating": 5,
+        "days": 5,
+        "nights": 4,
+        "group": 15,
+        "difficulty": { "label": "Easy", "level": 1 },
+        "highlights": ["Flights", "City hotel", "Visa support"],
+        "match": {
+          "vibes": ["abroad"],
+          "who": ["couple", "family", "friends"]
+        },
+        "included": [
+          "Return flights",
+          "Central city hotel for four nights",
+          "Daily breakfast",
+          "Airport transfers",
+          "Visa support and document check",
+          "Phone support during your trip"
+        ],
+        "excluded": ["Visa fee", "Lunch and dinner", "Travel insurance"],
+        "itinerary": [
+          {
+            "title": "Fly and settle in",
+            "text": "Fly to Bangkok, check in and ease into the city.",
+            "slots": [
+              "Check-in at the airport and your flight.",
+              "Hotel check-in and a gentle walk nearby.",
+              "Dinner at your own pace."
+            ],
+            "meals": []
+          },
+          {
+            "title": "Temples and river",
+            "text": "Explore old Bangkok and the river that runs through it.",
+            "slots": [
+              "Temple visits in the cooler morning hours.",
+              "A boat ride along the river.",
+              "An evening at a night market."
+            ],
+            "meals": ["b"]
+          },
+          {
+            "title": "Markets and food",
+            "text": "A day for street food, markets and wandering.",
+            "slots": [
+              "A market morning and street food.",
+              "Free time for shopping.",
+              "An evening at leisure."
+            ],
+            "meals": ["b"]
+          },
+          {
+            "title": "Your own day",
+            "text": "A free day to follow your own list.",
+            "slots": [
+              "Sleep in or start early, it is up to you.",
+              "Visit what you have been saving for last.",
+              "A last evening in the city."
+            ],
+            "meals": ["b"]
+          },
+          {
+            "title": "Fly home",
+            "text": "One last breakfast before the flight back.",
+            "slots": [
+              "Breakfast and hotel check-out.",
+              "Transfer to the airport.",
+              "Flight home."
+            ],
+            "meals": ["b"]
+          }
+        ],
+        "good": [
+          { "label": "Departs from", "value": "Dhaka" },
+          { "label": "Languages", "value": "Bangla, English" },
+          { "label": "Pace", "value": "Easy city days" },
+          { "label": "Documents", "value": "Passport and visa (we help)" }
+        ],
+        "bring": [
+          "Valid passport",
+          "Light clothing",
+          "Comfortable shoes",
+          "Travel adapter",
+          "Some cash"
+        ],
+        "chart": {
+          "label": "Weather comfort by month",
+          "values": [40, 70, 92, 88, 76, 58, 42, 34, 30],
+          "startMonth": 10,
+          "tipIndex": 2,
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "City hotel",
+          "meals": "Breakfast",
+          "guide": false,
+          "permits": false,
+          "transfers": true,
+          "flights": true,
+          "visa": true
+        }
+      }
+    ]
   }
 }

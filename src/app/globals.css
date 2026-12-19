@@ -63,7 +63,11 @@
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-ink))
+    scrollbar-color: color-mix(
+        in srgb,
+        var(--color-primary) 55%,
+        var(--color-ink)
+      )
       transparent;
   }
 
@@ -159,7 +163,11 @@
 
   .scroll-thin {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-ink))
+    scrollbar-color: color-mix(
+        in srgb,
+        var(--color-primary) 55%,
+        var(--color-ink)
+      )
       transparent;
   }
 
@@ -670,6 +678,30 @@
   @keyframes marquee {
     to {
       transform: translateX(-50%);
+    }
+  }
+  /* Hero panels: details open on hover/focus (desktop mouse), always open elsewhere */
+  .pkg-reveal {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    .pkg-reveal {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows var(--motion-exit) var(--ease-smooth-in),
+        opacity var(--motion-exit) var(--ease-smooth-in);
+    }
+
+    .pkg-card:is(:hover, :focus-within) .pkg-reveal {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition:
+        grid-template-rows var(--motion-slide) var(--ease-smooth-out),
+        opacity var(--motion-enter) var(--ease-smooth-out) 80ms;
     }
   }
 }
