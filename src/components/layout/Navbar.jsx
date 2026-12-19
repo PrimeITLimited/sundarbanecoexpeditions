@@ -36,7 +36,7 @@ const HELP_GAP = 12; // px between phone icon and its text (ml-3)
 const EXPAND_SWAP_DELAY = SHELL_DURATION * 0.42;
 
 // NEW: hide-on-scroll config
-const REVEAL_ZONE = 80; // cursor this close to the top (px) reveals the bar
+const REVEAL_ZONE = 90; // cursor this close to the top (px) reveals the bar
 const SCROLL_THRESHOLD = 4; // ignore scroll jitter smaller than this (px)
 const HIDE_AFTER_SHRINK = 0.25; // extra beat (s) after the shrink finishes
 const HIDE_DURATION = 0.55;
@@ -48,9 +48,9 @@ const SHELL_STYLES = {
   // Transparent at the top on every page.
   topTransparent:
     "border-transparent bg-transparent",
-  // Scrolled state is transparent glass instead of the primary/dark fill.
+  // Scrolled state uses the same dark hero color with a subtle glass treatment.
   compact:
-    "border-on-dark/25 bg-on-dark/10 backdrop-blur-2xl backdrop-saturate-150 backdrop-brightness-75 shadow-[inset_0_1px_0_rgb(255_253_248/0.35),0_14px_36px_-10px_rgb(28_43_35/0.45),0_4px_14px_rgb(0_0_0/0.15)]",
+    "border-on-dark/20 bg-ink/95 backdrop-blur-md backdrop-saturate-125 shadow-[inset_0_1px_0_rgb(255_253_248/0.16),0_14px_36px_-10px_rgb(28_43_35/0.45),0_4px_14px_rgb(0_0_0/0.15)]",
 };
 
 // Geometry that GSAP animates between the two states
@@ -871,10 +871,10 @@ export default function Navbar({ navbarData }) {
           ref={shellRef}
           className={`pointer-events-auto relative isolate flex h-[74px] w-full shrink-0 items-center justify-between gap-4 border px-4 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-smooth-in-out) will-change-[width,height] sm:px-6 lg:h-[92px] xl:px-8 2xl:gap-8 2xl:px-10 ${shellStyle}`}
         >
-          {/* Glass sheen: faint light from the top edge, only on the pill */}
+          {/* A very subtle highlight adds the glass feel without changing the dark color. */}
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-linear-to-b from-on-dark/20 via-on-dark/0 to-transparent transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-linear-to-b from-on-dark/8 via-on-dark/0 to-transparent transition-opacity duration-500 ${
               compact ? "opacity-100" : "opacity-0"
             }`}
           />
