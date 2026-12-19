@@ -974,7 +974,7 @@ export default function Navbar({ navbarData }) {
                     ref={actionsMenuPanelRef}
                     role="menu"
                     data-actions-menu
-                    className="absolute right-0 top-full mt-3 hidden w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card opacity-0"
+                    className="absolute right-0 top-full mt-6 hidden w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card opacity-0"
                   >
                     <a
                       href={navbarData.help.href}
