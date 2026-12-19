@@ -140,7 +140,6 @@ export default function PackagesFinder({ content, items, common, lang }) {
     if (pctEl) tl.add(countTween(pctEl, locale, 1.1), 0.4);
 
     return () => tl.kill();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultKey]);
 
   /* ---------- scroll intro ---------- */
