@@ -815,12 +815,12 @@
       ],
       "travellersDec": "Fewer travellers",
       "travellersInc": "More travellers",
-      "consent": "I agree that GoFly may contact me about this enquiry.",
+      "consent": "I agree that Sundarbans may contact me about this enquiry.",
       "submit": "Send message",
       "sending": "Sending…",
       "or": "Prefer to chat?",
       "whatsappAlt": "Send this on WhatsApp",
-      "whatsappIntro": "Hello GoFly, I would like to plan a trip.",
+      "whatsappIntro": "Hello Sundarbans, I would like to plan a trip.",
       "errors": {
         "name": "Please enter your name.",
         "phone": "Please enter a phone number we can reach you on.",
@@ -902,7 +902,7 @@
       "askQuestion": "Ask a question",
       "askWhatsapp": "Ask on WhatsApp",
       "whatsapp": "8801711533865",
-      "whatsappText": "Hello GoFly, I would like to know more about {name}.",
+      "whatsappText": "Hello Sundarbans, I would like to know more about {name}.",
       "badge": "{percent}% off"
     },
     "hero": {
@@ -1076,7 +1076,7 @@
     "cta": {
       "title": "Your river is waiting.",
       "text": "Pick a package, or tell us your dates and we will plan the rest.",
-      "bigText": "GoFly",
+      "bigText": "Sundarbans",
       "cardTitle": "Talk to a real person",
       "channels": [
         {
