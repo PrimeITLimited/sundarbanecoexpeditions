@@ -1,8 +1,10 @@
 import "../../globals.css";
+import "lenis/dist/lenis.css";
 import { Anton, Playfair_Display, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import BackToTop from "@/components/layout/BackToTop";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
@@ -88,9 +90,11 @@ export default async function LocaleLayout({ children, params }) {
       className={`${poppins.variable} ${playfair.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Suspense fallback={null}>
-          <LocaleLayoutContent lang={lang}>{children}</LocaleLayoutContent>
-        </Suspense>
+        <SmoothScroll>
+          <Suspense fallback={null}>
+            <LocaleLayoutContent lang={lang}>{children}</LocaleLayoutContent>
+          </Suspense>
+        </SmoothScroll>
       </body>
     </html>
   );
