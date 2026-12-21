@@ -8,7 +8,7 @@ import JourneySection from "@/components/home/JourneySection";
 import PackagesSection from "@/components/home/PackagesSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import TopPackagesSection from "@/components/home/TopPackagesSection";
-import FaqSection from "@/components/home/FaqSection";
+import FaqSection from "@/components/shared/FaqSection";
 import SectionDivider from "@/components/home/SectionDivider";
 
 export async function generateMetadata({ params }) {

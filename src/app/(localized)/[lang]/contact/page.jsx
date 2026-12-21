@@ -5,7 +5,7 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactMain from "@/components/contact/ContactMain";
 import ContactLocation from "@/components/contact/ContactLocation";
-import ContactFaq from "@/components/contact/ContactFaq";
+import FaqSection from "@/components/shared/FaqSection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -52,7 +52,7 @@ async function ContactPageContent({ params }) {
         schedule={c.schedule}
         lang={lang}
       />
-      <ContactFaq content={c.faq} lang={lang} />
+      <FaqSection content={c.faq} lang={lang} id="contact-faq" />
     </main>
   );
 }

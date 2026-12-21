@@ -8,7 +8,7 @@ import PackagesFinder from "@/components/packages/PackagesFinder";
 import PackagesCompare from "@/components/packages/PackagesCompare";
 import PackagesPromise from "@/components/packages/PackagesPromise";
 import PackagesCta from "@/components/packages/PackagesCta";
-import ContactFaq from "@/components/contact/ContactFaq";
+import FaqSection from "@/components/shared/FaqSection";
 
 export async function generateMetadata({ params }) {
   "use cache";
@@ -42,7 +42,7 @@ async function PackagesPageContent({ params }) {
       <PackagesFinder content={p.finder} items={p.items} common={p.common} lang={lang} />
       <PackagesCompare content={p.compare} items={p.items} common={p.common} lang={lang} />
       <PackagesPromise content={p.promise} lang={lang} />
-      <ContactFaq content={p.faq} lang={lang} />
+      <FaqSection content={p.faq} lang={lang} id="packages-faq" />
       <PackagesCta content={p.cta} common={p.common} lang={lang} />
     </main>
   );

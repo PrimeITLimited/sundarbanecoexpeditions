@@ -4,11 +4,9 @@ import {
   Fragment,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
-import BookNowButton from "@/components/ui/BookNowButton";
 import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
@@ -56,28 +54,12 @@ function Words({ text, attr }) {
   ));
 }
 
-function countTween(el, locale, duration = 1.2) {
-  const format = new Intl.NumberFormat(locale);
-  const state = { v: 0 };
-  el.textContent = format.format(0);
-  return gsap.to(state, {
-    v: Number(el.dataset.count),
-    duration,
-    ease: "power2.out",
-    onUpdate: () => {
-      el.textContent = format.format(state.v);
-    },
-  });
-}
-
-export default function FaqSection({ content, lang }) {
+export default function FaqSection({ content, lang, id = "faq" }) {
   const rootRef = useRef(null);
   const prevOpenRef = useRef(0);
 
   const isBn = lang === "bn";
   const locale = isBn ? "bn-BD" : "en-US";
-  const href = `/${lang}/contact`;
-  const nf = useMemo(() => new Intl.NumberFormat(locale), [locale]);
 
   const [open, setOpen] = useState(0);
   const toggle = (i) => setOpen((o) => (o === i ? -1 : i));
@@ -120,8 +102,6 @@ export default function FaqSection({ content, lang }) {
   };
 
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
-
-  const [slotsPre, slotsPost] = content.slots.split("{count}");
 
   const onListKeyDown = (e) => {
     const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
@@ -252,60 +232,6 @@ export default function FaqSection({ content, lang }) {
       return tl;
     };
 
-    const cta = () => {
-      const tl = gsap.timeline({ defaults: { ease: EASE.out } });
-      const sheen = one("[data-sheen]");
-
-      tl.fromTo(
-        one("[data-slots]"),
-        { autoAlpha: 0, y: 18 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: m.slide,
-          clearProps: "opacity,visibility,transform",
-        },
-        0,
-      )
-        .add(countTween(one("[data-slots] [data-count]"), locale, 1.2), 0.1)
-        .fromTo(
-          one("[data-fill]"),
-          { clipPath: "inset(0% 100% 0% 0% round 999px)" },
-          {
-            clipPath: "inset(0% 0% 0% 0% round 999px)",
-            duration: m.reveal * 1.6,
-            ease: "power3.inOut",
-          },
-          0.2,
-        )
-        .fromTo(
-          one("[data-book]"),
-          { autoAlpha: 0, y: 24 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: m.slide,
-            clearProps: "opacity,visibility,transform",
-          },
-          0.35,
-        );
-
-      const loop = gsap.fromTo(
-        sheen,
-        { xPercent: -120 },
-        {
-          xPercent: 320,
-          duration: 2.2,
-          ease: "power1.inOut",
-          repeat: -1,
-          repeatDelay: 1.4,
-          paused: true,
-        },
-      );
-      tl.add(() => loop.play());
-      return tl;
-    };
-
     const ambient = () => {
       gsap.fromTo(
         $("[data-word]"),
@@ -333,15 +259,13 @@ export default function FaqSection({ content, lang }) {
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
         .add(title(), 0)
-        .add(list(), 0.2)
-        .add(cta(), 0.55);
+        .add(list(), 0.2);
       return deferGsap(ambient);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-list]"), "top 85%").add(list());
-      scrollTl(one("[data-cta]"), "top 92%").add(cta());
       return deferGsap(ambient);
     });
 
@@ -358,17 +282,20 @@ export default function FaqSection({ content, lang }) {
   return (
     <section
       ref={rootRef}
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="relative flex min-h-[min(100svh,var(--max-section-height))] items-center overflow-hidden bg-bg pt-0 pb-3 lg:pb-2"
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="relative flex min-h-[min(120svh,var(--max-section-height))] items-center overflow-x-clip bg-bg pt-[clamp(2rem,5svh,4.5rem)] pb-3 lg:pb-2"
       style={{ "--max-section-height": `${MAX_SECTION_HEIGHT}px` }}
     >
       <div className="container-wide">
-        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(min(100svh,var(--max-section-height))-0.75rem)] lg:grid-cols-[38fr_62fr] lg:grid-rows-[auto_1fr]">
+        <div className="grid gap-x-[clamp(2rem,6vw,8rem)] gap-y-10 lg:min-h-[calc(min(120svh,var(--max-section-height))-0.75rem)] lg:grid-cols-[38fr_62fr]">
           {/* Headline */}
-          <div data-title className="lg:col-start-1 lg:row-start-1">
+          <div
+            data-title
+            className="lg:sticky lg:top-[14svh] lg:col-start-1 lg:self-start"
+          >
             <h2
-              id="faq-heading"
+              id={`${id}-heading`}
               className={cx(
                 "max-w-[11ch] text-[clamp(2.5rem,min(1rem_+_3.8vw,0.5rem_+_8svh),6rem)] font-light text-ink",
                 isBn ? "leading-[1.3]" : "leading-[1.03] tracking-[-0.04em]",
@@ -379,10 +306,18 @@ export default function FaqSection({ content, lang }) {
                 <Words text={content.title} attr="data-word" />
               </span>
             </h2>
+            {content.text && (
+              <p className={cx(
+                "mt-6 max-w-[34ch] text-[clamp(1rem,0.7rem_+_0.5vw,1.25rem)] font-light text-ink/70",
+                isBn ? "leading-[1.7]" : "leading-relaxed",
+              )}>
+                {content.text}
+              </p>
+            )}
           </div>
 
           {/* Questions */}
-          <div className="relative [--ic:clamp(2.75rem,6.2svh,3.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="relative [--ic:clamp(2.75rem,6.2svh,3.5rem)] lg:col-start-2 lg:row-start-1">
             {/*
               Invisible copy: every question closed plus the tallest answer.
               It alone sets the height, so opening and closing never resizes the page.
@@ -454,10 +389,10 @@ export default function FaqSection({ content, lang }) {
                     <h3>
                       <button
                         type="button"
-                        id={`faq-btn-${item.id}`}
+                        id={`${id}-btn-${item.id}`}
                         data-faq-btn
                         aria-expanded={on}
-                        aria-controls={`faq-panel-${item.id}`}
+                        aria-controls={`${id}-panel-${item.id}`}
                         onClick={() => onRowClick(i)}
                         className={cx(
                           "group rounded-lg",
@@ -502,9 +437,9 @@ export default function FaqSection({ content, lang }) {
                     </h3>
 
                     <div
-                      id={`faq-panel-${item.id}`}
+                      id={`${id}-panel-${item.id}`}
                       role="region"
-                      aria-labelledby={`faq-btn-${item.id}`}
+                      aria-labelledby={`${id}-btn-${item.id}`}
                       inert={!on}
                       className={cx("grid", on ? PANEL_OPEN : PANEL_CLOSED)}
                     >
@@ -528,38 +463,6 @@ export default function FaqSection({ content, lang }) {
             </ul>
           </div>
 
-          {/* Slots + book */}
-          <div
-            data-cta
-            className="flex flex-col gap-6 lg:col-start-1 lg:row-start-2 lg:self-end"
-          >
-            <div data-slots className="max-w-[16rem]">
-              <p className="text-[clamp(0.75rem,0.55rem_+_0.3vw,0.9375rem)] font-medium uppercase leading-snug text-ink">
-                {slotsPre}
-                <span data-count={content.slotsLeft}>
-                  {nf.format(content.slotsLeft)}
-                </span>
-                {slotsPost}
-              </p>
-              <div className="mt-3 h-3 overflow-hidden rounded-full bg-primary/25">
-                <div
-                  data-fill
-                  className="relative h-full overflow-hidden rounded-full bg-ink"
-                  style={{ width: `${content.progress}%` }}
-                >
-                  <span
-                    data-sheen
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-transparent via-on-dark/45 to-transparent"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div data-book>
-              <BookNowButton text={content.bookNow} href={href} />
-            </div>
-          </div>
         </div>
       </div>
     </section>
