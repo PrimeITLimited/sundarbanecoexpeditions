@@ -25,6 +25,9 @@ export function Cta({ href, text, className }) {
 /* 1-2 days = short, 3-4 = mid, 5+ = long */
 export const spanOf = (days) => (days <= 2 ? "short" : days <= 4 ? "mid" : "long");
 
+// Generate the href for a package details page
+export const detailsHref = (lang, id) => `/${lang}/packages/${id}`;
+
 /* Colour sets for the package story sections (static strings so Tailwind sees them). */
 export const TONES = {
   light: {

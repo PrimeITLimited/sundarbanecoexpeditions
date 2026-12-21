@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { FiCheck, FiRotateCcw } from "react-icons/fi";
 import { gsap } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
@@ -16,7 +17,7 @@ import {
   useSectionMotion,
   wordsRise,
 } from "@/components/shared/motion-kit";
-import { Cta, FOCUS_WHITE, imageFor, spanOf } from "@/components/packages/shared";
+import { Cta, FOCUS_WHITE, detailsHref, imageFor, spanOf } from "@/components/packages/shared";
 
 function scoreItem(item, answers) {
   let got = 0;
@@ -438,15 +439,15 @@ export default function PackagesFinder({ content, items, common, lang }) {
                   <div className="w-full sm:w-64">
                     <Cta href={href} text={common.bookNow} className="w-full" />
                   </div>
-                  <a
-                    href={`#pkg-${result.item.id}`}
+                  <Link
+                    href={detailsHref(lang, result.item.id)}
                     className={cx(
                       "text-[15px] font-medium text-ink underline decoration-primary decoration-2 underline-offset-4",
                       FOCUS_WHITE,
                     )}
                   >
                     {content.seeDetails}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>

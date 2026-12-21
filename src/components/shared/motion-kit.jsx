@@ -254,17 +254,25 @@ export function dimFill(
   trigger,
   { start = "top 85%", end = "top 35%", selector = "[data-word]" } = {},
 ) {
-  gsap.fromTo(
-    gsap.utils.toArray(selector, root),
-    { opacity: 0.18 },
-    {
-      opacity: 1,
-      ease: "none",
-      duration: 0.3,
-      stagger: 0.1,
-      scrollTrigger: { trigger, start, end, scrub: true },
-    },
-  );
+  if (!root || !trigger || !root.isConnected) return;
+
+  const targets = gsap.utils.toArray(selector, root);
+  if (!targets.length) return;
+
+  gsap.delayedCall(0, () => {
+    if (!root.isConnected || !trigger.isConnected) return;
+    gsap.fromTo(
+      targets,
+      { opacity: 0.18 },
+      {
+        opacity: 1,
+        ease: "none",
+        duration: 0.3,
+        stagger: 0.1,
+        scrollTrigger: { trigger, start, end, scrub: true },
+      },
+    );
+  });
 }
 
 export function driftBlobs(root) {

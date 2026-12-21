@@ -18,7 +18,7 @@ import {
   wipe,
   wordsRise,
 } from "@/components/shared/motion-kit";
-import { FOCUS_DARK, imageFor } from "@/components/packages/shared";
+import { FOCUS_DARK, detailsHref, imageFor } from "@/components/packages/shared";
 
 export default function PackagesHero({ content, items, common, lang }) {
   const rootRef = useRef(null);
@@ -236,8 +236,8 @@ export default function PackagesHero({ content, items, common, lang }) {
                   </div>
                 </div>
 
-                <a
-                  href={`#pkg-${item.id}`}
+                <Link
+                  href={detailsHref(lang, item.id)}
                   aria-label={`${content.view}: ${item.name}`}
                   className={cx("absolute inset-0 z-20 rounded-card", FOCUS_DARK)}
                 />

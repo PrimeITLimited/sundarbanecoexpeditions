@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { EASE } from "@/lib/motion";
 import { cx } from "@/lib/ui";
@@ -15,7 +16,7 @@ import {
   useSectionMotion,
   wordsRise,
 } from "@/components/shared/motion-kit";
-import { Cta, imageFor } from "@/components/packages/shared";
+import { Cta, detailsHref, imageFor } from "@/components/packages/shared";
 
 export default function PackagesCompare({ content, items, common, lang }) {
   const rootRef = useRef(null);
@@ -193,13 +194,13 @@ export default function PackagesCompare({ content, items, common, lang }) {
                           </span>
                         )}
                       </div>
-                      <a
-                        href={`#pkg-${item.id}`}
+                      <Link
+                        href={detailsHref(lang, item.id)}
                         className="mt-3 inline-flex items-center gap-1.5 text-[clamp(1rem,0.8rem_+_0.4vw,1.25rem)] font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         {item.name}
                         <ArrowIcon className="h-4 w-4 -rotate-45" />
-                      </a>
+                      </Link>
                     </div>
                   </th>
                 ))}

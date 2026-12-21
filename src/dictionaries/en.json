@@ -914,7 +914,7 @@
       "title": "Four journeys, one river, your pace",
       "text": "From slow days on a houseboat to a city break abroad, every package comes with local guides, clear plans and a real person to ask.",
       "chips": ["Local guides", "Small groups", "Permits handled"],
-      "pickLabel": "Choose a journey to see what you get",
+      "pickLabel": "Choose a journey to open its full plan",
       "view": "See details"
     },
     "finder": {
@@ -960,6 +960,23 @@
         }
       ]
     },
+    "catalog": {
+      "kicker": "All packages",
+      "title": "Pick a journey, then open the full plan",
+      "text": "Filter by type or sort by what matters to you. Open any package to see the day-by-day plan, everything included and more photos.",
+      "filterLabel": "Filter by type",
+      "sortLabel": "Sort by",
+      "all": "All",
+      "categories": { "sundarban": "Sundarban", "river": "River cruise", "abroad": "Abroad" },
+      "sorts": [
+        { "id": "recommended", "label": "Recommended" },
+        { "id": "price", "label": "Price" },
+        { "id": "days", "label": "Duration" },
+        { "id": "rating", "label": "Rating" }
+      ],
+      "showing": "Showing {count} of {total} packages",
+      "viewDetails": "View details"
+    },
     "story": {
       "kicker": "Package",
       "categories": {
@@ -997,8 +1014,6 @@
         { "id": "stay", "label": "Where you stay", "type": "text" },
         { "id": "meals", "label": "Meals", "type": "text" },
         { "id": "guide", "label": "Local guide", "type": "bool" },
-        { "id": "permits", "label": "Permits and fees", "type": "bool" },
-        { "id": "transfers", "label": "Transfers", "type": "bool" },
         { "id": "flights", "label": "Flights", "type": "bool" },
         { "id": "visa", "label": "Visa support", "type": "bool" },
         { "id": "best", "label": "Best time", "type": "tip" },
