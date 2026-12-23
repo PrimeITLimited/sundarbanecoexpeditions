@@ -967,7 +967,11 @@
       "filterLabel": "Filter by type",
       "sortLabel": "Sort by",
       "all": "All",
-      "categories": { "sundarban": "Sundarban", "river": "River cruise", "abroad": "Abroad" },
+      "categories": {
+        "sundarban": "Sundarban",
+        "river": "River cruise",
+        "abroad": "Abroad"
+      },
       "sorts": [
         { "id": "recommended", "label": "Recommended" },
         { "id": "price", "label": "Price" },
@@ -1212,6 +1216,22 @@
           "transfers": true,
           "flights": false,
           "visa": false
+        },
+        "gallery": [
+          { "src": "/images/home/packages/classic.jpg", "alt": "A boat moving through a mangrove-lined channel", "caption": "A boat on a mangrove-lined channel.", "ratio": "landscape" },
+          { "src": "/images/home/packages/birds.jpg", "alt": "Dense mangrove foliage beside shaded water", "caption": "Shaded mangrove foliage.", "ratio": "portrait" },
+          { "src": "/images/home/packages/sunrise.jpg", "alt": "A river reflecting the sunset", "caption": "Sunset reflected on the river.", "ratio": "wide" },
+          { "src": "/images/home/packages/photo.jpg", "alt": "Deer standing among trees in the forest", "caption": "Deer among the trees.", "ratio": "square" },
+          { "src": "/images/home/packages/trail.jpg", "alt": "A rural riverside landscape with palms", "caption": "A riverside village landscape.", "ratio": "portrait" }
+        ],
+        "dayImages": [0, 2, 3],
+        "faq": [
+          { "q": "Will I see a tiger?", "a": "Tigers are very rare to spot. The trip offers opportunities to look for deer, birds and crocodiles and to explore the mangroves, but wildlife sightings are never guaranteed." },
+          { "q": "Is it suitable for children?", "a": "Yes, for children who are comfortable on boats. Tell us their ages when booking so we can advise on the pace and arrangements." }
+        ],
+        "seo": {
+          "title": "Sundarban Classic: 3-day river and mangrove tour | Sundarbans",
+          "description": "Three days of river cruising, mangrove walks and wildlife spotting in the Sundarban, with local guides, meals and permits included."
         }
       },
       {
@@ -1316,6 +1336,22 @@
           "transfers": true,
           "flights": false,
           "visa": false
+        },
+        "gallery": [
+          { "src": "/images/home/packages/trail.jpg", "alt": "A rural riverside landscape with palms", "caption": "A riverside village landscape.", "ratio": "landscape" },
+          { "src": "/images/home/packages/classic.jpg", "alt": "A boat moving through a mangrove-lined channel", "caption": "A boat on a mangrove-lined channel.", "ratio": "portrait" },
+          { "src": "/images/home/packages/birds.jpg", "alt": "Dense mangrove foliage beside shaded water", "caption": "Shaded mangrove foliage.", "ratio": "wide" },
+          { "src": "/images/home/packages/houseboat.jpg", "alt": "Deer standing in a forest clearing", "caption": "Deer in a forest clearing.", "ratio": "square" },
+          { "src": "/images/home/packages/photo.jpg", "alt": "Deer standing among trees in the forest", "caption": "Deer among the trees.", "ratio": "portrait" }
+        ],
+        "dayImages": [0, 2, 3, 4],
+        "faq": [
+          { "q": "How much walking is there?", "a": "The itinerary includes daily walking on marked forest routes, with some stops and moderate sections. Tell us about mobility needs before booking so we can advise whether the pace is suitable." },
+          { "q": "Is a licensed guide included?", "a": "Yes. A licensed forest guide is included, leads the forest activities and gives safety briefings." }
+        ],
+        "seo": {
+          "title": "Royal Bengal Trail: 4-day Sundarban forest trek | Sundarbans",
+          "description": "A guided forest trail through tiger habitat, watchtowers and quiet creeks, led by a licensed guide in a small group."
         }
       },
       {
@@ -1400,6 +1436,22 @@
           "transfers": true,
           "flights": false,
           "visa": false
+        },
+        "gallery": [
+          { "src": "/images/home/packages/classic.jpg", "alt": "A boat moving through a mangrove-lined channel", "caption": "A boat on a mangrove-lined channel.", "ratio": "landscape" },
+          { "src": "/images/home/packages/sunrise.jpg", "alt": "A river reflecting the sunset", "caption": "Sunset reflected on the river.", "ratio": "portrait" },
+          { "src": "/images/home/packages/birds.jpg", "alt": "Dense mangrove foliage beside shaded water", "caption": "Shaded mangrove foliage.", "ratio": "square" },
+          { "src": "/images/home/packages/trail.jpg", "alt": "A rural riverside landscape with palms", "caption": "A riverside village landscape.", "ratio": "wide" },
+          { "src": "/images/home/packages/houseboat.jpg", "alt": "Deer standing in a forest clearing", "caption": "Wildlife near the forest.", "ratio": "portrait" }
+        ],
+        "dayImages": [0, 2],
+        "faq": [
+          { "q": "Is it a good trip for couples?", "a": "Yes. The package includes a private cabin and a relaxed channel-cruising itinerary for couples, and also accommodates small families and friends." },
+          { "q": "What if the weather turns?", "a": "Tides and weather can affect the route. If the trip cannot run safely, the package promise is to help guests move to another date." }
+        ],
+        "seo": {
+          "title": "Houseboat Weekend: sleep on the Sundarban river | Sundarbans",
+          "description": "Sleep on the river, wake to birdsong and drift between channels at your own pace, with every meal cooked on board."
         }
       },
       {
@@ -1509,8 +1561,174 @@
           "transfers": true,
           "flights": true,
           "visa": true
+        },
+        "gallery": [
+          { "src": "/images/home/packages/bangkok.jpg", "alt": "A broad lake beneath a clear sky", "caption": "A quiet lakeside view.", "ratio": "landscape" },
+          { "src": "/images/home/packages/coxs.jpg", "alt": "Pink lotus flowers above water", "caption": "Pink lotus flowers.", "ratio": "portrait" },
+          { "src": "/images/home/packages/sunrise.jpg", "alt": "A river reflecting the sunset", "caption": "Sunset reflected on the river.", "ratio": "wide" },
+          { "src": "/images/home/packages/trail.jpg", "alt": "A rural riverside landscape with palms", "caption": "A riverside landscape.", "ratio": "square" },
+          { "src": "/images/home/packages/birds.jpg", "alt": "Dense mangrove foliage beside shaded water", "caption": "Shaded green foliage.", "ratio": "portrait" }
+        ],
+        "dayImages": [1, 3, 2, 4, 0],
+        "faq": [
+          { "q": "Is the visa fee included?", "a": "No. The package includes visa support and document checks, while the visa fee is excluded and is paid separately." },
+          { "q": "Can I extend my stay?", "a": "Extensions may be possible. Guests should provide their preferred dates so flights and the hotel can be checked." }
+        ],
+        "seo": {
+          "title": "Bangkok City Break: flights, hotel and visa help | Sundarbans",
+          "description": "A five-day Bangkok holiday with return flights, a central hotel and visa support in one package."
         }
       }
     ]
+  },
+  "details": {
+    "siteName": "Sundarbans",
+    "currencyCode": "BDT",
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "packages": "Packages"
+    },
+    "nav": {
+      "label": "Package sections",
+      "items": [
+        { "id": "overview", "label": "Overview" },
+        { "id": "gallery", "label": "Gallery" },
+        { "id": "included", "label": "What you get" },
+        { "id": "itinerary", "label": "Day by day" },
+        { "id": "best-time", "label": "Best time" },
+        { "id": "essentials", "label": "Good to know" },
+        { "id": "booking", "label": "Book" }
+      ]
+    },
+    "hero": {
+      "cardTitle": "Plan this trip",
+      "bestTime": "Best time",
+      "note": "Asking is free. You only pay once you confirm your booking.",
+      "photos": "View {count} photos",
+      "scroll": "Explore the plan"
+    },
+    "overview": {
+      "kicker": "Overview",
+      "title": "What this journey is about",
+      "perfect": "Perfect for",
+      "who": {
+        "couple": "Solo travellers and couples",
+        "family": "Families",
+        "friends": "Friends and groups"
+      },
+      "nights": "Nights",
+      "stay": "Where you stay",
+      "meals": "Meals"
+    },
+    "gallery": {
+      "kicker": "Gallery",
+      "title": "A look at the journey",
+      "text": "Tap any photo to see it full size.",
+      "count": "View all {count} photos",
+      "open": "Open photo",
+      "close": "Close gallery",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "thumbs": "All photos",
+      "counter": "{current} / {total}"
+    },
+    "included": {
+      "kicker": "Included",
+      "title": "Everything you get",
+      "text": "Clear and complete, so there are no surprises on the day.",
+      "total": "things included",
+      "note": "If something here is unclear, ask us before you book."
+    },
+    "itinerary": {
+      "kicker": "Itinerary",
+      "title": "Day by day",
+      "text": "Here is how your days will unfold. Timings can shift with tides and weather.",
+      "jump": "Jump to a day"
+    },
+    "bestTime": {
+      "kicker": "When to go",
+      "title": "Pick a month to see how it feels",
+      "text": "Tap any month to see how good it is for this trip.",
+      "selected": "Selected month",
+      "peak": "Peak season",
+      "levels": [
+        {
+          "min": 85,
+          "label": "Excellent",
+          "text": "One of the best times to go. Conditions are ideal and the trip is at its best."
+        },
+        {
+          "min": 65,
+          "label": "Very good",
+          "text": "A great time to travel, with comfortable conditions most days."
+        },
+        {
+          "min": 45,
+          "label": "Fair",
+          "text": "A good trip is still possible, though conditions are less ideal."
+        },
+        {
+          "min": 0,
+          "label": "Quiet season",
+          "text": "Not the best time. Choose another month if you can."
+        }
+      ]
+    },
+    "essentials": {
+      "kicker": "Preparation",
+      "title": "Good to know before you go",
+      "hint": "Tap items to tick them off as you pack.",
+      "packed": "{count} of {total} packed",
+      "ready": "You are all set!",
+      "reset": "Clear"
+    },
+    "booking": {
+      "kicker": "Book",
+      "title": "Plan your trip",
+      "text": "Choose your group size and date, and we will confirm everything with you.",
+      "points": [
+        "Enquiring is free and has no obligation",
+        "A real person replies, not a bot",
+        "We adjust the plan to your group"
+      ],
+      "travellers": "Travellers",
+      "dec": "Fewer travellers",
+      "inc": "More travellers",
+      "date": "Preferred date (optional)",
+      "estimate": "Estimated total",
+      "per": "{price} per person × {count}",
+      "disclaimer": "An estimate based on the listed price. We confirm the final price for your dates and group.",
+      "whatsapp": "Send these details on WhatsApp",
+      "waText": "Hello Sundarbans, I would like to book {name} for {count} traveller(s). Date: {date}.",
+      "noDate": "flexible"
+    },
+    "related": {
+      "kicker": "Keep exploring",
+      "title": "You might also like",
+      "all": "See all packages",
+      "view": "View details"
+    },
+    "faq": {
+      "title": "Questions about this trip",
+      "text": "Quick answers to what people ask us most.",
+      "items": [
+        {
+          "id": "g-pay",
+          "q": "When do I pay?",
+          "a": "Nothing is charged when you enquire. We send you a clear quote, and you pay only when you confirm your booking."
+        },
+        {
+          "id": "g-change",
+          "q": "Can I change my dates after booking?",
+          "a": "Usually yes, with notice. Weather and tides can also shift a river itinerary, and we will help you find another date if needed."
+        },
+        {
+          "id": "g-private",
+          "q": "Can I book it privately for my group?",
+          "a": "Yes. Tell us your dates and group size and we will shape the trip around you."
+        }
+      ]
+    }
   }
 }
