@@ -1,0 +1,134 @@
+{
+  "heroVideo": "/sundarban.mp4",
+  "heroSlides": [
+    {
+      "image": null
+    },
+    {
+      "image": null
+    },
+    {
+      "image": null
+    }
+  ],
+  "heroIntlLocale": {
+    "en": "en-GB",
+    "bn": "bn-BD"
+  },
+  "customItineraryHref": "/contact",
+  "bookingTabs": [
+    {
+      "id": "tours",
+      "href": "/packages"
+    },
+    {
+      "id": "hotels",
+      "href": "/destinations"
+    },
+    {
+      "id": "visa",
+      "href": "/visa"
+    },
+    {
+      "id": "experience",
+      "href": "/services"
+    }
+  ],
+  "bookingDestinations": [
+    {
+      "id": "saudi-arabia",
+      "tours": 2
+    },
+    {
+      "id": "united-states",
+      "tours": 1
+    },
+    {
+      "id": "arab-emirates",
+      "tours": 1
+    },
+    {
+      "id": "tokyo-japan",
+      "tours": 1
+    },
+    {
+      "id": "paris-france",
+      "tours": 2
+    },
+    {
+      "id": "sundarban",
+      "tours": 4
+    },
+    {
+      "id": "maldives",
+      "tours": 3
+    },
+    {
+      "id": "bali-indonesia",
+      "tours": 2
+    }
+  ],
+  "bookingTourTypes": [
+    "adventure",
+    "family",
+    "cruise",
+    "wildlife",
+    "honeymoon",
+    "cultural"
+  ],
+  "countries": [
+    "bangladesh",
+    "saudi-arabia",
+    "arab-emirates",
+    "united-states",
+    "united-kingdom",
+    "canada",
+    "australia",
+    "japan",
+    "france",
+    "malaysia",
+    "singapore",
+    "thailand",
+    "india",
+    "maldives",
+    "indonesia"
+  ],
+  "visaCategories": [
+    "tourist",
+    "business",
+    "student",
+    "work",
+    "medical",
+    "transit"
+  ],
+  "activityCategories": [
+    "sightseeing",
+    "water-sports",
+    "desert-safari",
+    "food",
+    "culture",
+    "adventure"
+  ],
+  "guestLimits": {
+    "adults": {
+      "min": 1,
+      "max": 20
+    },
+    "children": {
+      "min": 0,
+      "max": 10
+    },
+    "rooms": {
+      "min": 1,
+      "max": 10
+    }
+  },
+  "contactTrips": [
+    "sundarban",
+    "river",
+    "wildlife",
+    "international",
+    "visa",
+    "other"
+  ]
+}

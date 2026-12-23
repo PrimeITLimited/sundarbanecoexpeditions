@@ -1,6 +1,13 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
+import {
+  getAllPackageIds,
+  getFAQs,
+  getPackageById,
+  getRelatedPackages,
+  getSiteSettings,
+} from "@/lib/api";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { imageFor } from "@/components/packages/shared";
 import { galleryOf } from "@/components/packages/details/helpers";
@@ -29,16 +36,8 @@ const safeJson = (data) =>
 
 /* Every package in every language is built ahead of time. */
 export async function generateStaticParams() {
-  const all = await Promise.all(
-    locales.map(async (lang) => {
-      const dictionary = await getDictionary(lang);
-      return (dictionary?.packagesPage?.items ?? []).map((item) => ({
-        lang,
-        id: item.id,
-      }));
-    }),
-  );
-  return all.flat();
+  const ids = await getAllPackageIds();
+  return locales.flatMap((lang) => ids.map((id) => ({ lang, id })));
 }
 
 export async function generateMetadata({ params }) {
@@ -46,19 +45,20 @@ export async function generateMetadata({ params }) {
   const { lang, id } = await params;
   if (!isSupportedLocale(lang)) return {};
 
-  const dictionary = await getDictionary(lang);
-  const p = dictionary?.packagesPage;
-  const item = p?.items?.find((i) => i.id === id);
+  const [item, settings] = await Promise.all([
+    getPackageById(id, lang),
+    getSiteSettings(lang),
+  ]);
   if (!item) return {};
 
-  const brand = dictionary.details.siteName;
+  const brand = settings.siteName;
   const title = item.seo?.title ?? `${item.name} | ${brand}`;
   const description = clip(
     item.seo?.description ?? `${item.short} ${item.description}`,
     158,
   );
   const path = `/${lang}/packages/${id}`;
-  const cover = imageFor(id);
+  const cover = item.coverImage ?? imageFor(id);
 
   return {
     title,
@@ -94,17 +94,22 @@ async function PackageDetailsPageContent({ params }) {
   const { lang, id } = await params;
   if (!isSupportedLocale(lang)) notFound();
 
-  const dictionary = await getDictionary(lang);
+  const [dictionary, item, related, generalFaqs, settings] = await Promise.all([
+    getDictionary(lang),
+    getPackageById(id, lang),
+    getRelatedPackages(id, lang, 3),
+    getFAQs("details", lang),
+    getSiteSettings(lang),
+  ]);
   const p = dictionary?.packagesPage;
-  const item = p?.items?.find((i) => i.id === id);
   if (!p || !item) notFound();
 
   const d = dictionary.details;
-  const others = p.items.filter((i) => i.id !== item.id);
-  const related = [
-    ...others.filter((i) => i.category === item.category),
-    ...others.filter((i) => i.category !== item.category),
-  ].slice(0, 3);
+  const common = {
+    ...p.common,
+    currency: settings.currency.symbol,
+    whatsapp: settings.contact.whatsapp.number,
+  };
 
   const faq = {
     title: d.faq.title,
@@ -115,7 +120,7 @@ async function PackageDetailsPageContent({ params }) {
         q: f.q,
         a: f.a,
       })),
-      ...d.faq.items,
+      ...generalFaqs,
     ],
   };
 
@@ -150,10 +155,10 @@ async function PackageDetailsPageContent({ params }) {
         offers: {
           "@type": "Offer",
           price: String(item.price),
-          priceCurrency: d.currencyCode,
+          priceCurrency: settings.currency.code,
           url,
         },
-        provider: { "@type": "Organization", name: d.siteName },
+        provider: { "@type": "Organization", name: settings.siteName },
       },
     ],
   };
@@ -170,21 +175,21 @@ async function PackageDetailsPageContent({ params }) {
           content={d.hero}
           crumbs={d.breadcrumb}
           story={p.story}
-          common={p.common}
+          common={common}
           lang={lang}
         />
         {/* <DetailNav
           nav={d.nav}
           name={item.name}
           price={item.price}
-          common={p.common}
+          common={common}
           lang={lang}
         /> */}
         <DetailOverview
           item={item}
           content={d.overview}
           story={p.story}
-          common={p.common}
+          common={common}
           lang={lang}
         />
         <DetailGallery item={item} content={d.gallery} lang={lang} />
@@ -215,19 +220,19 @@ async function PackageDetailsPageContent({ params }) {
         <DetailBooking
           item={item}
           content={d.booking}
-          common={p.common}
+          common={common}
           lang={lang}
         />
         <DetailRelated
           items={related}
           content={d.related}
-          common={p.common}
+          common={common}
           story={p.story}
           lang={lang}
         />
         <FaqSection content={faq} lang={lang} id="packages-details-faq" />
       </main>
-      <DetailMobileBar item={item} common={p.common} lang={lang} />
+      <DetailMobileBar item={item} common={common} lang={lang} />
     </>
   );
 }

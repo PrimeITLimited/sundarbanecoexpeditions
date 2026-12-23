@@ -538,7 +538,7 @@ export default function JourneySection({ content, lang }) {
               >
                 <div data-parallax className="absolute -inset-[10%]">
                   <Image
-                    src="/images/home/journey-guide.jpg"
+                    src={content.guide.image || "/images/home/journey-guide.jpg"}
                     alt={content.images.guide.alt}
                     fill
                     sizes="(min-width: 1024px) 24vw, (min-width: 768px) 40vw, 100vw"

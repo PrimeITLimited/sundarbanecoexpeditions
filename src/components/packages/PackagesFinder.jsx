@@ -299,7 +299,7 @@ export default function PackagesFinder({ content, items, common, lang }) {
               >
                 <div className="absolute -inset-[6%]">
                   <Image
-                    src={imageFor(result.item.id)}
+                    src={result.item.coverImage ?? imageFor(result.item.id)}
                     alt={result.item.name}
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"

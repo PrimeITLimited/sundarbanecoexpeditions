@@ -298,9 +298,10 @@ export default function DetailBooking({ item, content, common, lang }) {
                 <Cta href={href} text={common.bookNow} className="w-full" />
               </div>
               <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={wa ?? undefined}
+                target={wa ? "_blank" : undefined}
+                rel={wa ? "noopener noreferrer" : undefined}
+                aria-disabled={!wa || undefined}
                 className={cx(
                   "mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-primary decoration-2 underline-offset-4",
                   FOCUS_WHITE,

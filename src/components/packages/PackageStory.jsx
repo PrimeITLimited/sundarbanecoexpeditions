@@ -22,6 +22,7 @@ import {
   wordsRise,
 } from "@/components/shared/motion-kit";
 import { Cta, TONES, imageFor } from "@/components/packages/shared";
+import { buildWhatsAppHref } from "@/lib/contact/links";
 
 const H3 =
   "text-[clamp(1.375rem,0.9rem_+_0.9vw,2rem)] font-light tracking-[-0.02em]";
@@ -73,9 +74,10 @@ export default function PackageStory({
   }, [locale, item.chart]);
   const best = item.chart.tipIndex;
 
-  const waHref = `https://wa.me/${common.whatsapp}?text=${encodeURIComponent(
+  const waHref = buildWhatsAppHref(
+    common.whatsapp,
     common.whatsappText.replace("{name}", item.name),
-  )}`;
+  );
 
   const tabId = (i) => `pkg-${item.id}-tab-${i}`;
   const onTabKey = (e) => {
@@ -357,7 +359,7 @@ export default function PackageStory({
             <div data-parallax className="absolute -inset-[8%]">
               <div data-zoom className="absolute inset-0">
                 <Image
-                  src={imageFor(item.id)}
+                  src={item.coverImage ?? imageFor(item.id)}
                   alt={item.name}
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
@@ -865,9 +867,10 @@ export default function PackageStory({
 
               <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                 <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={waHref ?? undefined}
+                  target={waHref ? "_blank" : undefined}
+                  rel={waHref ? "noopener noreferrer" : undefined}
+                  aria-disabled={!waHref || undefined}
                   className="inline-flex items-center gap-2 font-medium text-ink underline decoration-primary decoration-2 underline-offset-4"
                 >
                   <FiMessageCircle aria-hidden="true" className="h-4 w-4" />

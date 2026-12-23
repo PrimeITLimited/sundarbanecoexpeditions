@@ -165,7 +165,7 @@ export default function PackagesHero({ content, items, common, lang }) {
               >
                 <div data-zoom className="absolute inset-0">
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.coverImage ?? imageFor(item.id)}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 40vw, 50vw"

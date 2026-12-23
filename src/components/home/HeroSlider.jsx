@@ -5,7 +5,6 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
-import { heroIntlLocale, heroSlides, heroVideo } from "@/data/hero";
 import { cx, focusRing } from "@/lib/ui";
 import AwardHeader from "@/components/home/AwardHeader";
 import BookingCard from "@/components/home/BookingCard";
@@ -26,7 +25,8 @@ function Title({ text }) {
   ));
 }
 
-export default function HeroSlider({ content, lang }) {
+export default function HeroSlider({ content, bookingOptions, lang }) {
+  const { heroIntlLocale, heroSlides, heroVideo } = bookingOptions;
   const rootRef = useRef(null);
   const slideRefs = useRef([]);
   const bgRefs = useRef([]);
@@ -255,7 +255,11 @@ export default function HeroSlider({ content, lang }) {
       </div>
 
       <div className="relative z-20 -mt-20.5 px-3 md:px-6 lg:-mt-24 mb-8 md:mb-12 lg:mb-16">
-        <BookingCard content={content.booking} lang={lang} />
+        <BookingCard
+          content={content.booking}
+          bookingOptions={bookingOptions}
+          lang={lang}
+        />
       </div>
     </section>
   );

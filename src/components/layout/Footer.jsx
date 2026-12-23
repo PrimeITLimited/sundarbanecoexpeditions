@@ -82,6 +82,13 @@ function Roll({ children }) {
 
 function FooterLink({ href, lang, className, children }) {
   const cls = cx("footer-link", FOCUS, className);
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={cls}>
+        {children}
+      </span>
+    );
+  }
   if (/^https?:/.test(href)) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -739,7 +746,7 @@ export default function Footer({ content, lang }) {
                     <dt className={label}>{row.label}</dt>
                     <dd className={cx("space-y-1.5", value)}>
                       {row.lines.map((line) =>
-                        line.href ? (
+                        line.href !== undefined ? (
                           <p key={line.text}>
                             <FooterLink
                               href={line.href}

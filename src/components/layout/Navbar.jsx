@@ -1059,7 +1059,8 @@ export default function Navbar({ navbarData }) {
               <div data-swap className="flex items-center gap-2 2xl:gap-5">
                 {/* Need help: the text part collapses on the pill (icon stays) */}
                 <a
-                  href={navbarData.help.href}
+                  href={navbarData.help.href ?? undefined}
+                  aria-disabled={!navbarData.help.href || undefined}
                   data-nav-action
                   className="group flex min-h-11 items-center text-on-dark transition-ui focus-visible:ring-2 focus-visible:ring-primary"
                 >
@@ -1156,7 +1157,8 @@ export default function Navbar({ navbarData }) {
                     className="absolute right-0 top-full mt-6 hidden w-64 origin-top-right rounded-banner border border-ink/10 bg-surface p-2 text-ink shadow-card opacity-0"
                   >
                     <a
-                      href={navbarData.help.href}
+                      href={navbarData.help.href ?? undefined}
+                      aria-disabled={!navbarData.help.href || undefined}
                       role="menuitem"
                       className="flex items-center gap-3 rounded-field px-3 py-3 text-sm font-semibold transition-ui hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary"
                     >

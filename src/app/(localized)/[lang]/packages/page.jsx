@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isSupportedLocale } from "@/lib/i18n/config";
+import { getFAQs, getPackages, getSiteSettings } from "@/lib/api";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import PackagesHero from "@/components/packages/PackagesHero";
 import PackagesCatalog from "@/components/packages/PackagesCatalog";
@@ -31,19 +32,62 @@ async function PackagesPageContent({ params }) {
   const { lang } = await params;
   if (!isSupportedLocale(lang)) notFound();
 
-  const dictionary = await getDictionary(lang);
+  const [dictionary, items, packagesFaqs, settings] = await Promise.all([
+    getDictionary(lang),
+    getPackages(lang),
+    getFAQs("packages", lang),
+    getSiteSettings(lang),
+  ]);
   const p = dictionary?.packagesPage;
   if (!p) notFound();
 
+  const common = {
+    ...p.common,
+    currency: settings.currency.symbol,
+    whatsapp: settings.contact.whatsapp.number,
+  };
+
+  const faqContent = {
+    ...p.faq,
+    items: packagesFaqs,
+  };
+
+  const ctaContent = {
+    title: p.cta.title,
+    text: p.cta.text,
+    bigText: p.cta.bigText,
+    cardTitle: p.cta.cardTitle,
+    channels: [
+      {
+        id: "call",
+        label: p.cta.channelLabels.call,
+        value: settings.contact.phone.display,
+        href: settings.contact.phone.href,
+      },
+      {
+        id: "whatsapp",
+        label: p.cta.channelLabels.whatsapp,
+        value: p.cta.channelLabels.whatsappValue,
+        href: settings.contact.whatsapp.href,
+      },
+      {
+        id: "email",
+        label: p.cta.channelLabels.email,
+        value: settings.contact.email.address,
+        href: settings.contact.email.href,
+      },
+    ],
+  };
+
   return (
     <main>
-      <PackagesHero content={p.hero} items={p.items} common={p.common} lang={lang} />
-      <PackagesCatalog content={p.catalog} items={p.items} common={p.common} lang={lang} />
-      <PackagesFinder content={p.finder} items={p.items} common={p.common} lang={lang} />
-      <PackagesCompare content={p.compare} items={p.items} common={p.common} lang={lang} />
+      <PackagesHero content={p.hero} items={items} common={common} lang={lang} />
+      <PackagesCatalog content={p.catalog} items={items} common={common} lang={lang} />
+      <PackagesFinder content={p.finder} items={items} common={common} lang={lang} />
+      <PackagesCompare content={p.compare} items={items} common={common} lang={lang} />
       <PackagesPromise content={p.promise} lang={lang} />
-      <FaqSection content={p.faq} lang={lang} id="packages-faq" />
-      <PackagesCta content={p.cta} common={p.common} lang={lang} />
+      <FaqSection content={faqContent} lang={lang} id="packages-faq" />
+      <PackagesCta content={ctaContent} common={common} lang={lang} />
     </main>
   );
 }

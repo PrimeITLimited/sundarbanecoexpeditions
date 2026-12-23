@@ -182,7 +182,7 @@ export default function PackagesCompare({ content, items, common, lang }) {
                     <div data-head-cell>
                       <div className="relative aspect-[4/3] overflow-hidden rounded-banner bg-ink/10">
                         <Image
-                          src={imageFor(item.id)}
+                          src={item.coverImage ?? imageFor(item.id)}
                           alt=""
                           fill
                           sizes="(min-width: 1024px) 20vw, 40vw"

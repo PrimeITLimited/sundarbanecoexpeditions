@@ -925,7 +925,7 @@ export default function PackagesSection({ content, lang }) {
                 <div data-card-shift className="absolute -inset-[6%]">
                   <div data-card-img className="absolute inset-0">
                     <Image
-                      src={imageFor(item.id)}
+                      src={item.coverImage ?? imageFor(item.id)}
                       alt={item.name}
                       fill
                       sizes="(min-width: 1024px) 30vw, 100vw"

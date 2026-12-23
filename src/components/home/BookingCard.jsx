@@ -20,14 +20,6 @@ import { OptionList, SearchList } from "@/components/home/BookingOptions";
 import DatePicker, { startOfDay } from "@/components/home/DatePicker";
 import DateRangePicker from "@/components/home/DateRangePicker";
 import GuestPicker from "@/components/home/GuestPicker";
-import { activityCategories, countries, visaCategories } from "@/data/booking";
-import {
-  bookingDestinations,
-  bookingTabs,
-  bookingTourTypes,
-  customItineraryHref,
-  heroIntlLocale,
-} from "@/data/hero";
 import { gsap } from "@/lib/gsap";
 import { localizeHref } from "@/lib/i18n/routes";
 import { reduced, setupPrimaryButtonHover } from "@/lib/motion";
@@ -98,7 +90,18 @@ const initialForm = {
   experience: { destination: "", category: "", date: null },
 };
 
-export default function BookingCard({ content, lang }) {
+export default function BookingCard({ content, bookingOptions, lang }) {
+  const {
+    activityCategories,
+    countries,
+    visaCategories,
+    guestLimits,
+    bookingDestinations,
+    bookingTabs,
+    bookingTourTypes,
+    customItineraryHref,
+    heroIntlLocale,
+  } = bookingOptions;
   const router = useRouter();
   const locale = heroIntlLocale[lang] ?? heroIntlLocale.en;
 
@@ -330,6 +333,7 @@ export default function BookingCard({ content, lang }) {
           >
             <GuestPicker
               value={values}
+              guestLimits={guestLimits}
               onChange={(key, value) => setValues({ [key]: value })}
               onDone={close}
               labels={content.guests}

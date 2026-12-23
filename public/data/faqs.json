@@ -1,0 +1,275 @@
+[
+  {
+    "id": "home-private",
+    "groups": [
+      "home"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I book a private tour?",
+        "a": "Yes. Private boats and itineraries are available for families and small groups. Tell us your dates and group size and we will plan the trip around you."
+      },
+      "bn": {
+        "q": "আমি কি ব্যক্তিগত ট্যুর বুক করতে পারি?",
+        "a": "হ্যাঁ। পরিবার ও ছোট দলের জন্য ব্যক্তিগত নৌকা ও ভ্রমণসূচি রয়েছে। আপনার তারিখ আর দলের সংখ্যা জানালে আমরা আপনার সুবিধামতো ভ্রমণ সাজিয়ে দেব।"
+      }
+    }
+  },
+  {
+    "id": "home-duration",
+    "groups": [
+      "home"
+    ],
+    "translations": {
+      "en": {
+        "q": "How long is a typical Sundarban tour?",
+        "a": "Most packages run two to four days, balancing time on the river with time in the forest. That pace lets you enjoy the journey without feeling rushed."
+      },
+      "bn": {
+        "q": "সুন্দরবন ভ্রমণ সাধারণত কত দিনের হয়?",
+        "a": "বেশির ভাগ প্যাকেজ দুই থেকে চার দিনের, যেখানে নদী আর বনের সময় মিলিয়ে নেওয়া হয়। এই গতিতে তাড়াহুড়ো না করে পুরো ভ্রমণ উপভোগ করা যায়।"
+      }
+    }
+  },
+  {
+    "id": "home-family",
+    "groups": [
+      "home"
+    ],
+    "translations": {
+      "en": {
+        "q": "Is the trip suitable for children and older travellers?",
+        "a": "Yes, with a little notice. We choose gentle routes, keep the days unhurried and tell your guide in advance so everyone is looked after."
+      },
+      "bn": {
+        "q": "শিশু ও বয়স্কদের জন্য কি ভ্রমণটি উপযোগী?",
+        "a": "হ্যাঁ, একটু আগে জানালেই হবে। আমরা সহজ পথ বেছে নিই, দিনগুলো ধীরলয়ে সাজাই আর আগেই গাইডকে জানিয়ে রাখি, যাতে সবার যত্ন নেওয়া যায়।"
+      }
+    }
+  },
+  {
+    "id": "home-visa",
+    "groups": [
+      "home"
+    ],
+    "translations": {
+      "en": {
+        "q": "Do you help with visas for international trips?",
+        "a": "For our international packages we guide you through the document checklist and application. The final decision always rests with the embassy."
+      },
+      "bn": {
+        "q": "আন্তর্জাতিক ভ্রমণে কি ভিসা নিয়ে সহায়তা পাওয়া যায়?",
+        "a": "আন্তর্জাতিক প্যাকেজে আমরা প্রয়োজনীয় কাগজপত্রের তালিকা আর আবেদনের প্রক্রিয়া বুঝিয়ে দিই। তবে চূড়ান্ত সিদ্ধান্ত সবসময় দূতাবাসের।"
+      }
+    }
+  },
+  {
+    "id": "weather",
+    "groups": [
+      "home",
+      "packages"
+    ],
+    "translations": {
+      "en": {
+        "q": "What if the weather changes our plans?",
+        "a": "Tides and weather can shift a river itinerary. If a trip cannot run safely, we will help you move to another date."
+      },
+      "bn": {
+        "q": "আবহাওয়া বদলে গেলে কী হবে?",
+        "a": "জোয়ার-ভাটা আর আবহাওয়ার কারণে নদীপথের ভ্রমণসূচি বদলাতে পারে। নিরাপদে ভ্রমণ সম্ভব না হলে আমরা আপনাকে অন্য তারিখে যেতে সহায়তা করব।"
+      }
+    }
+  },
+  {
+    "id": "contact-reply",
+    "groups": [
+      "contact"
+    ],
+    "translations": {
+      "en": {
+        "q": "How fast will you reply?",
+        "a": "We aim to answer within a few hours during opening hours. Messages sent at night are answered the next morning."
+      },
+      "bn": {
+        "q": "কত দ্রুত উত্তর পাব?",
+        "a": "খোলা থাকার সময়ে আমরা কয়েক ঘণ্টার মধ্যে উত্তর দেওয়ার চেষ্টা করি। রাতে পাঠানো বার্তার উত্তর পরদিন সকালে দেওয়া হয়।"
+      }
+    }
+  },
+  {
+    "id": "contact-price",
+    "groups": [
+      "contact"
+    ],
+    "translations": {
+      "en": {
+        "q": "How much does a trip cost?",
+        "a": "It depends on dates, group size and stay. Send us the details and we will give you a clear price before you commit to anything."
+      },
+      "bn": {
+        "q": "ভ্রমণের খরচ কত?",
+        "a": "তারিখ, দলের সংখ্যা আর থাকার ব্যবস্থার ওপর নির্ভর করে। বিস্তারিত পাঠালে নিশ্চিত হওয়ার আগেই আমরা স্পষ্ট দাম জানিয়ে দেব।"
+      }
+    }
+  },
+  {
+    "id": "contact-private",
+    "groups": [
+      "contact"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I book a private trip?",
+        "a": "Yes. Families and small groups can have their own boat and itinerary. Tell us your dates and group size."
+      },
+      "bn": {
+        "q": "আমি কি ব্যক্তিগত ভ্রমণ বুক করতে পারি?",
+        "a": "হ্যাঁ। পরিবার ও ছোট দল নিজেদের নৌকা আর ভ্রমণসূচি পেতে পারে। শুধু তারিখ আর দলের সংখ্যা জানান।"
+      }
+    }
+  },
+  {
+    "id": "contact-visa",
+    "groups": [
+      "contact"
+    ],
+    "translations": {
+      "en": {
+        "q": "Do you help with visas?",
+        "a": "For international packages we guide you through the document checklist and application. The final decision always rests with the embassy."
+      },
+      "bn": {
+        "q": "আপনারা কি ভিসায় সহায়তা করেন?",
+        "a": "আন্তর্জাতিক প্যাকেজে আমরা কাগজপত্রের তালিকা আর আবেদনের প্রক্রিয়া বুঝিয়ে দিই। চূড়ান্ত সিদ্ধান্ত সবসময় দূতাবাসের।"
+      }
+    }
+  },
+  {
+    "id": "contact-change",
+    "groups": [
+      "contact"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I change my plan after booking?",
+        "a": "Usually yes, with notice. Weather and tides can also shift a river itinerary, and we will help you find another date if needed."
+      },
+      "bn": {
+        "q": "বুকিংয়ের পর কি পরিকল্পনা বদলানো যায়?",
+        "a": "সাধারণত আগে জানালে যায়। আবহাওয়া ও জোয়ার-ভাটায় নদীপথের সূচি বদলাতেও পারে, তখন আমরা অন্য তারিখ খুঁজে দিতে সহায়তা করি।"
+      }
+    }
+  },
+  {
+    "id": "packages-included",
+    "groups": [
+      "packages"
+    ],
+    "translations": {
+      "en": {
+        "q": "What is included in the price?",
+        "a": "Each package lists exactly what you get and what is not included, so there are no surprises. If something is unclear, ask us before you book."
+      },
+      "bn": {
+        "q": "দামের মধ্যে কী কী আছে?",
+        "a": "প্রতিটি প্যাকেজে ঠিক কী পাবেন আর কী অন্তর্ভুক্ত নয়, তা লেখা আছে, তাই কোনো চমক থাকে না। কিছু স্পষ্ট না হলে বুক করার আগে আমাদের জিজ্ঞাসা করুন।"
+      }
+    }
+  },
+  {
+    "id": "packages-dates",
+    "groups": [
+      "packages"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I choose my own dates?",
+        "a": "Yes, within the season. Tell us when you would like to go and we will confirm what is available."
+      },
+      "bn": {
+        "q": "আমি কি নিজের তারিখ বেছে নিতে পারি?",
+        "a": "হ্যাঁ, মৌসুমের মধ্যে। কবে যেতে চান জানান, কোন তারিখ ফাঁকা আছে আমরা নিশ্চিত করে দেব।"
+      }
+    }
+  },
+  {
+    "id": "packages-children",
+    "groups": [
+      "packages"
+    ],
+    "translations": {
+      "en": {
+        "q": "Are the trips suitable for children and older travellers?",
+        "a": "Most are, with a little notice. The Royal Bengal Trail involves daily walking, so tell us about your group and we will suggest the right package."
+      },
+      "bn": {
+        "q": "শিশু ও বয়স্কদের জন্য কি ভ্রমণগুলো উপযোগী?",
+        "a": "বেশির ভাগই, একটু আগে জানালে। রয়্যাল বেঙ্গল ট্রেইলে প্রতিদিন হাঁটতে হয়, তাই আপনার দলের কথা জানান, আমরা সঠিক প্যাকেজ বলে দেব।"
+      }
+    }
+  },
+  {
+    "id": "packages-season",
+    "groups": [
+      "packages"
+    ],
+    "translations": {
+      "en": {
+        "q": "When is the best time to go?",
+        "a": "Each package shows its best months in the chart. Cooler months are usually the most comfortable for river trips."
+      },
+      "bn": {
+        "q": "যাওয়ার সেরা সময় কখন?",
+        "a": "প্রতিটি প্যাকেজের সেরা মাসগুলো চার্টে দেখানো আছে। নদীপথের ভ্রমণের জন্য সাধারণত শীতের মাসগুলোই সবচেয়ে আরামদায়ক।"
+      }
+    }
+  },
+  {
+    "id": "g-pay",
+    "groups": [
+      "details"
+    ],
+    "translations": {
+      "en": {
+        "q": "When do I pay?",
+        "a": "Nothing is charged when you enquire. We send you a clear quote, and you pay only when you confirm your booking."
+      },
+      "bn": {
+        "q": "কখন টাকা দিতে হবে?",
+        "a": "জিজ্ঞাসা করার সময় কোনো টাকা কাটা হয় না। আমরা স্পষ্ট একটি দাম জানাই, আর বুকিং নিশ্চিত করলে তবেই টাকা দিতে হয়।"
+      }
+    }
+  },
+  {
+    "id": "g-change",
+    "groups": [
+      "details"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I change my dates after booking?",
+        "a": "Usually yes, with notice. Weather and tides can also shift a river itinerary, and we will help you find another date if needed."
+      },
+      "bn": {
+        "q": "বুকিংয়ের পর কি তারিখ বদলানো যায়?",
+        "a": "সাধারণত আগে জানালে যায়। আবহাওয়া ও জোয়ার-ভাটায় নদীপথের সূচি বদলাতেও পারে, তখন আমরা অন্য তারিখ খুঁজে দিতে সহায়তা করি।"
+      }
+    }
+  },
+  {
+    "id": "g-private",
+    "groups": [
+      "details"
+    ],
+    "translations": {
+      "en": {
+        "q": "Can I book it privately for my group?",
+        "a": "Yes. Tell us your dates and group size and we will shape the trip around you."
+      },
+      "bn": {
+        "q": "আমি কি আমার দলের জন্য ব্যক্তিগতভাবে বুক করতে পারি?",
+        "a": "হ্যাঁ। তারিখ আর দলের সংখ্যা জানান, আমরা আপনার মতো করে ভ্রমণ সাজাব।"
+      }
+    }
+  }
+]

@@ -144,7 +144,8 @@ export default function AboutCta({ content, lang }) {
 
               <a
                 data-cta
-                href={content.phone.href}
+                href={content.phone.href ?? undefined}
+                aria-disabled={!content.phone.href || undefined}
                 className={cx(
                   "footer-link inline-flex items-center gap-3 text-[15px] font-medium text-on-primary/90 transition-colors hover:text-on-primary",
                   focusRing,

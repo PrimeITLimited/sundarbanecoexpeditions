@@ -170,11 +170,12 @@ export default function PackagesCta({ content, common, lang }) {
                 <ul className="mt-5 divide-y divide-ink/10">
                   {content.channels.map((c) => {
                     const Icon = ICONS[c.id] || FiMail;
-                    const external = /^https?:/.test(c.href);
+                    const external = c.href ? /^https?:/.test(c.href) : false;
                     return (
                       <li key={c.id} data-channel>
                         <a
-                          href={c.href}
+                          href={c.href ?? undefined}
+                          aria-disabled={!c.href || undefined}
                           {...(external
                             ? { target: "_blank", rel: "noopener noreferrer" }
                             : {})}

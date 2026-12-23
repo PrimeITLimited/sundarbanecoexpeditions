@@ -121,7 +121,7 @@ export default function DetailRelated({ items, content, common, story, lang }) {
                 >
                   <div data-zoom className="absolute inset-0">
                     <Image
-                      src={imageFor(it.id)}
+                      src={it.coverImage ?? imageFor(it.id)}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"

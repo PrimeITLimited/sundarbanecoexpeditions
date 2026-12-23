@@ -1,0 +1,172 @@
+[
+  {
+    "id": "joydeep",
+    "image": "/images/home/journey-guide.jpg",
+    "featuredOnHome": true,
+    "showInTeam": true,
+    "rating": 5,
+    "years": 14,
+    "slotsLeft": 15,
+    "progress": 40,
+    "translations": {
+      "en": {
+        "name": "Joydeep Bhattacharya",
+        "role": "Our lead river guide",
+        "teamRole": "Lead river guide",
+        "bio": "Leads our flagship Sundarban river journeys with calm pacing, deep creek knowledge and top guest reviews.",
+        "languages": [
+          "Bangla",
+          "English"
+        ],
+        "imageAlt": "A friendly local guide on a river boat in the Sundarban"
+      },
+      "bn": {
+        "name": "জয়দীপ ভট্টাচার্য",
+        "role": "আমাদের প্রধান নদী গাইড",
+        "teamRole": "প্রধান নদী গাইড",
+        "bio": "শান্ত গতি, খাঁড়ির গভীর জ্ঞান ও ভ্রমণকারীদের সর্বোচ্চ রেটিং নিয়ে আমাদের প্রধান সুন্দরবন নদীযাত্রা পরিচালনা করেন।",
+        "languages": [
+          "বাংলা",
+          "ইংরেজি"
+        ],
+        "imageAlt": "সুন্দরবনের নদীপথে নৌকায় একজন হাসিখুশি স্থানীয় গাইড"
+      }
+    }
+  },
+  {
+    "id": "rahim",
+    "image": "/images/about/team/rahim.jpg",
+    "featuredOnHome": false,
+    "showInTeam": true,
+    "rating": null,
+    "years": 12,
+    "slotsLeft": null,
+    "progress": null,
+    "translations": {
+      "en": {
+        "name": "Rahim Uddin",
+        "role": "Lead river guide",
+        "teamRole": "Lead river guide",
+        "bio": "Knows every creek and every bird call, and never hurries a sunrise.",
+        "languages": [
+          "Bangla",
+          "English"
+        ],
+        "imageAlt": "Rahim Uddin"
+      },
+      "bn": {
+        "name": "রহিম উদ্দিন",
+        "role": "প্রধান নদী গাইড",
+        "teamRole": "প্রধান নদী গাইড",
+        "bio": "প্রতিটি খাল আর প্রতিটি পাখির ডাক চেনেন, আর সূর্যোদয় দেখতে কখনো তাড়া দেন না।",
+        "languages": [
+          "বাংলা",
+          "ইংরেজি"
+        ],
+        "imageAlt": "রহিম উদ্দিন"
+      }
+    }
+  },
+  {
+    "id": "sultana",
+    "image": "/images/about/team/sultana.jpg",
+    "featuredOnHome": false,
+    "showInTeam": true,
+    "rating": null,
+    "years": 8,
+    "slotsLeft": null,
+    "progress": null,
+    "translations": {
+      "en": {
+        "name": "Sultana Akter",
+        "role": "Forest trail guide",
+        "teamRole": "Forest trail guide",
+        "bio": "Leads quiet walks along the mangrove trails and reads the forest like a book.",
+        "languages": [
+          "Bangla",
+          "English"
+        ],
+        "imageAlt": "Sultana Akter"
+      },
+      "bn": {
+        "name": "সুলতানা আক্তার",
+        "role": "বনপথ গাইড",
+        "teamRole": "বনপথ গাইড",
+        "bio": "ম্যানগ্রোভের পথে নিঃশব্দ হাঁটায় নেতৃত্ব দেন, আর বনকে পড়েন বইয়ের মতো।",
+        "languages": [
+          "বাংলা",
+          "ইংরেজি"
+        ],
+        "imageAlt": "সুলতানা আক্তার"
+      }
+    }
+  },
+  {
+    "id": "kamal",
+    "image": "/images/about/team/kamal.jpg",
+    "featuredOnHome": false,
+    "showInTeam": true,
+    "rating": null,
+    "years": 15,
+    "slotsLeft": null,
+    "progress": null,
+    "translations": {
+      "en": {
+        "name": "Kamal Hossain",
+        "role": "Boat captain",
+        "teamRole": "Boat captain",
+        "bio": "Steady hands, patient eyes and a gift for finding the calmest channel.",
+        "languages": [
+          "Bangla"
+        ],
+        "imageAlt": "Kamal Hossain"
+      },
+      "bn": {
+        "name": "কামাল হোসেন",
+        "role": "নৌকার মাঝি",
+        "teamRole": "নৌকার মাঝি",
+        "bio": "স্থির হাত, ধৈর্যশীল চোখ আর সবচেয়ে শান্ত খালটি খুঁজে নেওয়ার দক্ষতা।",
+        "languages": [
+          "বাংলা"
+        ],
+        "imageAlt": "কামাল হোসেন"
+      }
+    }
+  },
+  {
+    "id": "nasrin",
+    "image": "/images/about/team/nasrin.jpg",
+    "featuredOnHome": false,
+    "showInTeam": true,
+    "rating": null,
+    "years": 6,
+    "slotsLeft": null,
+    "progress": null,
+    "translations": {
+      "en": {
+        "name": "Nasrin Jahan",
+        "role": "Trip planner",
+        "teamRole": "Trip planner",
+        "bio": "Turns your dates and wishes into an itinerary that feels easy.",
+        "languages": [
+          "Bangla",
+          "English",
+          "Hindi"
+        ],
+        "imageAlt": "Nasrin Jahan"
+      },
+      "bn": {
+        "name": "নাসরিন জাহান",
+        "role": "ভ্রমণ পরিকল্পনাকারী",
+        "teamRole": "ভ্রমণ পরিকল্পনাকারী",
+        "bio": "আপনার তারিখ আর ইচ্ছেগুলোকে সহজ এক ভ্রমণসূচিতে সাজিয়ে দেন।",
+        "languages": [
+          "বাংলা",
+          "ইংরেজি",
+          "হিন্দি"
+        ],
+        "imageAlt": "নাসরিন জাহান"
+      }
+    }
+  }
+]

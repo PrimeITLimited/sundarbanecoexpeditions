@@ -503,7 +503,7 @@ function MobilePackages({
               >
                 <span data-m-img className="absolute inset-0 block">
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.coverImage ?? imageFor(item.id)}
                     alt=""
                     fill
                     sizes="(min-width: 640px) 36rem, 100vw"
@@ -1221,7 +1221,7 @@ export default function TopPackagesSection({ content, lang }) {
                   )}
                 >
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.coverImage ?? imageFor(item.id)}
                     alt={i === index ? item.name : ""}
                     fill
                     sizes="(min-width: 1024px) 42vw, 100vw"

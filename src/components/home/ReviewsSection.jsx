@@ -674,7 +674,7 @@ export default function ReviewsSection({ content, lang }) {
                   )}
                 >
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.avatar ?? imageFor(item.id)}
                     alt={i === index ? item.name : ""}
                     fill
                     sizes="(min-width: 1024px) 26vw, (min-width: 768px) 30vw, 100vw"
@@ -721,7 +721,7 @@ export default function ReviewsSection({ content, lang }) {
               >
                 <Image
                   key={current.id}
-                  src={imageFor(current.id)}
+                  src={current.avatar ?? imageFor(current.id)}
                   alt=""
                   fill
                   sizes="80px"

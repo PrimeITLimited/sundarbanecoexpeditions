@@ -8,8 +8,8 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import BackToTop from "@/components/layout/BackToTop";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
-import { getNavbarData } from "@/lib/i18n/routes";
 import Footer from "@/components/layout/Footer";
+import { getNavbarData, getSiteSettings } from "@/lib/api";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 const poppins = Poppins({
@@ -59,22 +59,59 @@ export async function generateMetadata({ params }) {
 }
 
 async function LocaleLayoutContent({ children, lang }) {
-  const navbarData = await getNavbarData(lang);
-  const dictionary = await getDictionary(lang);
+  const [navbarData, dictionary, settings] = await Promise.all([
+    getNavbarData(lang),
+    getDictionary(lang),
+    getSiteSettings(lang),
+  ]);
+
+  const footerLabels = dictionary.footer.infoLabels;
+  const footerContent = {
+    ...dictionary.footer,
+    info: [
+      { label: footerLabels.openDaily, lines: [{ text: settings.schedule.hours }] },
+      { label: footerLabels.openDays, lines: [{ text: settings.schedule.days }] },
+      {
+        label: footerLabels.callUs,
+        lines: [{ text: settings.contact.phone.display, href: settings.contact.phone.href }],
+      },
+      {
+        label: footerLabels.email,
+        lines: [{ text: settings.contact.email.address, href: settings.contact.email.href }],
+      },
+    ],
+    places: {
+      label: dictionary.footer.places.label,
+      items: [settings.office.addressLines],
+    },
+    social: settings.social.map((s) => ({
+      id: s.id,
+      label: s.label,
+      href: s.href,
+    })),
+  };
+
+  const whatsappChannel = {
+    id: "whatsapp",
+    label: dictionary.contact.hero.channelLabels.whatsapp,
+    value: dictionary.contact.hero.channelLabels.whatsappValue,
+    href: settings.contact.whatsapp.href,
+  };
 
   return (
     <>
       <Navbar navbarData={navbarData} />
       {children}
-      <Footer content={dictionary.footer} lang={lang} />
-      <BackToTop whatsapp={dictionary.contact.hero.channels.find((channel) => channel.id === "whatsapp")}/>
+      <Footer content={footerContent} lang={lang} />
+      <BackToTop whatsapp={whatsappChannel} />
       {/* <FloatingContactButtons
-        call={dictionary.contact.hero.channels.find(
-          (channel) => channel.id === "call",
-        )}
-        whatsapp={dictionary.contact.hero.channels.find(
-          (channel) => channel.id === "whatsapp",
-        )}
+        call={{
+          id: "call",
+          label: dictionary.contact.hero.channelLabels.call,
+          value: settings.contact.phone.display,
+          href: settings.contact.phone.href,
+        }}
+        whatsapp={whatsappChannel}
       /> */}
     </>
   );

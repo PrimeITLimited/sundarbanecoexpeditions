@@ -259,7 +259,8 @@ export default function MobileDrawer({ open, onClose, navbarData }) {
             <LanguageSwitcher variant="drawer" onNavigate={onClose} />
           </div>
           <a
-            href={navbarData.help.href}
+            href={navbarData.help.href ?? undefined}
+            aria-disabled={!navbarData.help.href || undefined}
             className="flex items-center gap-3 text-ink"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15">

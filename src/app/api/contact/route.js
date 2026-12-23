@@ -1,13 +1,5 @@
 import { NextResponse } from "next/server";
-
-const TRIPS = new Set([
-  "sundarban",
-  "river",
-  "wildlife",
-  "international",
-  "visa",
-  "other",
-]);
+import { getBookingOptions } from "@/lib/api/get-booking-options";
 
 const clean = (value, max) =>
   String(value ?? "")
@@ -42,6 +34,9 @@ export async function POST(request) {
     message: String(body.message ?? "").replace(/\r/g, "").trim().slice(0, 600),
     lang: body.lang === "bn" ? "bn" : "en",
   };
+
+  const { contactTrips } = await getBookingOptions();
+  const TRIPS = new Set(contactTrips);
 
   const digits = data.phone.replace(/\D/g, "");
   const valid =

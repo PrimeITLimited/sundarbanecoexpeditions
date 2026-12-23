@@ -249,12 +249,13 @@ export default function ContactHero({ content, live, schedule, lang }) {
         <ul className="grid gap-4 md:grid-cols-3">
           {content.channels.map((c) => {
             const Icon = ICONS[c.id] || FiMail;
-            const external = /^https?:/.test(c.href);
+            const external = c.href ? /^https?:/.test(c.href) : false;
             return (
               <li key={c.id} data-channel>
                 <a
                   data-tilt
-                  href={c.href}
+                  href={c.href ?? undefined}
+                  aria-disabled={!c.href || undefined}
                   {...(external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}

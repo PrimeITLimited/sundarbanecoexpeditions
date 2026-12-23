@@ -1,0 +1,2799 @@
+[
+  {
+    "id": "classic",
+    "slug": "classic",
+    "category": "sundarban",
+    "homeCategory": "sundarban",
+    "featured": true,
+    "featuredOrder": 1,
+    "coverImage": "/images/home/packages/classic.jpg",
+    "price": 9500,
+    "discount": 20,
+    "rating": 5,
+    "days": 3,
+    "nights": 2,
+    "group": 12,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "wildlife",
+        "calm"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        60,
+        82,
+        94,
+        90,
+        72,
+        50,
+        38,
+        30,
+        26
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/classic.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/photo.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      2,
+      3
+    ],
+    "translations": {
+      "en": {
+        "badge": "Great first trip",
+        "name": "Sundarban Classic",
+        "short": "Three days of river, mangrove and wildlife.",
+        "description": "Cruise the tidal creeks, walk the mangrove trails and watch for deer, crocodiles and birds with local guides, meals and permits included.",
+        "homeDescription": "Three days of river cruising, mangrove walks and wildlife spotting with local guides.",
+        "blurb": "Boat, meals and permits included.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "River cruise",
+          "Mangrove walks",
+          "All meals"
+        ],
+        "included": [
+          "Boat cabin for two nights",
+          "All meals on board",
+          "Local guide throughout",
+          "Forest permits and entry fees",
+          "Guided mangrove walk",
+          "Life jackets and safety briefing",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Personal expenses",
+          "Tips"
+        ],
+        "itinerary": [
+          {
+            "title": "Into the delta",
+            "text": "Leave the city behind, board your boat and drift into the tidal creeks.",
+            "slots": [
+              "Meet your guide and board the boat.",
+              "First cruise through the wide river channels.",
+              "Dinner on deck and a quiet night on the water."
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Mangroves and wildlife",
+            "text": "A full day of creeks, forest walks and watchtowers.",
+            "slots": [
+              "Early cruise along the banks, looking for deer and birds.",
+              "Guided mangrove walk and a stop at a watchtower.",
+              "Dusk on the water, then dinner on board."
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Sunrise and farewell",
+            "text": "One last sunrise before the journey home.",
+            "slots": [
+              "Sunrise on the river, then breakfast.",
+              "A final creek cruise and lunch on board.",
+              "Return journey and drop-off."
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Relaxed"
+          },
+          {
+            "label": "Wildlife",
+            "value": "Sightings are never guaranteed"
+          }
+        ],
+        "bring": [
+          "Sun hat",
+          "Light long sleeves",
+          "Insect repellent",
+          "Binoculars",
+          "Reusable bottle"
+        ],
+        "chart": {
+          "label": "Wildlife sightings by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat cabin",
+          "meals": "All meals"
+        },
+        "galleryMeta": [
+          {
+            "alt": "A boat moving through a mangrove-lined channel",
+            "caption": "A boat on a mangrove-lined channel."
+          },
+          {
+            "alt": "Dense mangrove foliage beside shaded water",
+            "caption": "Shaded mangrove foliage."
+          },
+          {
+            "alt": "A river reflecting the sunset",
+            "caption": "Sunset reflected on the river."
+          },
+          {
+            "alt": "Deer standing among trees in the forest",
+            "caption": "Deer among the trees."
+          },
+          {
+            "alt": "A rural riverside landscape with palms",
+            "caption": "A riverside village landscape."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Will I see a tiger?",
+            "a": "Tigers are very rare to spot. The trip offers opportunities to look for deer, birds and crocodiles and to explore the mangroves, but wildlife sightings are never guaranteed."
+          },
+          {
+            "q": "Is it suitable for children?",
+            "a": "Yes, for children who are comfortable on boats. Tell us their ages when booking so we can advise on the pace and arrangements."
+          }
+        ],
+        "seo": {
+          "title": "Sundarban Classic: 3-day river and mangrove tour | Sundarbans",
+          "description": "Three days of river cruising, mangrove walks and wildlife spotting in the Sundarban, with local guides, meals and permits included."
+        }
+      },
+      "bn": {
+        "badge": "প্রথম ভ্রমণের জন্য দারুণ",
+        "name": "সুন্দরবন ক্লাসিক",
+        "short": "নদী, ম্যানগ্রোভ আর বন্যপ্রাণীর তিন দিন।",
+        "description": "স্থানীয় গাইডের সঙ্গে জোয়ারের খাল ধরে ভ্রমণ, ম্যানগ্রোভে হাঁটা আর হরিণ, কুমির ও পাখি দেখার অভিজ্ঞতা। খাবার ও অনুমতিপত্র অন্তর্ভুক্ত।",
+        "homeDescription": "স্থানীয় গাইডের সঙ্গে তিন দিনের নদীপথে ভ্রমণ, ম্যানগ্রোভে হাঁটা আর বন্যপ্রাণী দেখার অভিজ্ঞতা।",
+        "blurb": "নৌকা, খাবার ও অনুমতিপত্র অন্তর্ভুক্ত।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "নদীপথে ভ্রমণ",
+          "ম্যানগ্রোভে হাঁটা",
+          "সব খাবার"
+        ],
+        "included": [
+          "দুই রাতের জন্য নৌকার কেবিন",
+          "নৌকায় সব খাবার",
+          "শুরু থেকে শেষ পর্যন্ত স্থানীয় গাইড",
+          "বনের অনুমতিপত্র ও প্রবেশ ফি",
+          "গাইডসহ ম্যানগ্রোভে হাঁটা",
+          "লাইফ জ্যাকেট ও নিরাপত্তা নির্দেশনা",
+          "মিলনস্থল থেকে যাতায়াত"
+        ],
+        "excluded": [
+          "মিলনস্থল পর্যন্ত যাতায়াত",
+          "ব্যক্তিগত খরচ",
+          "বকশিশ"
+        ],
+        "itinerary": [
+          {
+            "title": "বদ্বীপের ভেতরে",
+            "text": "শহর পেছনে ফেলে নৌকায় উঠুন আর জোয়ারের খালে ভেসে পড়ুন।",
+            "slots": [
+              "গাইডের সঙ্গে দেখা করে নৌকায় ওঠা।",
+              "প্রশস্ত নদীপথ ধরে প্রথম ভ্রমণ।",
+              "ডেকে রাতের খাবার আর পানির বুকে শান্ত রাত।"
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "ম্যানগ্রোভ আর বন্যপ্রাণী",
+            "text": "খাল, বনপথ আর ওয়াচটাওয়ারে ভরা একটি পুরো দিন।",
+            "slots": [
+              "ভোরে নদীর পাড় ধরে হরিণ আর পাখি খোঁজা।",
+              "গাইডসহ ম্যানগ্রোভে হাঁটা আর ওয়াচটাওয়ারে বিরতি।",
+              "পানির বুকে গোধূলি, তারপর নৌকায় রাতের খাবার।"
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "সূর্যোদয় আর বিদায়",
+            "text": "ঘরে ফেরার আগে শেষ একটি সূর্যোদয়।",
+            "slots": [
+              "নদীতে সূর্যোদয়, তারপর সকালের নাশতা।",
+              "শেষবারের মতো খাল ধরে ভ্রমণ আর নৌকায় দুপুরের খাবার।",
+              "ফিরতি যাত্রা আর নামিয়ে দেওয়া।"
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিলনস্থল",
+            "value": "খুলনা (বুক করার সময় সঠিক জায়গা জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "ধীরলয়ের"
+          },
+          {
+            "label": "বন্যপ্রাণী",
+            "value": "দেখা মিলবেই, এমন নিশ্চয়তা নেই"
+          }
+        ],
+        "bring": [
+          "রোদের টুপি",
+          "হালকা পূর্ণদৈর্ঘ্য হাতার জামা",
+          "পোকা তাড়ানোর ক্রিম",
+          "বাইনোকুলার",
+          "নিজের পানির বোতল"
+        ],
+        "chart": {
+          "label": "মাসভেদে বন্যপ্রাণী দেখার সম্ভাবনা",
+          "tip": "সেরা: ডিসেম্বর"
+        },
+        "compare": {
+          "stay": "নৌকার কেবিন",
+          "meals": "সব খাবার"
+        },
+        "galleryMeta": [
+          {
+            "alt": "ম্যানগ্রোভের মাঝে খাল দিয়ে চলা একটি নৌকা",
+            "caption": "ম্যানগ্রোভের মাঝে খালে একটি নৌকা।"
+          },
+          {
+            "alt": "ছায়া জলের পাশে ঘন ম্যানগ্রোভের গাছপালা",
+            "caption": "ছায়া জলের পাশে ঘন গাছপালা।"
+          },
+          {
+            "alt": "সূর্যাস্তের আলোতে নদীর প্রতিফলন",
+            "caption": "নদীতে সূর্যাস্তের প্রতিফলন।"
+          },
+          {
+            "alt": "বনের গাছের মাঝে দাঁড়িয়ে থাকা হরিণ",
+            "caption": "গাছের মাঝে হরিণ।"
+          },
+          {
+            "alt": "তালগাছসহ নদীর পাশের গ্রামীণ দৃশ্য",
+            "caption": "নদীর পাশের গ্রামীণ দৃশ্য।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "আমি কি বাঘ দেখতে পাব?",
+            "a": "বাঘ দেখা খুবই বিরল। ভ্রমণে হরিণ, পাখি ও কুমির দেখার সুযোগ এবং ম্যানগ্রোভ দেখার পরিকল্পনা আছে, তবে কোনো বন্যপ্রাণীর দেখা নিশ্চিত নয়।"
+          },
+          {
+            "q": "শিশুদের জন্য কি উপযোগী?",
+            "a": "হ্যাঁ, যে শিশুরা নৌকায় স্বচ্ছন্দ তাদের জন্য। বুক করার সময় বয়স জানান, আমরা গতি ও ব্যবস্থাপনা নিয়ে পরামর্শ দিতে পারি।"
+          }
+        ],
+        "seo": {
+          "title": "সুন্দরবন ক্লাসিক: তিন দিনের নদী ও ম্যানগ্রোভ ভ্রমণ | সুন্দরবনস",
+          "description": "স্থানীয় গাইড, খাবার ও অনুমতিপত্রসহ সুন্দরবনে তিন দিনের নদীপথে ভ্রমণ, ম্যানগ্রোভে হাঁটা আর বন্যপ্রাণী দেখার অভিজ্ঞতা।"
+        }
+      }
+    }
+  },
+  {
+    "id": "trail",
+    "slug": "trail",
+    "category": "sundarban",
+    "homeCategory": "sundarban",
+    "featured": true,
+    "featuredOrder": 2,
+    "coverImage": "/images/home/packages/trail.jpg",
+    "price": 11500,
+    "discount": 0,
+    "rating": 4.9,
+    "days": 4,
+    "nights": 3,
+    "group": 8,
+    "difficultyLevel": 2,
+    "match": {
+      "vibes": [
+        "wildlife"
+      ],
+      "who": [
+        "couple",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        52,
+        76,
+        92,
+        88,
+        70,
+        46,
+        34,
+        28,
+        24
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/classic.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/houseboat.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/photo.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Royal Bengal Trail",
+        "short": "Forest trails, watchtowers and quiet creeks.",
+        "description": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings, led by guides who know the forest.",
+        "homeDescription": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings.",
+        "blurb": "Small group with a licensed forest guide.",
+        "difficulty": {
+          "label": "Moderate"
+        },
+        "highlights": [
+          "Forest trail",
+          "Watchtowers",
+          "Licensed guide"
+        ],
+        "included": [
+          "Licensed forest guide",
+          "Boat and forest lodge stay",
+          "All meals",
+          "Permits and entry fees",
+          "Watchtower visits",
+          "Safety briefing",
+          "Small group of up to eight"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Camera fees",
+          "Personal expenses"
+        ],
+        "itinerary": [
+          {
+            "title": "Arrival and briefing",
+            "text": "Meet your guide, learn the forest rules and settle in.",
+            "slots": [
+              "Pickup and transfer to the river station.",
+              "Safety briefing and departure by boat.",
+              "Dinner on board and a quiet night."
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Into the forest",
+            "text": "Walk where the forest is deepest, with a licensed guide.",
+            "slots": [
+              "Early forest trail along marked paths.",
+              "Watchtower stop and a creek crossing.",
+              "Dusk on deck with stories from your guide."
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Quiet creeks",
+            "text": "Slow cruising through narrow creeks where wildlife comes to the water.",
+            "slots": [
+              "Narrow-creek cruise at first light.",
+              "A second forest walk, reading tracks and signs.",
+              "Dinner under a sky without city light."
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Last light",
+            "text": "One more sunrise, then the journey home.",
+            "slots": [
+              "Final sunrise cruise.",
+              "Lunch and the return journey.",
+              "Drop-off and goodbye."
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Active, with daily walking"
+          },
+          {
+            "label": "Wildlife",
+            "value": "Sightings are never guaranteed"
+          }
+        ],
+        "bring": [
+          "Closed walking shoes",
+          "Neutral-colour clothes",
+          "Rain jacket",
+          "Binoculars",
+          "Power bank"
+        ],
+        "chart": {
+          "label": "Tiger-trail activity by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat and forest lodge",
+          "meals": "All meals"
+        },
+        "galleryMeta": [
+          {
+            "alt": "A rural riverside landscape with palms",
+            "caption": "A riverside village landscape."
+          },
+          {
+            "alt": "A boat moving through a mangrove-lined channel",
+            "caption": "A boat on a mangrove-lined channel."
+          },
+          {
+            "alt": "Dense mangrove foliage beside shaded water",
+            "caption": "Shaded mangrove foliage."
+          },
+          {
+            "alt": "Deer standing in a forest clearing",
+            "caption": "Deer in a forest clearing."
+          },
+          {
+            "alt": "Deer standing among trees in the forest",
+            "caption": "Deer among the trees."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How much walking is there?",
+            "a": "The itinerary includes daily walking on marked forest routes, with some stops and moderate sections. Tell us about mobility needs before booking so we can advise whether the pace is suitable."
+          },
+          {
+            "q": "Is a licensed guide included?",
+            "a": "Yes. A licensed forest guide is included, leads the forest activities and gives safety briefings."
+          }
+        ],
+        "seo": {
+          "title": "Royal Bengal Trail: 4-day Sundarban forest trek | Sundarbans",
+          "description": "A guided forest trail through tiger habitat, watchtowers and quiet creeks, led by a licensed guide in a small group."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "রয়্যাল বেঙ্গল ট্রেইল",
+        "short": "বনপথ, ওয়াচটাওয়ার আর নিরিবিলি খাল।",
+        "description": "বাঘের বিচরণভূমি, ওয়াচটাওয়ার আর নিরিবিলি খাল পেরোনোর ওপর গাইডেড বনপথ, যার নেতৃত্বে থাকেন বন চেনা গাইড।",
+        "homeDescription": "বাঘের বিচরণভূমি, ওয়াচটাওয়ার আর নিরিবিলি খাল পেরোনোর ওপর গাইডেড বনপথ।",
+        "blurb": "লাইসেন্সপ্রাপ্ত বন গাইডসহ ছোট দল।",
+        "difficulty": {
+          "label": "মাঝারি"
+        },
+        "highlights": [
+          "বনপথ",
+          "ওয়াচটাওয়ার",
+          "লাইসেন্সপ্রাপ্ত গাইড"
+        ],
+        "included": [
+          "লাইসেন্সপ্রাপ্ত বন গাইড",
+          "নৌকা ও বনের লজে থাকা",
+          "সব খাবার",
+          "অনুমতিপত্র ও প্রবেশ ফি",
+          "ওয়াচটাওয়ার পরিদর্শন",
+          "নিরাপত্তা নির্দেশনা",
+          "সর্বোচ্চ আটজনের ছোট দল"
+        ],
+        "excluded": [
+          "মিলনস্থল পর্যন্ত যাতায়াত",
+          "ক্যামেরা ফি",
+          "ব্যক্তিগত খরচ"
+        ],
+        "itinerary": [
+          {
+            "title": "পৌঁছানো আর নির্দেশনা",
+            "text": "গাইডের সঙ্গে দেখা করুন, বনের নিয়ম জানুন আর গুছিয়ে বসুন।",
+            "slots": [
+              "নদীর ঘাঁটি পর্যন্ত নিয়ে যাওয়া আর যাতায়াত।",
+              "নিরাপত্তা নির্দেশনা আর নৌকায় যাত্রা শুরু।",
+              "নৌকায় রাতের খাবার আর শান্ত একটি রাত।"
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "বনের ভেতরে",
+            "text": "লাইসেন্সপ্রাপ্ত গাইডের সঙ্গে হাঁটুন যেখানে বন সবচেয়ে গভীর।",
+            "slots": [
+              "চিহ্নিত পথ ধরে ভোরের বনপথ।",
+              "ওয়াচটাওয়ারে বিরতি আর খাল পার হওয়া।",
+              "ডেকে গোধূলি আর গাইডের মুখে গল্প।"
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "নিরিবিলি খাল",
+            "text": "সরু খাল ধরে ধীরে চলা, যেখানে বন্যপ্রাণী পানির কাছে আসে।",
+            "slots": [
+              "ভোরের আলোয় সরু খালে ভ্রমণ।",
+              "আরও একটি বনপথ, পায়ের ছাপ আর চিহ্ন পড়া।",
+              "শহরের আলোহীন আকাশের নিচে রাতের খাবার।"
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "শেষ আলো",
+            "text": "আরও একটি সূর্যোদয়, তারপর ঘরে ফেরা।",
+            "slots": [
+              "শেষ সূর্যোদয়ের ভ্রমণ।",
+              "দুপুরের খাবার আর ফিরতি যাত্রা।",
+              "নামিয়ে দেওয়া আর বিদায়।"
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিলনস্থল",
+            "value": "খুলনা (বুক করার সময় সঠিক জায়গা জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "সক্রিয়, প্রতিদিন হাঁটা"
+          },
+          {
+            "label": "বন্যপ্রাণী",
+            "value": "দেখা মিলবেই, এমন নিশ্চয়তা নেই"
+          }
+        ],
+        "bring": [
+          "বন্ধ হাঁটার জুতা",
+          "প্রকৃতির সঙ্গে মেশা রঙের জামা",
+          "বর্ষাতি",
+          "বাইনোকুলার",
+          "পাওয়ার ব্যাংক"
+        ],
+        "chart": {
+          "label": "মাসভেদে বনপথে বাঘের তৎপরতা",
+          "tip": "সেরা: ডিসেম্বর"
+        },
+        "compare": {
+          "stay": "নৌকা ও বনের লজ",
+          "meals": "সব খাবার"
+        },
+        "galleryMeta": [
+          {
+            "alt": "তালগাছসহ নদীর পাশের গ্রামীণ দৃশ্য",
+            "caption": "নদীর পাশের গ্রামীণ দৃশ্য।"
+          },
+          {
+            "alt": "ম্যানগ্রোভের মাঝে খাল দিয়ে চলা একটি নৌকা",
+            "caption": "ম্যানগ্রোভের মাঝে খালে একটি নৌকা।"
+          },
+          {
+            "alt": "ছায়া জলের পাশে ঘন ম্যানগ্রোভের গাছপালা",
+            "caption": "ছায়া জলের পাশে ঘন গাছপালা।"
+          },
+          {
+            "alt": "বনের ফাঁকা জায়গায় দাঁড়িয়ে থাকা হরিণ",
+            "caption": "বনের ফাঁকা জায়গায় হরিণ।"
+          },
+          {
+            "alt": "বনের গাছের মাঝে দাঁড়িয়ে থাকা হরিণ",
+            "caption": "গাছের মাঝে হরিণ।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "কতটা হাঁটতে হবে?",
+            "a": "সূচিতে চিহ্নিত বনপথে প্রতিদিন হাঁটা ও মাঝেমধ্যে বিরতির কথা আছে। চলাফেরায় অসুবিধা থাকলে বুক করার আগে জানান, গতি ও উপযুক্ততা নিয়ে আমরা পরামর্শ দিতে পারি।"
+          },
+          {
+            "q": "লাইসেন্সপ্রাপ্ত গাইড কি অন্তর্ভুক্ত?",
+            "a": "হ্যাঁ। লাইসেন্সপ্রাপ্ত বন গাইড অন্তর্ভুক্ত, তিনি বনভ্রমণের নেতৃত্ব ও নিরাপত্তা নির্দেশনা দেন।"
+          }
+        ],
+        "seo": {
+          "title": "রয়্যাল বেঙ্গল ট্রেইল: চার দিনের সুন্দরবন বনপথ ভ্রমণ | সুন্দরবনস",
+          "description": "লাইসেন্সপ্রাপ্ত গাইডের সঙ্গে ছোট দলে বাঘের বিচরণভূমি, ওয়াচটাওয়ার আর নিরিবিলি খাল ঘিরে গাইডেড বনপথ।"
+        }
+      }
+    }
+  },
+  {
+    "id": "sunrise",
+    "slug": "sunrise",
+    "category": "river",
+    "homeCategory": "river",
+    "featured": false,
+    "featuredOrder": null,
+    "coverImage": "/images/home/packages/sunrise.jpg",
+    "price": 4500,
+    "discount": 0,
+    "rating": 5,
+    "days": 1,
+    "nights": 0,
+    "group": 12,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "calm"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        50,
+        78,
+        95,
+        92,
+        74,
+        48,
+        34,
+        28,
+        22
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/classic.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/photo.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Sunrise River Cruise",
+        "short": "Golden sunrise on calm river water with breakfast aboard.",
+        "description": "A slow morning on the water with breakfast aboard and golden light over the mangroves.",
+        "homeDescription": "A slow morning on the water with breakfast aboard and golden light over the mangroves.",
+        "blurb": "Morning boat, tea and breakfast included.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "Sunrise cruise",
+          "Breakfast aboard",
+          "Quiet creeks"
+        ],
+        "included": [
+          "Early-morning river boat cruise",
+          "Fresh breakfast, tea and snacks aboard",
+          "Local river guide",
+          "Entry permits for the morning route",
+          "Life jackets and safety briefing",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Personal expenses",
+          "Tips"
+        ],
+        "itinerary": [
+          {
+            "title": "First light on the river",
+            "text": "Board before dawn, glide past misty banks and enjoy breakfast as the sun rises.",
+            "slots": [
+              "Pre-dawn boarding, warm tea and river departure.",
+              "Slow cruise through calm mangrove channels watching birds and sunrise reflections.",
+              "Breakfast on deck and return to the jetty by midday."
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Very gentle half-day cruise"
+          },
+          {
+            "label": "Wildlife",
+            "value": "Birds and deer sightings vary by tide"
+          }
+        ],
+        "bring": [
+          "Light shawl or jacket",
+          "Sunglasses",
+          "Camera or phone",
+          "Reusable water bottle",
+          "Sun hat"
+        ],
+        "chart": {
+          "label": "Calm morning light by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Day cruise (no overnight)",
+          "meals": "Breakfast aboard"
+        },
+        "galleryMeta": [
+          {
+            "alt": "Golden sunrise reflected across a quiet Sundarban river",
+            "caption": "First light across the river."
+          },
+          {
+            "alt": "A boat gliding through a mangrove-lined channel",
+            "caption": "Morning channel crossing."
+          },
+          {
+            "alt": "Mangrove foliage beside shaded tidal water",
+            "caption": "Shaded mangrove banks."
+          },
+          {
+            "alt": "Deer spotted near the forest edge",
+            "caption": "Morning wildlife near the bank."
+          },
+          {
+            "alt": "Rural riverside palms in soft light",
+            "caption": "Quiet riverside approach."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What time does the cruise start?",
+            "a": "Boarding typically starts before sunrise so the boat reaches the open channel in time for first light. Exact timing is confirmed when you book."
+          },
+          {
+            "q": "Is this trip suitable for families with young children?",
+            "a": "Yes. It is a short, gentle cruise with no overnight stay and minimal walking."
+          }
+        ],
+        "seo": {
+          "title": "Sunrise River Cruise: morning Sundarban boat tour | Sundarbans",
+          "description": "A calm morning on the Sundarban river with breakfast aboard, golden sunrise views and a local guide."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "সানরাইজ রিভার ক্রুজ",
+        "short": "নৌকায় নাস্তাসহ শান্ত নদীতে সোনালি সূর্যোদয়।",
+        "description": "নৌকায় সকালের নাশতা আর ম্যানগ্রোভের ওপর সোনালি আলোয় ধীরলয়ের এক সকাল।",
+        "homeDescription": "নৌকায় সকালের নাশতা আর ম্যানগ্রোভের ওপর সোনালি আলোয় ধীরলয়ের এক সকাল।",
+        "blurb": "সকালের নৌকা, চা আর নাস্তা অন্তর্ভুক্ত।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "সূর্যোদয় ক্রুজ",
+          "নৌকায় নাস্তা",
+          "শান্ত খাঁড়ি"
+        ],
+        "included": [
+          "ভোরবেলার নদী ক্রুজ",
+          "নৌকায় তাজা নাস্তা, চা ও হালকা খাবার",
+          "স্থানীয় নদী গাইড",
+          "সকালের রুটের প্রবেশ অনুমতি",
+          "লাইফ জ্যাকেট ও নিরাপত্তা ব্রিফিং",
+          "মিটিং পয়েন্ট থেকে যাতায়াত"
+        ],
+        "excluded": [
+          "মিটিং পয়েন্টে যাওয়ার খরচ",
+          "ব্যক্তিগত খরচ",
+          "বকশিশ"
+        ],
+        "itinerary": [
+          {
+            "title": "নদীতে প্রথম আলো",
+            "text": "ভোরের আগে নৌকায় উঠে কুয়াশাচ্ছন্ন তীর পেরিয়ে সূর্যোদয় আর নাস্তা উপভোগ করুন।",
+            "slots": [
+              "ভোরের আগে নৌকায় ওঠা, গরম চা ও যাত্রা শুরু।",
+              "পাখি ও সূর্যোদয়ের প্রতিবিম্ব দেখতে শান্ত ম্যানগ্রোভ খাঁড়িতে ধীর ভ্রমণ।",
+              "ডেকে নাস্তা এবং দুপুরের আগে জেটিতে ফেরা।"
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিটিং পয়েন্ট",
+            "value": "খুলনা (বুকিংয়ের পর সঠিক স্থান জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "খুবই আরামদায়ক অর্ধ-দিবস ক্রুজ"
+          },
+          {
+            "label": "বন্যপ্রাণী",
+            "value": "জোয়ার ও আবহাওয়াভেদে দেখা মেলে"
+          }
+        ],
+        "bring": [
+          "হালকা শাল বা জ্যাকেট",
+          "সানগ্লাস",
+          "ক্যামেরা বা ফোন",
+          "পানির বোতল",
+          "রোদটুপি"
+        ],
+        "chart": {
+          "label": "মাসভেদে শান্ত সকালের আলো",
+          "tip": "সেরা: ডিসে"
+        },
+        "compare": {
+          "stay": "দিনের ভ্রমণ (রাত্রিযাপন নেই)",
+          "meals": "নৌকায় নাস্তা"
+        },
+        "galleryMeta": [
+          {
+            "alt": "শান্ত সুন্দরবন নদীতে সোনালি সূর্যোদয়ের প্রতিবিম্ব",
+            "caption": "নদীজুড়ে প্রথম আলো।"
+          },
+          {
+            "alt": "ম্যানগ্রোভ ঘেরা খাঁড়িতে এগিয়ে চলা নৌকা",
+            "caption": "সকালের খাঁড়ি পারাপার।"
+          },
+          {
+            "alt": "ছায়াঘেরা পানির পাশে ঘন ম্যানগ্রোভ পাতা",
+            "caption": "ছায়াময় ম্যানগ্রোভ তীর।"
+          },
+          {
+            "alt": "বনের ধারে দেখা হরিণ",
+            "caption": "সকালের বন্যপ্রাণী।"
+          },
+          {
+            "alt": "নরম আলোয় নদীপাড়ের তালগাছ",
+            "caption": "শান্ত নদীপাড়ের দৃশ্য।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "ক্রুজ কখন শুরু হয়?",
+            "a": "সূর্যোদয়ের আগেই সাধারণত নৌকায় ওঠা হয়, যাতে প্রথম আলোর সময় খোলা চ্যানেলে পৌঁছানো যায়। বুকিংয়ের সময় সঠিক সময় জানানো হবে।"
+          },
+          {
+            "q": "ছোট শিশুদের নিয়ে কি এই ভ্রমণ করা যাবে?",
+            "a": "হ্যাঁ। এটি ছোট ও শান্ত ভ্রমণ, এতে রাত্রিযাপন বা বেশি হাঁটা নেই।"
+          }
+        ],
+        "seo": {
+          "title": "সূর্যোদয় নদী ক্রুজ: সকালের সুন্দরবন নৌভ্রমণ | সুন্দরবনস",
+          "description": "নৌকায় নাস্তা, সোনালি সূর্যোদয় ও স্থানীয় গাইডের সঙ্গে সুন্দরবনের শান্ত নদীতে সকালের ভ্রমণ।"
+        }
+      }
+    }
+  },
+  {
+    "id": "houseboat",
+    "slug": "houseboat",
+    "category": "river",
+    "homeCategory": "river",
+    "featured": true,
+    "featuredOrder": 3,
+    "coverImage": "/images/home/packages/houseboat.jpg",
+    "price": 14000,
+    "discount": 15,
+    "rating": 4.8,
+    "days": 2,
+    "nights": 1,
+    "group": 10,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "calm"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        48,
+        74,
+        90,
+        96,
+        84,
+        60,
+        40,
+        30,
+        24
+      ],
+      "startMonth": 10,
+      "tipIndex": 3
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/classic.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/houseboat.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      2
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Houseboat Weekend",
+        "short": "Sleep on the river and drift between channels.",
+        "description": "Sleep on the river, wake up to birdsong and drift between channels at your own pace, with every meal cooked on board.",
+        "homeDescription": "Sleep on the river, wake up to birdsong and drift between channels at your own pace.",
+        "blurb": "Private cabin and all meals on board.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "Private cabin",
+          "Meals on board",
+          "Birdsong mornings"
+        ],
+        "included": [
+          "Private cabin on board",
+          "Every meal cooked on board",
+          "Crew and local host",
+          "Channel cruising at your pace",
+          "Life jackets and safety briefing",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Soft drinks",
+          "Personal expenses"
+        ],
+        "itinerary": [
+          {
+            "title": "Settle onto the water",
+            "text": "Step onto your houseboat and let the river set the pace.",
+            "slots": [
+              "Meet the crew and board.",
+              "A slow drift between channels, with lunch on board.",
+              "Sunset on the deck and dinner cooked on board."
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Birdsong morning",
+            "text": "Wake up on the river and take your time over breakfast.",
+            "slots": [
+              "Wake to birdsong and have breakfast on deck.",
+              "One more channel crossing, then lunch.",
+              "Return journey and drop-off."
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Very relaxed"
+          },
+          {
+            "label": "Good for",
+            "value": "Couples, families and friends"
+          }
+        ],
+        "bring": [
+          "Light layers",
+          "A book or journal",
+          "Sunscreen",
+          "Camera",
+          "Any medication you need"
+        ],
+        "chart": {
+          "label": "Comfortable weather by month",
+          "tip": "Best: Jan"
+        },
+        "compare": {
+          "stay": "Private cabin",
+          "meals": "All meals"
+        },
+        "galleryMeta": [
+          {
+            "alt": "A boat moving through a mangrove-lined channel",
+            "caption": "A boat on a mangrove-lined channel."
+          },
+          {
+            "alt": "A river reflecting the sunset",
+            "caption": "Sunset reflected on the river."
+          },
+          {
+            "alt": "Dense mangrove foliage beside shaded water",
+            "caption": "Shaded mangrove foliage."
+          },
+          {
+            "alt": "A rural riverside landscape with palms",
+            "caption": "A riverside village landscape."
+          },
+          {
+            "alt": "Deer standing in a forest clearing",
+            "caption": "Wildlife near the forest."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is it a good trip for couples?",
+            "a": "Yes. The package includes a private cabin and a relaxed channel-cruising itinerary for couples, and also accommodates small families and friends."
+          },
+          {
+            "q": "What if the weather turns?",
+            "a": "Tides and weather can affect the route. If the trip cannot run safely, the package promise is to help guests move to another date."
+          }
+        ],
+        "seo": {
+          "title": "Houseboat Weekend: sleep on the Sundarban river | Sundarbans",
+          "description": "Sleep on the river, wake to birdsong and drift between channels at your own pace, with every meal cooked on board."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "হাউসবোট উইকেন্ড",
+        "short": "নদীর বুকে ঘুম, খালে খালে ভেসে চলা।",
+        "description": "নদীর বুকে ঘুমান, পাখির ডাকে ঘুম ভাঙুন আর নিজের ছন্দে এক খাল থেকে আরেক খালে ঘুরুন। প্রতিটি খাবার রান্না হয় নৌকায়।",
+        "homeDescription": "নদীর বুকে ঘুমান, পাখির ডাকে ঘুম ভাঙুন, আর নিজের ছন্দে এক খাল থেকে আরেক খালে ঘুরুন।",
+        "blurb": "ব্যক্তিগত কেবিন আর নৌকায় সব খাবার।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "ব্যক্তিগত কেবিন",
+          "নৌকায় খাবার",
+          "পাখির ডাকে ভোর"
+        ],
+        "included": [
+          "নৌকায় ব্যক্তিগত কেবিন",
+          "নৌকায় রান্না করা প্রতিটি খাবার",
+          "মাঝি-মাল্লা ও স্থানীয় আতিথেয়তাকারী",
+          "নিজের গতিতে খালে ভ্রমণ",
+          "লাইফ জ্যাকেট ও নিরাপত্তা নির্দেশনা",
+          "মিলনস্থল থেকে যাতায়াত"
+        ],
+        "excluded": [
+          "মিলনস্থল পর্যন্ত যাতায়াত",
+          "কোমল পানীয়",
+          "ব্যক্তিগত খরচ"
+        ],
+        "itinerary": [
+          {
+            "title": "পানির বুকে গুছিয়ে বসা",
+            "text": "হাউসবোটে উঠুন আর নদীকে গতি ঠিক করতে দিন।",
+            "slots": [
+              "মাঝি-মাল্লাদের সঙ্গে দেখা করে নৌকায় ওঠা।",
+              "খালে খালে ধীরে ভেসে চলা আর নৌকায় দুপুরের খাবার।",
+              "ডেকে সূর্যাস্ত আর নৌকায় রান্না করা রাতের খাবার।"
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "পাখির ডাকে ভোর",
+            "text": "নদীর বুকে ঘুম ভাঙুন আর সকালের নাশতায় সময় নিন।",
+            "slots": [
+              "পাখির ডাকে ঘুম ভাঙা আর ডেকে সকালের নাশতা।",
+              "আরও একটি খাল পার হয়ে দুপুরের খাবার।",
+              "ফিরতি যাত্রা আর নামিয়ে দেওয়া।"
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিলনস্থল",
+            "value": "খুলনা (বুক করার সময় সঠিক জায়গা জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "খুবই ধীরলয়ের"
+          },
+          {
+            "label": "যাদের জন্য ভালো",
+            "value": "দম্পতি, পরিবার ও বন্ধুরা"
+          }
+        ],
+        "bring": [
+          "হালকা কয়েকটি জামা",
+          "বই বা ডায়েরি",
+          "সানস্ক্রিন",
+          "ক্যামেরা",
+          "প্রয়োজনীয় ওষুধ"
+        ],
+        "chart": {
+          "label": "মাসভেদে আরামদায়ক আবহাওয়া",
+          "tip": "সেরা: জানুয়ারি"
+        },
+        "compare": {
+          "stay": "ব্যক্তিগত কেবিন",
+          "meals": "সব খাবার"
+        },
+        "galleryMeta": [
+          {
+            "alt": "ম্যানগ্রোভের মাঝে খাল দিয়ে চলা একটি নৌকা",
+            "caption": "ম্যানগ্রোভের মাঝে খালে একটি নৌকা।"
+          },
+          {
+            "alt": "সূর্যাস্তের আলোতে নদীর প্রতিফলন",
+            "caption": "নদীতে সূর্যাস্তের প্রতিফলন।"
+          },
+          {
+            "alt": "ছায়া জলের পাশে ঘন ম্যানগ্রোভের গাছপালা",
+            "caption": "ছায়া জলের পাশে ঘন গাছপালা।"
+          },
+          {
+            "alt": "তালগাছসহ নদীর পাশের গ্রামীণ দৃশ্য",
+            "caption": "নদীর পাশের গ্রামীণ দৃশ্য।"
+          },
+          {
+            "alt": "বনের ফাঁকা জায়গায় দাঁড়িয়ে থাকা হরিণ",
+            "caption": "বনের কাছাকাছি বন্যপ্রাণী।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "দম্পতিদের জন্য কি ভালো ভ্রমণ?",
+            "a": "হ্যাঁ। প্যাকেজে ব্যক্তিগত কেবিন ও শিথিল খালভ্রমণের পরিকল্পনা রয়েছে, যা দম্পতি, ছোট পরিবার ও বন্ধুদের জন্য উপযোগী।"
+          },
+          {
+            "q": "আবহাওয়া খারাপ হলে কী হবে?",
+            "a": "জোয়ার-ভাটা ও আবহাওয়া পথকে প্রভাবিত করতে পারে। নিরাপদে ভ্রমণ না হওয়া গেলে প্যাকেজের সুবিধা অনুযায়ী অন্য তারিখে যাওয়ার সহায়তা দেওয়া হবে।"
+          }
+        ],
+        "seo": {
+          "title": "হাউসবোট উইকেন্ড: সুন্দরবনের নদীর বুকে এক রাত | সুন্দরবনস",
+          "description": "নদীর বুকে ঘুমান, পাখির ডাকে ঘুম ভাঙুন আর নিজের ছন্দে খালে খালে ঘুরুন, নৌকায় রান্না করা প্রতিটি খাবারসহ।"
+        }
+      }
+    }
+  },
+  {
+    "id": "photo",
+    "slug": "photo",
+    "category": "wildlife",
+    "homeCategory": "wildlife",
+    "featured": false,
+    "featuredOrder": null,
+    "coverImage": "/images/home/packages/photo.jpg",
+    "price": 13500,
+    "discount": 0,
+    "rating": 5,
+    "days": 3,
+    "nights": 2,
+    "group": 6,
+    "difficultyLevel": 2,
+    "match": {
+      "vibes": [
+        "wildlife"
+      ],
+      "who": [
+        "couple",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        58,
+        84,
+        96,
+        92,
+        72,
+        46,
+        32,
+        26,
+        20
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/photo.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/houseboat.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      1,
+      4
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Wildlife Photography Tour",
+        "short": "Early starts, small boats and patient wildlife spotting.",
+        "description": "Small groups, early starts and experienced spotters, built for patient photographers.",
+        "homeDescription": "Small groups, early starts and experienced spotters, built for patient photographers.",
+        "blurb": "Six-guest cap with experienced spotters.",
+        "difficulty": {
+          "label": "Moderate"
+        },
+        "highlights": [
+          "Small group",
+          "Golden-hour runs",
+          "Wildlife spotters"
+        ],
+        "included": [
+          "Private boat cabin for two nights",
+          "All meals and early-morning tea aboard",
+          "Experienced wildlife spotter and local guide",
+          "Silent small-boat creek sessions",
+          "Forest permits and entry fees",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Camera and telephoto lens fees",
+          "Travel to the meeting point",
+          "Personal expenses"
+        ],
+        "itinerary": [
+          {
+            "title": "Light check and afternoon creek",
+            "text": "Set up gear on board and cruise out for soft late-afternoon light.",
+            "slots": [
+              "Meet your guide and spotter, board the boat and arrange camera space.",
+              "Afternoon cruise into wide channels for reflections and bird flight.",
+              "Dinner on board and next-day light plan."
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Patience in the tidal channels",
+            "text": "Two unhurried sessions timed around tides and golden hour.",
+            "slots": [
+              "Dawn small-boat drift watching deer, kingfishers and shorebirds.",
+              "Midday rest, image backup and watchtower stop.",
+              "Golden-hour creek wait and dinner on deck."
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Final dawn frame",
+            "text": "One last sunrise session before sailing back.",
+            "slots": [
+              "First-light session along misty banks.",
+              "Breakfast and a calm return cruise.",
+              "Lunch on board and drop-off."
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Early starts with unhurried waits"
+          },
+          {
+            "label": "Wildlife",
+            "value": "Sightings are never guaranteed"
+          }
+        ],
+        "bring": [
+          "Telephoto lens (200–400mm+)",
+          "Dry bag",
+          "Extra batteries and cards",
+          "Bean bag or monopod",
+          "Neutral clothing"
+        ],
+        "chart": {
+          "label": "Photography light & sightings by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat cabin",
+          "meals": "All meals"
+        },
+        "galleryMeta": [
+          {
+            "alt": "Deer standing quietly among forest trees",
+            "caption": "Early light among the trees."
+          },
+          {
+            "alt": "Dense mangrove foliage beside shaded water",
+            "caption": "Quiet tidal creek habitat."
+          },
+          {
+            "alt": "Riverside landscape framed by palms",
+            "caption": "Riverside dusk silhouette."
+          },
+          {
+            "alt": "Deer grazing in a sunlit clearing",
+            "caption": "Patient waiting pays off."
+          },
+          {
+            "alt": "Sunset reflected on calm mangrove water",
+            "caption": "Golden reflection on the river."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Are camera fees included in the package?",
+            "a": "No. Standard forest permits are included, while official camera fees are excluded and settled separately."
+          },
+          {
+            "q": "Can beginners join this tour?",
+            "a": "Yes. You only need patience and basic familiarity with your camera or phone."
+          }
+        ],
+        "seo": {
+          "title": "Wildlife Photography Tour: small-group Sundarban trip | Sundarbans",
+          "description": "A three-day small-group Sundarban photography tour with early starts, quiet creek boats and experienced wildlife spotters."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "ওয়াইল্ডলাইফ ফটোগ্রাফি ট্যুর",
+        "short": "ভোরের যাত্রা, ছোট নৌকা ও ধৈর্যশীল বন্যপ্রাণী পর্যবেক্ষণ।",
+        "description": "ধৈর্যশীল ফটোগ্রাফারদের জন্য ছোট দল, ভোরের যাত্রা আর অভিজ্ঞ স্পটার।",
+        "homeDescription": "ধৈর্যশীল ফটোগ্রাফারদের জন্য ছোট দল, ভোরের যাত্রা আর অভিজ্ঞ স্পটার।",
+        "blurb": "সর্বোচ্চ ৬ জন, অভিজ্ঞ স্পটারসহ।",
+        "difficulty": {
+          "label": "মাঝারি"
+        },
+        "highlights": [
+          "ছোট দল",
+          "গোল্ডেন আওয়ার সেশন",
+          "অভিজ্ঞ স্পটার"
+        ],
+        "included": [
+          "দুই রাতের জন্য বোট কেবিন",
+          "সব খাবার ও ভোরের চা",
+          "অভিজ্ঞ বন্যপ্রাণী স্পটার ও স্থানীয় গাইড",
+          "নীরব ছোট নৌকায় খাঁড়ি সেশন",
+          "বন অনুমতি ও প্রবেশ ফি",
+          "মিটিং পয়েন্ট থেকে যাতায়াত"
+        ],
+        "excluded": [
+          "ক্যামেরা ও লেন্স ফি",
+          "মিটিং পয়েন্টে যাওয়ার খরচ",
+          "ব্যক্তিগত খরচ"
+        ],
+        "itinerary": [
+          {
+            "title": "যন্ত্রপাতি প্রস্তুতি ও বিকেলের খাঁড়ি",
+            "text": "নৌকায় ক্যামেরা গুছিয়ে নরম বিকেলের আলোয় প্রথম যাত্রা শুরু।",
+            "slots": [
+              "গাইড ও স্পটারের সাথে পরিচয়, নৌকায় ওঠা এবং ক্যামেরার জায়গা ঠিক করা।",
+              "প্রতিবিম্ব ও পাখির ওড়ার দৃশ্য তুলতে খোলা চ্যানেলে বিকেলের ভ্রমণ।",
+              "নৌকায় রাতের খাবার ও পরের দিনের আলোর পরিকল্পনা।"
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "জোয়ারের খাঁড়িতে ধৈর্যের অপেক্ষা",
+            "text": "জোয়ার ও গোল্ডেন আওয়ার ধরে দুটি শান্ত ফটোগ্রাফি সেশন।",
+            "slots": [
+              "হরিণ, মাছরাঙা ও তীরবর্তী পাখি খুঁজতে ভোরে ছোট নৌকায় ভেসে চলা।",
+              "দুপুরে বিশ্রাম, ছবি ব্যাকআপ ও ওয়াচটাওয়ার বিরতি।",
+              "গোল্ডেন আওয়ারে খাঁড়িতে অপেক্ষা ও ডেকে রাতের খাবার।"
+            ],
+            "meals": [
+              "b",
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "শেষ ভোরের ফ্রেম",
+            "text": "ফেরার আগে আরও একটি সূর্যোদয়ের সেশন।",
+            "slots": [
+              "কুয়াশাচ্ছন্ন তীর ধরে প্রথম আলোর সেশন।",
+              "নাস্তা ও শান্ত ফিরতি ক্রুজ।",
+              "নৌকায় দুপুরের খাবার ও ড্রপ-অফ।"
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিটিং পয়েন্ট",
+            "value": "খুলনা (বুকিংয়ের পর সঠিক স্থান জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "ভোরে শুরু ও ধীর অপেক্ষা"
+          },
+          {
+            "label": "বন্যপ্রাণী",
+            "value": "দেখা পাওয়ার নিশ্চয়তা কখনো দেওয়া হয় না"
+          }
+        ],
+        "bring": [
+          "টেলিফটো লেন্স (২০০–৪০০মিমি+)",
+          "ড্রাই ব্যাগ",
+          "অতিরিক্ত ব্যাটারি ও মেমোরি কার্ড",
+          "বিন ব্যাগ বা মনোপড",
+          "হালকা রঙের পোশাক"
+        ],
+        "chart": {
+          "label": "মাসভেদে আলো ও বন্যপ্রাণী দেখার সুযোগ",
+          "tip": "সেরা: ডিসে"
+        },
+        "compare": {
+          "stay": "বোট কেবিন",
+          "meals": "সব খাবার"
+        },
+        "galleryMeta": [
+          {
+            "alt": "বনের গাছের ফাঁকে শান্তভাবে দাঁড়িয়ে থাকা হরিণ",
+            "caption": "ভোরের আলোয় বনের হরিণ।"
+          },
+          {
+            "alt": "ছায়াঘেরা পানির পাশে ঘন ম্যানগ্রোভ পাতা",
+            "caption": "শান্ত জোয়ারের খাঁড়ি।"
+          },
+          {
+            "alt": "তালগাছে ঘেরা নদীপাড়ের দৃশ্য",
+            "caption": "সন্ধ্যার নদীপাড়।"
+          },
+          {
+            "alt": "রোদপড়া ফাঁকা জায়গায় হরিণ",
+            "caption": "ধৈর্যের অপেক্ষার ফল।"
+          },
+          {
+            "alt": "শান্ত পানিতে সূর্যাস্তের প্রতিবিম্ব",
+            "caption": "নদীতে সোনালি প্রতিবিম্ব।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "ক্যামেরা ফি কি প্যাকেজে অন্তর্ভুক্ত?",
+            "a": "না। সাধারণ বন অনুমতি অন্তর্ভুক্ত থাকে, তবে সরকারি ক্যামেরা ফি আলাদাভাবে পরিশোধ করতে হয়।"
+          },
+          {
+            "q": "নতুন ফটোগ্রাফাররা কি যোগ দিতে পারবেন?",
+            "a": "হ্যাঁ। আপনার ক্যামেরা বা ফোনের সাধারণ ব্যবহার জানলেই এবং ধৈর্য থাকলেই হবে।"
+          }
+        ],
+        "seo": {
+          "title": "বন্যপ্রাণী ফটোগ্রাফি ট্যুর: ছোট দলের সুন্দরবন ভ্রমণ | সুন্দরবনস",
+          "description": "ভোরের যাত্রা, শান্ত ছোট নৌকা এবং অভিজ্ঞ স্পটারের সঙ্গে তিন দিনের সুন্দরবন বন্যপ্রাণী ফটোগ্রাফি ট্যুর।"
+        }
+      }
+    }
+  },
+  {
+    "id": "birds",
+    "slug": "birds",
+    "category": "wildlife",
+    "homeCategory": "wildlife",
+    "featured": false,
+    "featuredOrder": null,
+    "coverImage": "/images/home/packages/birds.jpg",
+    "price": 8500,
+    "discount": 10,
+    "rating": 4.9,
+    "days": 2,
+    "nights": 1,
+    "group": 10,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "wildlife",
+        "calm"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        64,
+        88,
+        96,
+        90,
+        68,
+        42,
+        30,
+        24,
+        22
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": true,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/classic.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/houseboat.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/photo.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      2
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Birdwatch Retreat",
+        "short": "Two quiet days watching kingfishers, eagles and winter migrants.",
+        "description": "Two days tracking kingfishers, eagles and migratory birds along tidal creeks.",
+        "homeDescription": "Two days tracking kingfishers, eagles and migratory birds along tidal creeks.",
+        "blurb": "Guided creek birding with all meals.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "Tidal birding",
+          "Local bird guide",
+          "All meals"
+        ],
+        "included": [
+          "One-night boat cabin stay",
+          "All meals and morning tea aboard",
+          "Local guide experienced in bird calls",
+          "Slow creek drifts for birdwatching",
+          "Forest permits and entry fees",
+          "Transfers from the meeting point"
+        ],
+        "excluded": [
+          "Travel to the meeting point",
+          "Personal binoculars",
+          "Tips"
+        ],
+        "itinerary": [
+          {
+            "title": "Creek banks and calls",
+            "text": "Ease into the tidal creeks watching perches and mudflats.",
+            "slots": [
+              "Board the boat and drift along outer river bends.",
+              "Afternoon creek session looking for kingfishers and herons.",
+              "Logbook tea, dinner aboard and a calm night."
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "Dawn chorus",
+            "text": "Wake early for the busiest bird hour along the mangroves.",
+            "slots": [
+              "First-light creek watch listening for forest calls.",
+              "Breakfast on deck and a slow cruise past mudflats.",
+              "Return journey and midday drop-off."
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Khulna (exact spot sent when you book)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Slow and quiet"
+          },
+          {
+            "label": "Season",
+            "value": "Winter months host migratory species"
+          }
+        ],
+        "bring": [
+          "Binoculars",
+          "Bird field guide or app",
+          "Neutral-colour clothes",
+          "Sun hat",
+          "Insect repellent"
+        ],
+        "chart": {
+          "label": "Migratory bird activity by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Boat cabin",
+          "meals": "All meals"
+        },
+        "galleryMeta": [
+          {
+            "alt": "Dense mangrove foliage beside shaded tidal water",
+            "caption": "Quiet birdwatching creek."
+          },
+          {
+            "alt": "A wooden boat cruising past mangrove banks",
+            "caption": "Slow drift along the channel."
+          },
+          {
+            "alt": "Sunset colours across calm river water",
+            "caption": "Dusk over the estuary."
+          },
+          {
+            "alt": "Forest edge clearing near the water",
+            "caption": "Morning edge habitat."
+          },
+          {
+            "alt": "Wildlife in dappled forest light",
+            "caption": "Calm woodland light."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do I need expensive binoculars?",
+            "a": "Any compact pair helps you spot birds clearly. Let us know when booking if you need advice on what to bring."
+          },
+          {
+            "q": "When is bird activity highest?",
+            "a": "Cooler months usually bring migratory birds alongside resident kingfishers and raptors."
+          }
+        ],
+        "seo": {
+          "title": "Birdwatch Retreat: 2-day Sundarban birding tour | Sundarbans",
+          "description": "Two quiet days tracking kingfishers, eagles and migratory birds along Sundarban tidal creeks with a local guide."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "বার্ডওয়াচ রিট্রিট",
+        "short": "মাছরাঙা, ঈগল ও অতিথি পাখির খোঁজে দুই দিনের শান্ত ভ্রমণ।",
+        "description": "জোয়ারের খাল ধরে মাছরাঙা, ঈগল আর পরিযায়ী পাখির খোঁজে দুই দিন।",
+        "homeDescription": "জোয়ারের খাল ধরে মাছরাঙা, ঈগল আর পরিযায়ী পাখির খোঁজে দুই দিন।",
+        "blurb": "গাইডসহ খাঁড়িতে পাখি দেখা ও সব খাবার।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "জোয়ারের পাখি পর্যবেক্ষণ",
+          "স্থানীয় গাইড",
+          "সব খাবার"
+        ],
+        "included": [
+          "এক রাতের জন্য বোট কেবিন",
+          "সব খাবার ও সকালের চা",
+          "পাখির ডাক চেনা স্থানীয় গাইড",
+          "পাখি দেখার জন্য ধীর খাঁড়ি ভ্রমণ",
+          "বন অনুমতি ও প্রবেশ ফি",
+          "মিটিং পয়েন্ট থেকে যাতায়াত"
+        ],
+        "excluded": [
+          "মিটিং পয়েন্টে যাওয়ার খরচ",
+          "ব্যক্তিগত বাইনোকুলার",
+          "বকশিশ"
+        ],
+        "itinerary": [
+          {
+            "title": "খাঁড়ির তীর ও পাখির ডাক",
+            "text": "নদীর বাঁক আর কাদাচর পেরিয়ে শান্তভাবে পাখি পর্যবেক্ষণ।",
+            "slots": [
+              "নৌকায় উঠে বাইরের নদীবাঁক ধরে যাত্রা।",
+              "মাছরাঙা ও বকের খোঁজে বিকেলে খাঁড়িতে ভ্রমণ।",
+              "বিকেলের চা, নৌকায় রাতের খাবার ও শান্ত রাত্রিযাপন।"
+            ],
+            "meals": [
+              "l",
+              "d"
+            ]
+          },
+          {
+            "title": "ভোরের পাখির কলরব",
+            "text": "সবচেয়ে মুখর সকালের সময়টুকু ম্যানগ্রোভের পাশে কাটানো।",
+            "slots": [
+              "ভোরের আলোয় পাখির ডাক শুনে খাঁড়িতে পর্যবেক্ষণ।",
+              "ডেকে নাস্তা ও কাদাচরের পাশ দিয়ে ধীর ভ্রমণ।",
+              "ফিরতি যাত্রা ও দুপুরে ড্রপ-অফ।"
+            ],
+            "meals": [
+              "b",
+              "l"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিটিং পয়েন্ট",
+            "value": "খুলনা (বুকিংয়ের পর সঠিক স্থান জানানো হবে)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "ধীর ও শান্ত"
+          },
+          {
+            "label": "মৌসুম",
+            "value": "শীতকালে অতিথি পাখির দেখা বেশি মেলে"
+          }
+        ],
+        "bring": [
+          "বাইনোকুলার",
+          "পাখির ফিল্ড গাইড বা অ্যাপ",
+          "হালকা রঙের পোশাক",
+          "রোদটুপি",
+          "পোকামাকড় তাড়ানোর ক্রিম"
+        ],
+        "chart": {
+          "label": "মাসভেদে অতিথি পাখির উপস্থিতি",
+          "tip": "সেরা: ডিসে"
+        },
+        "compare": {
+          "stay": "বোট কেবিন",
+          "meals": "সব খাবার"
+        },
+        "galleryMeta": [
+          {
+            "alt": "ছায়াঘেরা জোয়ারের পানির পাশে ঘন ম্যানগ্রোভ",
+            "caption": "শান্ত পাখি দেখার খাঁড়ি।"
+          },
+          {
+            "alt": "ম্যানগ্রোভ তীর ঘেঁষে চলা নৌকা",
+            "caption": "চ্যানেলে ধীর ভেসে চলা।"
+          },
+          {
+            "alt": "শান্ত নদীতে সূর্যাস্তের রঙ",
+            "caption": "মোহনায় গোধূলি।"
+          },
+          {
+            "alt": "পানির কাছাকাছি বনের প্রান্ত",
+            "caption": "সকালের বন্য পরিবেশ।"
+          },
+          {
+            "alt": "বনের নরম আলোয় প্রকৃতি",
+            "caption": "শান্ত বনাঞ্চলের আলো।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "দামি বাইনোকুলার কি জরুরি?",
+            "a": "না, যেকোনো সাধারণ বাইনোকুলার হলেই পাখি স্পষ্ট দেখা যায়। কী আনবেন তা জানতে বুকিংয়ের সময় জিজ্ঞেস করতে পারেন।"
+          },
+          {
+            "q": "কখন পাখি সবচেয়ে বেশি দেখা যায়?",
+            "a": "শীতের মাসগুলোতে স্থানীয় মাছরাঙা ও শিকারি পাখির পাশাপাশি অতিথি পাখির উপস্থিতি বেশি থাকে।"
+          }
+        ],
+        "seo": {
+          "title": "পাখি দেখা রিট্রিট: ২ দিনের সুন্দরবন বার্ডিং ট্যুর | সুন্দরবনস",
+          "description": "স্থানীয় গাইডের সঙ্গে দুই দিন ধরে জোয়ারের খাঁড়িতে মাছরাঙা, ঈগল ও অতিথি পাখি দেখার শান্ত ভ্রমণ।"
+        }
+      }
+    }
+  },
+  {
+    "id": "coxs",
+    "slug": "coxs",
+    "category": "beach",
+    "homeCategory": "beach",
+    "featured": false,
+    "featuredOrder": null,
+    "coverImage": "/images/home/packages/coxs.jpg",
+    "price": 12000,
+    "discount": 0,
+    "rating": 4.8,
+    "days": 3,
+    "nights": 2,
+    "group": 14,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "calm"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        54,
+        80,
+        94,
+        92,
+        78,
+        52,
+        36,
+        28,
+        24
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": true,
+      "permits": false,
+      "transfers": true,
+      "flights": false,
+      "visa": false
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/coxs.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/bangkok.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      0,
+      1,
+      2
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Cox's Bazar Escape",
+        "short": "Easy beach days, fresh seafood and transfers included.",
+        "description": "A long beach, fresh seafood and easy days by the sea, with transfers included.",
+        "homeDescription": "A long beach, fresh seafood and easy days by the sea, with transfers included.",
+        "blurb": "Beachfront stay, breakfast and transfers.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "Beachfront hotel",
+          "Local transfers",
+          "Sunset drive"
+        ],
+        "included": [
+          "Two nights in a comfortable beach hotel",
+          "Daily breakfast",
+          "Return local transfers from arrival point",
+          "Marine Drive scenic outing",
+          "Local trip host on call"
+        ],
+        "excluded": [
+          "Lunch and dinner",
+          "Personal expenses",
+          "Optional water activities"
+        ],
+        "itinerary": [
+          {
+            "title": "Arrive by the sea",
+            "text": "Check in, shake off the journey and catch sunset on the sand.",
+            "slots": [
+              "Transfer to your hotel and check in.",
+              "Free afternoon by the beach.",
+              "Evening sunset walk and seafood at your pace."
+            ],
+            "meals": []
+          },
+          {
+            "title": "Marine Drive and quiet coves",
+            "text": "A relaxed coastal drive with hillside views and breezy stops.",
+            "slots": [
+              "Breakfast and departure along Marine Drive.",
+              "Scenic beach and hill stops for photos and lunch.",
+              "Return to the hotel for a slow evening."
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "Morning tide and return",
+            "text": "One last dip or coffee by the waves before heading home.",
+            "slots": [
+              "Morning walk and breakfast.",
+              "Check-out and free time for local crafts.",
+              "Transfer for your onward journey."
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Meeting point",
+            "value": "Cox's Bazar arrival point (details on booking)"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Relaxed coastal break"
+          },
+          {
+            "label": "Good for",
+            "value": "Families, couples and groups"
+          }
+        ],
+        "bring": [
+          "Light cotton clothes",
+          "Sunscreen",
+          "Sunglasses and hat",
+          "Flip-flops",
+          "Swimwear if needed"
+        ],
+        "chart": {
+          "label": "Coastal weather comfort by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "Beach hotel",
+          "meals": "Breakfast"
+        },
+        "galleryMeta": [
+          {
+            "alt": "Pink lotus flowers rising above calm water",
+            "caption": "Quiet coastal morning mood."
+          },
+          {
+            "alt": "Golden sunset reflected across wide water",
+            "caption": "Evening tide reflections."
+          },
+          {
+            "alt": "Wide clear sky over open water",
+            "caption": "Clear winter coastal skies."
+          },
+          {
+            "alt": "Palms beside a tranquil landscape",
+            "caption": "Palm-lined coastal edge."
+          },
+          {
+            "alt": "Lush shaded greenery beside water",
+            "caption": "Green hillside backdrop."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Are transport tickets to Cox's Bazar included?",
+            "a": "Local arrival-point transfers are included. Intercity bus or flight tickets can be arranged separately on request."
+          },
+          {
+            "q": "Is this package family friendly?",
+            "a": "Yes. The schedule stays flexible with plenty of free beach time for children and older guests."
+          }
+        ],
+        "seo": {
+          "title": "Cox's Bazar Escape: 3-day beach break | Sundarbans",
+          "description": "A relaxed three-day Cox's Bazar getaway with beach hotel stay, daily breakfast, Marine Drive outing and local transfers."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "কক্সবাজার এসকেপ",
+        "short": "সহজ সমুদ্রসৈকতের দিন, তাজা সি-ফুড আর যাতায়াত অন্তর্ভুক্ত।",
+        "description": "দীর্ঘ সৈকত, তাজা সামুদ্রিক খাবার আর যাতায়াতসহ সমুদ্রের ধারে আরামের দিন।",
+        "homeDescription": "দীর্ঘ সৈকত, তাজা সামুদ্রিক খাবার আর যাতায়াতসহ সমুদ্রের ধারে আরামের দিন।",
+        "blurb": "সৈকতের হোটেল, নাস্তা ও ট্রান্সফার।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "সৈকতের হোটেল",
+          "স্থানীয় ট্রান্সফার",
+          "মেরিন ড্রাইভ"
+        ],
+        "included": [
+          "আরামদায়ক সৈকত হোটেলে দুই রাত",
+          "প্রতিদিনের নাস্তা",
+          "পৌঁছানোর স্থান থেকে হোটেল ট্রান্সফার",
+          "মেরিন ড্রাইভে মনোরম ভ্রমণ",
+          "স্থানীয় ট্রিপ হোস্টের সহায়তা"
+        ],
+        "excluded": [
+          "দুপুর ও রাতের খাবার",
+          "ব্যক্তিগত খরচ",
+          "ঐচ্ছিক ওয়াটার অ্যাক্টিভিটি"
+        ],
+        "itinerary": [
+          {
+            "title": "সমুদ্রের পাড়ে পৌঁছানো",
+            "text": "চেক-ইন করে ভ্রমণের ক্লান্তি ঝেড়ে ফেলুন এবং সৈকতে সূর্যাস্ত দেখুন।",
+            "slots": [
+              "হোটেলে ট্রান্সফার ও চেক-ইন।",
+              "সৈকতের পাশে নিজের মতো বিকেল কাটানো।",
+              "সন্ধ্যায় সূর্যাস্তের হাঁটা ও সি-ফুডের স্বাদ।"
+            ],
+            "meals": []
+          },
+          {
+            "title": "মেরিন ড্রাইভ ও শান্ত সৈকত",
+            "text": "পাহাড় আর সমুদ্রের মাঝ দিয়ে আরামদায়ক উপকূলীয় যাত্রা।",
+            "slots": [
+              "নাস্তা শেষে মেরিন ড্রাইভ ধরে যাত্রা।",
+              "ছবি ও দুপুরের খাবারের জন্য সুন্দর সৈকত ও পাহাড়ি বিরতি।",
+              "সন্ধ্যায় হোটেলে ফিরে বিশ্রাম।"
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "সকালের ঢেউ ও ফেরা",
+            "text": "ফেরার আগে ঢেউয়ের পাশে শেষ এক সকাল।",
+            "slots": [
+              "সকালে সৈকতে হাঁটা ও নাস্তা।",
+              "চেক-আউট ও স্থানীয় কেনাকাটার জন্য সময়।",
+              "ফেরার যাত্রার জন্য ট্রান্সফার।"
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "মিটিং পয়েন্ট",
+            "value": "কক্সবাজার পৌঁছানোর স্থান (বুকিংয়ের পর বিস্তারিত)"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "আরামদায়ক সমুদ্র বিরতি"
+          },
+          {
+            "label": "উপযোগী",
+            "value": "পরিবার, দম্পতি ও বন্ধুদের দল"
+          }
+        ],
+        "bring": [
+          "হালকা সুতির পোশাক",
+          "সানস্ক্রিন",
+          "সানগ্লাস ও টুপি",
+          "স্যান্ডেল",
+          "প্রয়োজনীয় পোশাক"
+        ],
+        "chart": {
+          "label": "মাসভেদে উপকূলীয় আরামদায়ক আবহাওয়া",
+          "tip": "সেরা: ডিসে"
+        },
+        "compare": {
+          "stay": "সৈকতের হোটেল",
+          "meals": "নাস্তা"
+        },
+        "galleryMeta": [
+          {
+            "alt": "শান্ত পানির ওপর গোলাপি শাপলা ফুল",
+            "caption": "শান্ত সকালের আবহ।"
+          },
+          {
+            "alt": "বিস্তৃত পানিতে সোনালি সূর্যাস্তের প্রতিবিম্ব",
+            "caption": "সন্ধ্যার ঢেউয়ে প্রতিবিম্ব।"
+          },
+          {
+            "alt": "খোলা পানির ওপর পরিষ্কার আকাশ",
+            "caption": "শীতের পরিষ্কার উপকূলীয় আকাশ।"
+          },
+          {
+            "alt": "শান্ত প্রকৃতির পাশে তালগাছ",
+            "caption": "উপকূলীয় তালগাছের সারি।"
+          },
+          {
+            "alt": "পানির পাশে ঘন সবুজ প্রকৃতি",
+            "caption": "সবুজ পাহাড়ের পটভূমি।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "কক্সবাজারে আসার টিকিট কি অন্তর্ভুক্ত?",
+            "a": "পৌঁছানোর স্থান থেকে স্থানীয় ট্রান্সফার অন্তর্ভুক্ত। চাইলে বাস বা বিমানের টিকিট আলাদাভাবে ব্যবস্থা করা যায়।"
+          },
+          {
+            "q": "এটি কি পরিবারের জন্য উপযোগী?",
+            "a": "হ্যাঁ। শিশু ও প্রবীণদের জন্য যথেষ্ট অবসর সময় রেখে নমনীয়ভাবে সময়সূচি সাজানো হয়।"
+          }
+        ],
+        "seo": {
+          "title": "কক্সবাজার এস্কেপ: ৩ দিনের সমুদ্র ভ্রমণ | সুন্দরবনস",
+          "description": "সৈকতের হোটেল, প্রতিদিনের নাস্তা, মেরিন ড্রাইভ ও ট্রান্সফারসহ তিন দিনের আরামদায়ক কক্সবাজার ভ্রমণ।"
+        }
+      }
+    }
+  },
+  {
+    "id": "bangkok",
+    "slug": "bangkok",
+    "category": "abroad",
+    "homeCategory": "international",
+    "featured": true,
+    "featuredOrder": 4,
+    "coverImage": "/images/home/packages/bangkok.jpg",
+    "price": 45000,
+    "discount": 0,
+    "rating": 5,
+    "days": 5,
+    "nights": 4,
+    "group": 15,
+    "difficultyLevel": 1,
+    "match": {
+      "vibes": [
+        "abroad"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ]
+    },
+    "chart": {
+      "values": [
+        40,
+        70,
+        92,
+        88,
+        76,
+        58,
+        42,
+        34,
+        30
+      ],
+      "startMonth": 10,
+      "tipIndex": 2
+    },
+    "compare": {
+      "guide": false,
+      "permits": false,
+      "transfers": true,
+      "flights": true,
+      "visa": true
+    },
+    "gallery": [
+      {
+        "src": "/images/home/packages/bangkok.jpg",
+        "ratio": "landscape"
+      },
+      {
+        "src": "/images/home/packages/coxs.jpg",
+        "ratio": "portrait"
+      },
+      {
+        "src": "/images/home/packages/sunrise.jpg",
+        "ratio": "wide"
+      },
+      {
+        "src": "/images/home/packages/trail.jpg",
+        "ratio": "square"
+      },
+      {
+        "src": "/images/home/packages/birds.jpg",
+        "ratio": "portrait"
+      }
+    ],
+    "dayImages": [
+      1,
+      3,
+      2,
+      4,
+      0
+    ],
+    "translations": {
+      "en": {
+        "badge": null,
+        "name": "Bangkok City Break",
+        "short": "Flights, stay and visa support in one package.",
+        "description": "Flights, a central hotel and visa support in one package for a short city holiday abroad.",
+        "homeDescription": "Flights, stay and visa support in one package for a short city holiday abroad.",
+        "blurb": "Flights, hotel and visa support included.",
+        "difficulty": {
+          "label": "Easy"
+        },
+        "highlights": [
+          "Flights",
+          "City hotel",
+          "Visa support"
+        ],
+        "included": [
+          "Return flights",
+          "Central city hotel for four nights",
+          "Daily breakfast",
+          "Airport transfers",
+          "Visa support and document check",
+          "Phone support during your trip"
+        ],
+        "excluded": [
+          "Visa fee",
+          "Lunch and dinner",
+          "Travel insurance"
+        ],
+        "itinerary": [
+          {
+            "title": "Fly and settle in",
+            "text": "Fly to Bangkok, check in and ease into the city.",
+            "slots": [
+              "Check-in at the airport and your flight.",
+              "Hotel check-in and a gentle walk nearby.",
+              "Dinner at your own pace."
+            ],
+            "meals": []
+          },
+          {
+            "title": "Temples and river",
+            "text": "Explore old Bangkok and the river that runs through it.",
+            "slots": [
+              "Temple visits in the cooler morning hours.",
+              "A boat ride along the river.",
+              "An evening at a night market."
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "Markets and food",
+            "text": "A day for street food, markets and wandering.",
+            "slots": [
+              "A market morning and street food.",
+              "Free time for shopping.",
+              "An evening at leisure."
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "Your own day",
+            "text": "A free day to follow your own list.",
+            "slots": [
+              "Sleep in or start early, it is up to you.",
+              "Visit what you have been saving for last.",
+              "A last evening in the city."
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "Fly home",
+            "text": "One last breakfast before the flight back.",
+            "slots": [
+              "Breakfast and hotel check-out.",
+              "Transfer to the airport.",
+              "Flight home."
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "Departs from",
+            "value": "Dhaka"
+          },
+          {
+            "label": "Languages",
+            "value": "Bangla, English"
+          },
+          {
+            "label": "Pace",
+            "value": "Easy city days"
+          },
+          {
+            "label": "Documents",
+            "value": "Passport and visa (we help)"
+          }
+        ],
+        "bring": [
+          "Valid passport",
+          "Light clothing",
+          "Comfortable shoes",
+          "Travel adapter",
+          "Some cash"
+        ],
+        "chart": {
+          "label": "Weather comfort by month",
+          "tip": "Best: Dec"
+        },
+        "compare": {
+          "stay": "City hotel",
+          "meals": "Breakfast"
+        },
+        "galleryMeta": [
+          {
+            "alt": "A broad lake beneath a clear sky",
+            "caption": "A quiet lakeside view."
+          },
+          {
+            "alt": "Pink lotus flowers above water",
+            "caption": "Pink lotus flowers."
+          },
+          {
+            "alt": "A river reflecting the sunset",
+            "caption": "Sunset reflected on the river."
+          },
+          {
+            "alt": "A rural riverside landscape with palms",
+            "caption": "A riverside landscape."
+          },
+          {
+            "alt": "Dense mangrove foliage beside shaded water",
+            "caption": "Shaded green foliage."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is the visa fee included?",
+            "a": "No. The package includes visa support and document checks, while the visa fee is excluded and is paid separately."
+          },
+          {
+            "q": "Can I extend my stay?",
+            "a": "Extensions may be possible. Guests should provide their preferred dates so flights and the hotel can be checked."
+          }
+        ],
+        "seo": {
+          "title": "Bangkok City Break: flights, hotel and visa help | Sundarbans",
+          "description": "A five-day Bangkok holiday with return flights, a central hotel and visa support in one package."
+        }
+      },
+      "bn": {
+        "badge": null,
+        "name": "ব্যাংকক সিটি ব্রেক",
+        "short": "ফ্লাইট, থাকা আর ভিসা সহায়তা এক প্যাকেজে।",
+        "description": "বিদেশে ছোট শহুরে ছুটির জন্য ফ্লাইট, শহরের কেন্দ্রে হোটেল আর ভিসা সহায়তা এক প্যাকেজে।",
+        "homeDescription": "বিদেশে ছোট শহুরে ছুটির জন্য ফ্লাইট, থাকা আর ভিসা সহায়তা এক প্যাকেজে।",
+        "blurb": "ফ্লাইট, হোটেল ও ভিসা সহায়তা অন্তর্ভুক্ত।",
+        "difficulty": {
+          "label": "সহজ"
+        },
+        "highlights": [
+          "ফ্লাইট",
+          "শহরের হোটেল",
+          "ভিসা সহায়তা"
+        ],
+        "included": [
+          "যাওয়া-আসার ফ্লাইট",
+          "শহরের কেন্দ্রে চার রাতের হোটেল",
+          "প্রতিদিন সকালের নাশতা",
+          "বিমানবন্দর থেকে যাতায়াত",
+          "ভিসা সহায়তা ও কাগজপত্র যাচাই",
+          "ভ্রমণের সময় ফোনে সহায়তা"
+        ],
+        "excluded": [
+          "ভিসা ফি",
+          "দুপুর ও রাতের খাবার",
+          "ভ্রমণ বিমা"
+        ],
+        "itinerary": [
+          {
+            "title": "উড়াল আর গুছিয়ে বসা",
+            "text": "ব্যাংককে উড়ে যান, হোটেলে উঠুন আর ধীরে শহরের সঙ্গে মিশুন।",
+            "slots": [
+              "বিমানবন্দরে চেক-ইন আর আপনার ফ্লাইট।",
+              "হোটেলে চেক-ইন আর আশপাশে হালকা হাঁটা।",
+              "নিজের গতিতে রাতের খাবার।"
+            ],
+            "meals": []
+          },
+          {
+            "title": "মন্দির আর নদী",
+            "text": "পুরোনো ব্যাংকক আর তার বুক চিরে বয়ে যাওয়া নদী ঘুরে দেখুন।",
+            "slots": [
+              "সকালের ঠান্ডা সময়ে মন্দির ঘোরা।",
+              "নদী ধরে নৌকাভ্রমণ।",
+              "রাতের বাজারে একটি সন্ধ্যা।"
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "বাজার আর খাবার",
+            "text": "রাস্তার খাবার, বাজার আর ঘুরে বেড়ানোর একটি দিন।",
+            "slots": [
+              "বাজারে সকাল আর রাস্তার খাবার।",
+              "কেনাকাটার জন্য ফাঁকা সময়।",
+              "আরামে কাটানো একটি সন্ধ্যা।"
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "আপনার নিজের দিন",
+            "text": "নিজের তালিকা ধরে ঘোরার একটি ফাঁকা দিন।",
+            "slots": [
+              "দেরিতে ঘুম থেকে উঠুন বা ভোরেই বেরোন, আপনার ইচ্ছা।",
+              "যা সবার শেষে রেখেছিলেন, সেখানে যান।",
+              "শহরে শেষ সন্ধ্যা।"
+            ],
+            "meals": [
+              "b"
+            ]
+          },
+          {
+            "title": "দেশে ফেরা",
+            "text": "ফেরার আগে শেষবারের মতো সকালের নাশতা।",
+            "slots": [
+              "নাশতা আর হোটেল থেকে চেক-আউট।",
+              "বিমানবন্দরে যাতায়াত।",
+              "দেশের ফ্লাইট।"
+            ],
+            "meals": [
+              "b"
+            ]
+          }
+        ],
+        "good": [
+          {
+            "label": "যাত্রা শুরু",
+            "value": "ঢাকা"
+          },
+          {
+            "label": "ভাষা",
+            "value": "বাংলা, ইংরেজি"
+          },
+          {
+            "label": "গতি",
+            "value": "সহজ শহুরে দিন"
+          },
+          {
+            "label": "কাগজপত্র",
+            "value": "পাসপোর্ট ও ভিসা (আমরা সহায়তা করি)"
+          }
+        ],
+        "bring": [
+          "বৈধ পাসপোর্ট",
+          "হালকা পোশাক",
+          "আরামদায়ক জুতা",
+          "ট্রাভেল অ্যাডাপ্টার",
+          "কিছু নগদ টাকা"
+        ],
+        "chart": {
+          "label": "মাসভেদে আবহাওয়ার আরাম",
+          "tip": "সেরা: ডিসেম্বর"
+        },
+        "compare": {
+          "stay": "শহরের হোটেল",
+          "meals": "সকালের নাশতা"
+        },
+        "galleryMeta": [
+          {
+            "alt": "খোলা আকাশের নিচে প্রশস্ত একটি হ্রদ",
+            "caption": "নিরিবিলি হ্রদপাড়ের দৃশ্য।"
+          },
+          {
+            "alt": "পানির ওপরে গোলাপি পদ্মফুল",
+            "caption": "পানির ওপরে গোলাপি পদ্ম।"
+          },
+          {
+            "alt": "সূর্যাস্তের আলোতে নদীর প্রতিফলন",
+            "caption": "নদীতে সূর্যাস্তের প্রতিফলন।"
+          },
+          {
+            "alt": "তালগাছসহ নদীর পাশের গ্রামীণ দৃশ্য",
+            "caption": "নদীর পাশের গ্রামীণ দৃশ্য।"
+          },
+          {
+            "alt": "ছায়া জলের পাশে ঘন ম্যানগ্রোভের গাছপালা",
+            "caption": "ছায়া প্রাকৃতিক সবুজ গাছপালা।"
+          }
+        ],
+        "faq": [
+          {
+            "q": "ভিসা ফি কি অন্তর্ভুক্ত?",
+            "a": "না। প্যাকেজে ভিসা সহায়তা ও কাগজপত্র যাচাই অন্তর্ভুক্ত, তবে ভিসা ফি আলাদাভাবে দিতে হবে।"
+          },
+          {
+            "q": "আমি কি থাকার সময় বাড়াতে পারি?",
+            "a": "বাড়ানো সম্ভব হতে পারে। পছন্দের তারিখ জানান, আমরা ফ্লাইট ও হোটেল পরীক্ষা করে দেখতে পারি।"
+          }
+        ],
+        "seo": {
+          "title": "ব্যাংকক সিটি ব্রেক: ফ্লাইট, হোটেল ও ভিসা সহায়তা | সুন্দরবনস",
+          "description": "যাওয়া-আসার ফ্লাইট, শহরের কেন্দ্রে হোটেল আর ভিসা সহায়তাসহ পাঁচ দিনের ব্যাংকক ছুটি এক প্যাকেজে।"
+        }
+      }
+    }
+  }
+]

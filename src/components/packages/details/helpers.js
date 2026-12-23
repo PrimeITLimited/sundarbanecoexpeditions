@@ -1,7 +1,7 @@
 import { imageFor } from "@/components/packages/shared";
+import { buildWhatsAppHref } from "@/lib/contact/links";
 
-export const waHref = (number, text) =>
-  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+export const waHref = (number, text) => buildWhatsAppHref(number, text);
 
 /* The gallery slot, falling back to the cover photo so nothing breaks. */
 export const galleryOf = (item) =>

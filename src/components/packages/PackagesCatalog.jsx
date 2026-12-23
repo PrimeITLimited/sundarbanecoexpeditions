@@ -510,7 +510,7 @@ export default function PackagesCatalog({ content, items, common, lang }) {
                   <div className="relative isolate aspect-[16/10] overflow-hidden bg-ink/10 text-on-dark md:aspect-auto md:min-h-[24rem] md:w-[42%] md:shrink-0">
                     <div data-zoom className="absolute inset-0">
                       <Image
-                        src={imageFor(item.id)}
+                        src={item.coverImage ?? imageFor(item.id)}
                         alt={item.name}
                         fill
                         sizes="(min-width: 1280px) 22vw, (min-width: 768px) 40vw, 100vw"
