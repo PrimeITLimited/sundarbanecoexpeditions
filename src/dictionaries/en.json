@@ -43,7 +43,7 @@
     ],
     "help": {
       "label": "Need Help?",
-      "phone": "+880 1711 533 865",
+      "phone": "+880 17** *** ***",
       "href": "tel:+8801711533865"
     },
     "login": {
@@ -520,7 +520,7 @@
       { "label": "Open days", "lines": [{ "text": "Saturday – Thursday" }] },
       {
         "label": "Call us",
-        "lines": [{ "text": "+880 1711 533 865", "href": "tel:+8801711533865" }]
+        "lines": [{ "text": "+880 17** *** ***", "href": "tel:+8801711533865" }]
       },
       {
         "label": "Email",
@@ -708,11 +708,11 @@
       "bookNow": "Book now",
       "bigText": "Sundarbans",
       "callLabel": "Or call us",
-      "phone": { "text": "+880 1711 533 865", "href": "tel:+8801711533865" }
+      "phone": { "text": "+880 17** *** ***", "href": "tel:+8801711533865" }
     }
   },
   "contact": {
-    "whatsapp": "8801711533865",
+    "whatsapp": "8801711******",
     "schedule": {
       "timeZone": "Asia/Dhaka",
       "open": 9,
@@ -739,7 +739,7 @@
         {
           "id": "call",
           "label": "Call us",
-          "value": "+880 1711 533 865",
+          "value": "+880 17** *** ***",
           "href": "tel:+8801711533865"
         },
         {
@@ -1101,7 +1101,7 @@
         {
           "id": "call",
           "label": "Call us",
-          "value": "+880 1711 533 865",
+          "value": "+880 17** *** ***",
           "href": "tel:+8801711533865"
         },
         {

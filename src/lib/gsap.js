@@ -14,7 +14,10 @@ export function registerGsapPlugins() {
 export function deferGsap(callback) {
   let animations = [];
   let triggers = [];
+  let cancelled = false;
   const timer = window.setTimeout(() => {
+    if (cancelled) return;
+
     const existingAnimations = new Set(
       gsap.globalTimeline.getChildren(true, true, true),
     );
@@ -31,6 +34,7 @@ export function deferGsap(callback) {
   }, 0);
 
   return () => {
+    cancelled = true;
     window.clearTimeout(timer);
     triggers.forEach((trigger) => trigger.kill());
     animations.forEach((animation) => animation.revert());

@@ -72,7 +72,7 @@ function Segmented({ options, value, onChange, label, variant = "pills" }) {
   }, [value]);
 
   return (
-    <div className={cx("-mx-1 max-w-full overflow-x-auto px-1", seg ? "py-0" : "pb-1")}>
+    <div className={cx("-mx-1 w-fit max-w-full px-1", seg ? "py-0" : "pb-1")}>
       <div
         ref={trackRef}
         role="group"

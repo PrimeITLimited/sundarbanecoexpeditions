@@ -291,7 +291,12 @@ export function driftBlobs(root) {
 
 /* Images drift inside their frames while the page scrolls. */
 export function scrollParallax(root, amount = 5) {
-  gsap.utils.toArray("[data-parallax]", root).forEach((el) =>
+  if (!root?.isConnected) return;
+
+  gsap.utils.toArray("[data-parallax]", root).forEach((el) => {
+    const trigger = el.parentElement;
+    if (!el.isConnected || !trigger?.isConnected) return;
+
     gsap.fromTo(
       el,
       { yPercent: -amount },
@@ -299,14 +304,14 @@ export function scrollParallax(root, amount = 5) {
         yPercent: amount,
         ease: "none",
         scrollTrigger: {
-          trigger: el.parentElement,
+          trigger,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
         },
       },
-    ),
-  );
+    );
+  });
 }
 
 /* Desktop pointer: layers shift with the mouse, [data-magnet] items lean toward it. */
@@ -408,14 +413,18 @@ export function useSectionMotion(rootRef, locale, setup) {
     const counters = $("[data-count]");
     const finals = counters.map((el) => el.textContent);
 
-    const mm = gsap.matchMedia();
-    const scrollTl = (trigger, start = "top 80%") =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    let mm;
+    const context = gsap.context(() => {
+      mm = gsap.matchMedia();
+      const scrollTl = (trigger, start = "top 80%") =>
+        gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
 
-    setup({ root, m, $, one, mm, scrollTl, locale });
+      setup({ root, m, $, one, mm, scrollTl, locale });
+    }, root);
 
     return () => {
-      mm.revert();
+      mm?.revert();
+      context.revert();
       counters.forEach((el, i) => {
         el.textContent = finals[i];
       });
