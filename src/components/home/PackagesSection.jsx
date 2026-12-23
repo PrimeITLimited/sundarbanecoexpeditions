@@ -13,7 +13,7 @@ import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
 import { ArrowControls } from "@/components/ui/ArrowButton";
 import { Flip } from "gsap/Flip";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
 
@@ -753,10 +753,9 @@ export default function PackagesSection({ content, lang }) {
       };
     };
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
@@ -765,7 +764,7 @@ export default function PackagesSection({ content, lang }) {
         .add(stage(), 0.3)
         .add(info(), 0.95)
         .add(controls(), 1.1);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -774,7 +773,7 @@ export default function PackagesSection({ content, lang }) {
       scrollTl(one("[data-stage]"), "top 85%").add(stage());
       scrollTl(one("[data-info]"), "top 90%").add(info());
       scrollTl(one("[data-controls]"), "top 95%").add(controls());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(

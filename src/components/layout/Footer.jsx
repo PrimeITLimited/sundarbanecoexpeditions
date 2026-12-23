@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import BookNowButton from "@/components/ui/BookNowButton";
 import { cx } from "@/lib/ui";
@@ -579,10 +579,9 @@ export default function Footer({ content, lang }) {
 
     /* ---------- scheduling ---------- */
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 80%")

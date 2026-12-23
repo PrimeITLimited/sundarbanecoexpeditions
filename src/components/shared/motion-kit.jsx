@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
 
@@ -415,15 +415,14 @@ export function useSectionMotion(rootRef, locale, setup) {
 
     let mm;
     const context = gsap.context(() => {
-      mm = gsap.matchMedia();
+      mm = gsap.matchMedia(root);
       const scrollTl = (trigger, start = "top 80%") =>
-        gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+        createOnceScrollTimeline(trigger, start);
 
       setup({ root, m, $, one, mm, scrollTl, locale });
     }, root);
 
     return () => {
-      mm?.revert();
       context.revert();
       counters.forEach((el, i) => {
         el.textContent = finals[i];

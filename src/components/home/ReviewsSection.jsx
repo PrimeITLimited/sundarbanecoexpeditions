@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Image from "next/image";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -548,24 +548,23 @@ export default function ReviewsSection({ content, lang }) {
       };
     };
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
         .add(panel(), 0)
         .add(title(), 0.25)
         .add(stage(), 0.55);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
       scrollTl(root, "top 80%").add(panel(), 0);
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-stage]"), "top 85%").add(stage());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(

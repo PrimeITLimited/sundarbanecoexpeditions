@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -251,22 +251,21 @@ export default function FaqSection({ content, lang, id = "faq" }) {
       );
     };
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
         .add(title(), 0)
         .add(list(), 0.2);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
       scrollTl(one("[data-list]"), "top 85%").add(list());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     return () => {

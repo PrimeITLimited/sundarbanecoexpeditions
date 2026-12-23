@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -364,10 +364,9 @@ export default function IntroSection({ content, lang }) {
 
     /* ---------- scheduling ---------- */
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
@@ -376,7 +375,7 @@ export default function IntroSection({ content, lang }) {
         .add(scenery(), 0.35)
         .add(side(), 0.65)
         .add(card(), 0.85);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -385,7 +384,7 @@ export default function IntroSection({ content, lang }) {
       scrollTl(one("[data-scenery]"), "top 85%").add(scenery());
       scrollTl(one("[data-side]"), "top 88%").add(side());
       scrollTl(one("[data-card-row]"), "top 90%").add(card());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(
