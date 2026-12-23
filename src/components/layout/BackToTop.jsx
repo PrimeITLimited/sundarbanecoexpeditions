@@ -37,7 +37,8 @@ export default function BackToTop({ whatsapp }) {
   const isHoveredRef = useRef(false);
   const orbitTweenRef = useRef(null);
 
-  const waHref = whatsapp?.href || null;
+  const waHref =
+    whatsapp?.href || "https://wa.me/?text=Chat%20on%20WhatsApp";
   const waAriaLabel =
     whatsapp?.value && whatsapp?.label
       ? `${whatsapp.label}: ${whatsapp.value}`
@@ -688,7 +689,7 @@ export default function BackToTop({ whatsapp }) {
         </button>
       </div>
 
-      {/* WhatsApp button (always visible when whatsapp.href is provided) */}
+      {/* WhatsApp button */}
       {waHref && (
         <div className="relative">
           <span
