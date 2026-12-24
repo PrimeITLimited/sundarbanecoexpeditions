@@ -203,8 +203,8 @@ export default function AboutTeam({ content, lang }) {
                   )}
                 >
                   <Image
-                    src={`/images/about/team/${item.id}.jpg`}
-                    alt={item.name}
+                    src={item.image ?? `/images/about/team/${item.id}.jpg`}
+                    alt={item.imageAlt ?? item.name}
                     fill
                     sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover"

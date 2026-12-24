@@ -10,7 +10,7 @@ import {
 } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -406,13 +406,11 @@ function MobilePackages({
 
     registerGsapPlugins();
     const m = getMotion();
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(list);
 
     mm.add(MOBILE, () => {
       gsap.utils.toArray("[data-m-card]", list).forEach((card) => {
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: card, start: "top 90%", once: true },
-        });
+        const tl = createOnceScrollTimeline(card, "top 90%");
         tl.fromTo(
           card,
           {
@@ -503,7 +501,7 @@ function MobilePackages({
               >
                 <span data-m-img className="absolute inset-0 block">
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.coverImage ?? imageFor(item.id)}
                     alt=""
                     fill
                     sizes="(min-width: 640px) 36rem, 100vw"
@@ -1094,22 +1092,21 @@ export default function TopPackagesSection({ content, lang }) {
       };
     };
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add(DESKTOP, () => {
       scrollTl(root, "top 70%")
         .add(title(), 0)
         .add(stage(), 0.2)
         .add(list(), 0.55);
-      return deferGsap(() => ambient(true));
+      return deferGsap(() => ambient(true), root);
     });
 
     mm.add(MOBILE, () => {
       scrollTl(one("[data-title]"), "top 88%").add(title());
-      return deferGsap(() => ambient(false));
+      return deferGsap(() => ambient(false), root);
     });
 
     mm.add(
@@ -1221,7 +1218,7 @@ export default function TopPackagesSection({ content, lang }) {
                   )}
                 >
                   <Image
-                    src={imageFor(item.id)}
+                    src={item.coverImage ?? imageFor(item.id)}
                     alt={i === index ? item.name : ""}
                     fill
                     sizes="(min-width: 1024px) 42vw, 100vw"

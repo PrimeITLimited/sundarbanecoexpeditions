@@ -102,14 +102,14 @@ export default function AboutStory({ content, lang }) {
         .add(title(), 0)
         .add(media(), 0.1)
         .add(cta(), 0.6);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(MOBILE, () => {
       scrollTl(one("[data-title]"), "top 85%").add(title());
       scrollTl(one("[data-collage]"), "top 80%").add(media());
       scrollTl(one("[data-cta]"), "top 92%").add(cta());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(POINTER, () => {

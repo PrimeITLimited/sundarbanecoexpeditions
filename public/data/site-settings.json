@@ -1,0 +1,122 @@
+{
+  "siteName": "Sundarbans",
+  "brand": {
+    "translations": {
+      "en": {
+        "name": "Sundarbans",
+        "tagline": "Travel.co",
+        "siteName": "Sundarbans"
+      },
+      "bn": {
+        "name": "Sundarbans",
+        "tagline": "Travel.co",
+        "siteName": "সুন্দরবনস"
+      }
+    }
+  },
+  "currency": {
+    "code": "BDT",
+    "symbol": "৳"
+  },
+  "contact": {
+    "phone": {
+      "display": "+880 17** *** ***",
+      "number": "+88017********"
+    },
+    "whatsapp": {
+      "display": "+880 17** *** ***",
+      "number": "8801711******"
+    },
+    "email": {
+      "address": "hello@example.com",
+      "href": "mailto:hello@example.com"
+    }
+  },
+  "office": {
+    "mapQuery": "House 00, Road 00, Dhaka 1200, Bangladesh",
+    "translations": {
+      "en": {
+        "addressLines": [
+          "House 00, Road 00",
+          "Dhaka 1200",
+          "Bangladesh"
+        ]
+      },
+      "bn": {
+        "addressLines": [
+          "বাড়ি ০০, রোড ০০",
+          "ঢাকা ১২০০",
+          "বাংলাদেশ"
+        ]
+      }
+    }
+  },
+  "schedule": {
+    "timeZone": "Asia/Dhaka",
+    "open": 9,
+    "close": 20,
+    "closedDays": [
+      5
+    ],
+    "translations": {
+      "en": {
+        "hours": "09:00 AM – 08:00 PM",
+        "days": "Saturday – Thursday"
+      },
+      "bn": {
+        "hours": "সকাল ৯:০০ – রাত ৮:০০",
+        "days": "শনিবার – বৃহস্পতিবার"
+      }
+    }
+  },
+  "social": [
+    {
+      "id": "facebook",
+      "href": "https://www.facebook.com/",
+      "translations": {
+        "en": {
+          "label": "Facebook"
+        },
+        "bn": {
+          "label": "ফেসবুক"
+        }
+      }
+    },
+    {
+      "id": "instagram",
+      "href": "https://www.instagram.com/",
+      "translations": {
+        "en": {
+          "label": "Instagram"
+        },
+        "bn": {
+          "label": "ইনস্টাগ্রাম"
+        }
+      }
+    },
+    {
+      "id": "youtube",
+      "href": "https://www.youtube.com/",
+      "translations": {
+        "en": {
+          "label": "YouTube"
+        },
+        "bn": {
+          "label": "ইউটিউব"
+        }
+      }
+    },
+    {
+      "id": "whatsapp",
+      "href": null,
+      "translations": {
+        "en": {
+          "label": "WhatsApp"
+        },
+        "bn": {
+          "label": "হোয়াটসঅ্যাপ"
+        }
+      }
+    }
+  ]
+}

@@ -35,25 +35,31 @@ export default function AboutProcess({ content, lang }) {
       dimFill(root, one("[data-title]"));
 
       // The blue line fills as the steps scroll past
-      gsap.fromTo(
-        one("[data-progress]"),
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: one("[data-steps]"),
-            start: "top 60%",
-            end: "bottom 60%",
-            scrub: true,
+      const progress = one("[data-progress]");
+      const steps = one("[data-steps]");
+      if (progress && steps) {
+        gsap.fromTo(
+          progress,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: steps,
+              start: "top 60%",
+              end: "bottom 60%",
+              scrub: true,
+            },
           },
-        },
-      );
+        );
+      }
 
       // Each step switches on when it reaches the reading line (and off when you scroll back)
       $("[data-step]").forEach((step) => {
         const node = step.querySelector("[data-node]");
         const card = step.querySelector("[data-step-card]");
+        if (!node || !card) return;
+
         gsap
           .timeline({
             scrollTrigger: {

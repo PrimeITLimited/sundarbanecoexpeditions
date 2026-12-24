@@ -6,6 +6,7 @@ import BookNowButton from "@/components/ui/BookNowButton";
 import { gsap } from "@/lib/gsap";
 import { EASE, reduced } from "@/lib/motion";
 import { submitInquiry } from "@/lib/contact/submit";
+import { buildWhatsAppHref } from "@/lib/contact/links";
 import { cx } from "@/lib/ui";
 import { useIsoLayoutEffect } from "@/components/shared/motion-kit";
 
@@ -186,7 +187,7 @@ export default function ContactForm({ content, whatsapp, lang }) {
     ]
       .filter(Boolean)
       .join("\n");
-    return `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+    return buildWhatsAppHref(whatsapp, text);
   }, [values, content, whatsapp]);
 
   const onSubmit = async (e) => {
@@ -383,9 +384,10 @@ export default function ContactForm({ content, whatsapp, lang }) {
           </p>
           <div data-s-item className="mt-8 flex flex-wrap justify-center gap-3">
             <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={waHref ?? undefined}
+              target={waHref ? "_blank" : undefined}
+              rel={waHref ? "noopener noreferrer" : undefined}
+              aria-disabled={!waHref || undefined}
               className={cx(
                 "inline-flex items-center gap-2 rounded-pill border border-ink/15 px-5 py-3 text-[15px] font-medium text-ink transition-colors hover:border-primary hover:bg-primary hover:text-on-primary",
                 FOCUS,
@@ -662,9 +664,10 @@ export default function ContactForm({ content, whatsapp, lang }) {
                 <p className="mt-1 text-ink/70">{content.error.text}</p>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                   <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={waHref ?? undefined}
+                    target={waHref ? "_blank" : undefined}
+                    rel={waHref ? "noopener noreferrer" : undefined}
+                    aria-disabled={!waHref || undefined}
                     className="font-medium underline decoration-primary decoration-2 underline-offset-4"
                   >
                     {content.error.whatsapp}
@@ -689,9 +692,10 @@ export default function ContactForm({ content, whatsapp, lang }) {
               <p className="mt-4 text-center text-sm text-ink/60">
                 {content.or}{" "}
                 <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={waHref ?? undefined}
+                  target={waHref ? "_blank" : undefined}
+                  rel={waHref ? "noopener noreferrer" : undefined}
+                  aria-disabled={!waHref || undefined}
                   className={cx(
                     "inline-flex items-center gap-1.5 font-medium text-ink underline decoration-primary decoration-2 underline-offset-4",
                     FOCUS,

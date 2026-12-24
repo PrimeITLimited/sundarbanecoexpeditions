@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import BookNowButton from "@/components/ui/BookNowButton";
-import { deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, deferGsap, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx } from "@/lib/ui";
 
@@ -424,10 +424,9 @@ export default function JourneySection({ content, lang }) {
 
     /* ---------- scheduling ---------- */
 
-    const scrollTl = (trigger, start) =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    const scrollTl = (trigger, start) => createOnceScrollTimeline(trigger, start);
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(root);
 
     mm.add("(min-width: 1024px)", () => {
       scrollTl(root, "top 70%")
@@ -436,7 +435,7 @@ export default function JourneySection({ content, lang }) {
         .add(pills(), 0.35)
         .add(portrait(), 0.55)
         .add(info(), 0.75);
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add("(max-width: 1023.98px)", () => {
@@ -445,7 +444,7 @@ export default function JourneySection({ content, lang }) {
       scrollTl(one("[data-portrait-block]"), "top 85%").add(portrait());
       scrollTl(one("[data-info]"), "top 88%").add(info());
       scrollTl(one("[data-showcase]"), "top 85%").add(showcase());
-      return deferGsap(ambient);
+      return deferGsap(ambient, root);
     });
 
     mm.add(
@@ -538,7 +537,7 @@ export default function JourneySection({ content, lang }) {
               >
                 <div data-parallax className="absolute -inset-[10%]">
                   <Image
-                    src="/images/home/journey-guide.jpg"
+                    src={content.guide.image || "/images/home/journey-guide.jpg"}
                     alt={content.images.guide.alt}
                     fill
                     sizes="(min-width: 1024px) 24vw, (min-width: 768px) 40vw, 100vw"

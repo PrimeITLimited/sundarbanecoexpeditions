@@ -1,14 +1,20 @@
 "use client";
 
 import { FiMinus, FiPlus } from "react-icons/fi";
-import { guestLimits } from "@/data/booking";
 import { cx, focusRing } from "@/lib/ui";
 
 const stepButton =
   "transition-ui grid size-8 place-items-center rounded-full border border-ink/15 text-ink hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40";
 
 /** Adults / children / rooms counters for the Hotels tab. */
-export default function GuestPicker({ value, onChange, onDone, labels, format }) {
+export default function GuestPicker({
+  value,
+  guestLimits,
+  onChange,
+  onDone,
+  labels,
+  format,
+}) {
   const step = (key, delta) => {
     const { min, max } = guestLimits[key];
     onChange(key, Math.min(max, Math.max(min, value[key] + delta)));

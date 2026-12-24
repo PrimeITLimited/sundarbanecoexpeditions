@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
-import { gsap, registerGsapPlugins } from "@/lib/gsap";
+import { createOnceScrollTimeline, gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
 
@@ -254,17 +254,25 @@ export function dimFill(
   trigger,
   { start = "top 85%", end = "top 35%", selector = "[data-word]" } = {},
 ) {
-  gsap.fromTo(
-    gsap.utils.toArray(selector, root),
-    { opacity: 0.18 },
-    {
-      opacity: 1,
-      ease: "none",
-      duration: 0.3,
-      stagger: 0.1,
-      scrollTrigger: { trigger, start, end, scrub: true },
-    },
-  );
+  if (!root || !trigger || !root.isConnected) return;
+
+  const targets = gsap.utils.toArray(selector, root);
+  if (!targets.length) return;
+
+  gsap.delayedCall(0, () => {
+    if (!root.isConnected || !trigger.isConnected) return;
+    gsap.fromTo(
+      targets,
+      { opacity: 0.18 },
+      {
+        opacity: 1,
+        ease: "none",
+        duration: 0.3,
+        stagger: 0.1,
+        scrollTrigger: { trigger, start, end, scrub: true },
+      },
+    );
+  });
 }
 
 export function driftBlobs(root) {
@@ -283,7 +291,12 @@ export function driftBlobs(root) {
 
 /* Images drift inside their frames while the page scrolls. */
 export function scrollParallax(root, amount = 5) {
-  gsap.utils.toArray("[data-parallax]", root).forEach((el) =>
+  if (!root?.isConnected) return;
+
+  gsap.utils.toArray("[data-parallax]", root).forEach((el) => {
+    const trigger = el.parentElement;
+    if (!el.isConnected || !trigger?.isConnected) return;
+
     gsap.fromTo(
       el,
       { yPercent: -amount },
@@ -291,14 +304,14 @@ export function scrollParallax(root, amount = 5) {
         yPercent: amount,
         ease: "none",
         scrollTrigger: {
-          trigger: el.parentElement,
+          trigger,
           start: "top bottom",
           end: "bottom top",
           scrub: true,
         },
       },
-    ),
-  );
+    );
+  });
 }
 
 /* Desktop pointer: layers shift with the mouse, [data-magnet] items lean toward it. */
@@ -400,14 +413,17 @@ export function useSectionMotion(rootRef, locale, setup) {
     const counters = $("[data-count]");
     const finals = counters.map((el) => el.textContent);
 
-    const mm = gsap.matchMedia();
-    const scrollTl = (trigger, start = "top 80%") =>
-      gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
+    let mm;
+    const context = gsap.context(() => {
+      mm = gsap.matchMedia(root);
+      const scrollTl = (trigger, start = "top 80%") =>
+        createOnceScrollTimeline(trigger, start);
 
-    setup({ root, m, $, one, mm, scrollTl, locale });
+      setup({ root, m, $, one, mm, scrollTl, locale });
+    }, root);
 
     return () => {
-      mm.revert();
+      context.revert();
       counters.forEach((el, i) => {
         el.textContent = finals[i];
       });

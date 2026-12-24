@@ -1,5 +1,7 @@
 import "../globals.css";
+import "lenis/dist/lenis.css";
 import { Anton, Playfair_Display, Poppins } from "next/font/google";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -36,7 +38,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${poppins.variable} ${playfair.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }

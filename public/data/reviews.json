@@ -1,0 +1,130 @@
+[
+  {
+    "id": "r1",
+    "avatar": "/images/home/reviews/r1.jpg",
+    "translations": {
+      "en": {
+        "name": "Ayesha Rahman",
+        "meta": "Sundarban Classic",
+        "quote": "Our guide knew every creek and every bird call. I came for the tigers and stayed for the quiet mornings on the river."
+      },
+      "bn": {
+        "name": "আয়েশা রহমান",
+        "meta": "সুন্দরবন ক্লাসিক",
+        "quote": "আমাদের গাইড প্রতিটি খাল আর প্রতিটি পাখির ডাক চিনতেন। এসেছিলাম বাঘ দেখতে, থেকে গেলাম নদীর বুকের শান্ত সকালগুলোর জন্য।"
+      }
+    }
+  },
+  {
+    "id": "r2",
+    "avatar": "/images/home/reviews/r2.jpg",
+    "translations": {
+      "en": {
+        "name": "Tanvir Hasan",
+        "meta": "Houseboat Weekend",
+        "quote": "Everything was planned for us, from the boat to the meals, so we could simply look out at the mangroves and relax."
+      },
+      "bn": {
+        "name": "তানভীর হাসান",
+        "meta": "হাউসবোট উইকেন্ড",
+        "quote": "নৌকা থেকে খাবার, সবকিছু আগেই সাজানো ছিল, তাই আমরা নিশ্চিন্তে ম্যানগ্রোভের দিকে তাকিয়ে আরাম করতে পেরেছি।"
+      }
+    }
+  },
+  {
+    "id": "r3",
+    "avatar": "/images/home/reviews/r3.jpg",
+    "translations": {
+      "en": {
+        "name": "Nusrat Jahan",
+        "meta": "Royal Bengal Trail",
+        "quote": "The small group made all the difference. We never felt rushed, and the guides always had a story to tell."
+      },
+      "bn": {
+        "name": "নুসরাত জাহান",
+        "meta": "রয়্যাল বেঙ্গল ট্রেইল",
+        "quote": "ছোট দলটাই সব পার্থক্য গড়ে দিয়েছে। কখনো তাড়াহুড়ো লাগেনি, আর গাইডদের কাছে সবসময় বলার মতো গল্প ছিল।"
+      }
+    }
+  },
+  {
+    "id": "r4",
+    "avatar": "/images/home/reviews/r4.jpg",
+    "translations": {
+      "en": {
+        "name": "Sabbir Ahmed",
+        "meta": "Family trip to the Sundarban",
+        "quote": "I was nervous about travelling with my parents, but the team looked after every detail with real patience."
+      },
+      "bn": {
+        "name": "সাব্বির আহমেদ",
+        "meta": "সুন্দরবনে পারিবারিক ভ্রমণ",
+        "quote": "বাবা-মাকে নিয়ে ভ্রমণে চিন্তা ছিল, কিন্তু দলটি প্রতিটি বিষয় অসীম ধৈর্য নিয়ে দেখেছে।"
+      }
+    }
+  },
+  {
+    "id": "r5",
+    "avatar": "/images/home/reviews/r5.jpg",
+    "translations": {
+      "en": {
+        "name": "Maliha Karim",
+        "meta": "Sunrise River Cruise",
+        "quote": "The sunrise cruise was the calmest hour of my year. Golden light, warm tea and not another boat in sight."
+      },
+      "bn": {
+        "name": "মালিহা করিম",
+        "meta": "সানরাইজ রিভার ক্রুজ",
+        "quote": "সানরাইজ ক্রুজ ছিল আমার বছরের সবচেয়ে শান্ত এক ঘণ্টা। সোনালি আলো, গরম চা আর আশপাশে আর কোনো নৌকা নেই।"
+      }
+    }
+  },
+  {
+    "id": "r6",
+    "avatar": "/images/home/reviews/r6.jpg",
+    "translations": {
+      "en": {
+        "name": "Imran Chowdhury",
+        "meta": "Bangkok City Break",
+        "quote": "Visa, flights and stay were handled in one place. For the first time, planning a trip felt easy."
+      },
+      "bn": {
+        "name": "ইমরান চৌধুরী",
+        "meta": "ব্যাংকক সিটি ব্রেক",
+        "quote": "ভিসা, ফ্লাইট আর থাকা, সবকিছু এক জায়গায় সামলানো হয়েছে। প্রথমবার ভ্রমণের পরিকল্পনা এত সহজ লাগল।"
+      }
+    }
+  },
+  {
+    "id": "r7",
+    "avatar": "/images/home/reviews/r7.jpg",
+    "translations": {
+      "en": {
+        "name": "Farzana Islam",
+        "meta": "Wildlife Photography Tour",
+        "quote": "The tour was perfectly timed. The spotters knew exactly where to wait, and we came home with photos we are proud of."
+      },
+      "bn": {
+        "name": "ফারজানা ইসলাম",
+        "meta": "ওয়াইল্ডলাইফ ফটোগ্রাফি ট্যুর",
+        "quote": "ট্যুরের সময় ছিল একদম নিখুঁত। স্পটাররা ঠিক জানতেন কোথায় অপেক্ষা করতে হবে, আর আমরা গর্ব করার মতো ছবি নিয়ে ফিরেছি।"
+      }
+    }
+  },
+  {
+    "id": "r8",
+    "avatar": "/images/home/reviews/r8.jpg",
+    "translations": {
+      "en": {
+        "name": "Rafi Khan",
+        "meta": "Birdwatch Retreat",
+        "quote": "From the first message to the last goodbye, the team felt like friends who happened to know the Sundarban inside out."
+      },
+      "bn": {
+        "name": "রাফি খান",
+        "meta": "বার্ডওয়াচ রিট্রিট",
+        "quote": "প্রথম বার্তা থেকে বিদায়ের মুহূর্ত পর্যন্ত দলটিকে মনে হয়েছে সুন্দরবন হাতের তালুর মতো চেনা বন্ধু।"
+      }
+    }
+  }
+]

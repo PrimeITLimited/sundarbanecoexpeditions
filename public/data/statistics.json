@@ -1,0 +1,144 @@
+{
+  "intro": {
+    "rating": 5,
+    "tripsPlanned": [
+      {
+        "id": "sundarban",
+        "value": 70,
+        "translations": {
+          "en": {
+            "label": "Sundarban"
+          },
+          "bn": {
+            "label": "সুন্দরবন"
+          }
+        }
+      },
+      {
+        "id": "abroad",
+        "value": 30,
+        "translations": {
+          "en": {
+            "label": "Abroad"
+          },
+          "bn": {
+            "label": "বিদেশ"
+          }
+        }
+      },
+      {
+        "id": "visa",
+        "value": 20,
+        "translations": {
+          "en": {
+            "label": "Visa"
+          },
+          "bn": {
+            "label": "ভিসা"
+          }
+        }
+      }
+    ]
+  },
+  "journey": {
+    "stats": [
+      {
+        "id": "guests",
+        "value": 1800,
+        "translations": {
+          "en": {
+            "label": "Guests hosted this year",
+            "unit": "guests"
+          },
+          "bn": {
+            "label": "এ বছরের অতিথি",
+            "unit": "জন"
+          }
+        }
+      },
+      {
+        "id": "tours",
+        "value": 24,
+        "translations": {
+          "en": {
+            "label": "Tour packages",
+            "unit": "tours"
+          },
+          "bn": {
+            "label": "ট্যুর প্যাকেজ",
+            "unit": "টি"
+          }
+        }
+      }
+    ],
+    "tracking": {
+      "value": 40,
+      "translations": {
+        "en": {
+          "label": "Season booked"
+        },
+        "bn": {
+          "label": "মৌসুমের বুকিং"
+        }
+      }
+    }
+  },
+  "about": {
+    "items": [
+      {
+        "id": "guests",
+        "value": 1800,
+        "suffix": "+",
+        "translations": {
+          "en": {
+            "label": "Guests hosted"
+          },
+          "bn": {
+            "label": "অতিথি"
+          }
+        }
+      },
+      {
+        "id": "tours",
+        "value": 24,
+        "translations": {
+          "en": {
+            "label": "Tour packages"
+          },
+          "bn": {
+            "label": "ট্যুর প্যাকেজ"
+          }
+        }
+      },
+      {
+        "id": "guides",
+        "value": 15,
+        "translations": {
+          "en": {
+            "label": "Local guides"
+          },
+          "bn": {
+            "label": "স্থানীয় গাইড"
+          }
+        }
+      },
+      {
+        "id": "rating",
+        "value": 5,
+        "decimals": 1,
+        "translations": {
+          "en": {
+            "label": "Traveller rating"
+          },
+          "bn": {
+            "label": "ভ্রমণকারীদের রেটিং"
+          }
+        }
+      }
+    ]
+  },
+  "availability": {
+    "slotsLeft": 15,
+    "progress": 40
+  }
+}

@@ -1,50 +1,77 @@
 {
   "navbar": {
-    "logo": {
-      "name": "Sundarbans",
-      "tagline": "Travel.co"
-    },
     "menu": [
-      { "label": "Home", "href": "/" },
+      {
+        "label": "Home",
+        "href": "/"
+      },
       {
         "label": "Destinations",
         "href": "/destinations",
         "children": [
-          { "label": "Popular Places", "href": "/destinations" },
-          { "label": "Our Destinations", "href": "/destinations" }
+          {
+            "label": "Popular Places",
+            "href": "/destinations"
+          },
+          {
+            "label": "Our Destinations",
+            "href": "/destinations"
+          }
         ]
       },
       {
         "label": "Travel Package",
         "href": "/packages",
         "children": [
-          { "label": "Travel Package Style 01", "href": "/packages" },
-          { "label": "Travel Package Style 02", "href": "/packages" },
-          { "label": "Package Details", "href": "/packages" }
+          {
+            "label": "Travel Package Style 01",
+            "href": "/packages"
+          },
+          {
+            "label": "Travel Package Style 02",
+            "href": "/packages"
+          },
+          {
+            "label": "Package Details",
+            "href": "/packages"
+          }
         ]
       },
       {
         "label": "Visa",
         "href": "/visa",
         "children": [
-          { "label": "Visa Services", "href": "/visa" },
-          { "label": "Visa Assistance", "href": "/visa" }
+          {
+            "label": "Visa Services",
+            "href": "/visa"
+          },
+          {
+            "label": "Visa Assistance",
+            "href": "/visa"
+          }
         ]
       },
       {
         "label": "Pages",
         "href": "/pages",
         "children": [
-          { "label": "About Us", "href": "/about" },
-          { "label": "Our Services", "href": "/services" }
+          {
+            "label": "About Us",
+            "href": "/about"
+          },
+          {
+            "label": "Our Services",
+            "href": "/services"
+          }
         ]
       },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "help": {
-      "label": "Need Help?",
-      "phone": "+880 1711 533 865",
-      "href": "tel:+8801711533865"
+      "label": "Need Help?"
     },
     "login": {
       "label": "Login",
@@ -175,20 +202,19 @@
       "portrait": {
         "alt": "A traveller enjoying soft morning light beside a Sundarban river"
       },
-      "scenery": { "alt": "Mangrove forest along a Sundarban river" }
+      "scenery": {
+        "alt": "Mangrove forest along a Sundarban river"
+      }
     },
-    "rating": { "value": 5, "label": "Traveller rating" },
+    "rating": {
+      "label": "Traveller rating"
+    },
     "cta": {
       "text": "Explore the Sundarban with trusted local guides.",
       "button": "Book now"
     },
     "stats": {
-      "title": "Trips planned this year",
-      "items": [
-        { "label": "Sundarban", "value": 70 },
-        { "label": "Abroad", "value": 30 },
-        { "label": "Visa", "value": 20 }
-      ]
+      "title": "Trips planned this year"
     }
   },
   "homeSections": {
@@ -218,339 +244,128 @@
       }
     },
     "guide": {
-      "name": "Joydeep Bhattacharya",
-      "role": "Our lead river guide",
-      "rating": 5,
-      "slots": "Only {count} seats left this month",
-      "slotsLeft": 15,
-      "progress": 40
+      "slots": "Only {count} seats left this month"
     },
     "quote": "Small groups, local guides and unhurried days on the water.",
-    "button": "Book now",
-    "card": {
-      "stats": [
-        { "label": "Guests hosted this year", "value": 1800, "unit": "guests" },
-        { "label": "Tour packages", "value": 24, "unit": "tours" }
-      ],
-      "tracking": { "label": "Season booked", "value": 40 }
-    }
+    "button": "Book now"
   },
   "packages": {
     "title": "Packages crafted around the rhythm of the river.",
     "filterLabel": "Filter",
     "filters": [
-      { "id": "all", "label": "All" },
-      { "id": "sundarban", "label": "Sundarban" },
-      { "id": "river", "label": "River cruise" },
-      { "id": "wildlife", "label": "Wildlife" },
-      { "id": "beach", "label": "Beach" },
-      { "id": "international", "label": "International" }
+      {
+        "id": "all",
+        "label": "All"
+      },
+      {
+        "id": "sundarban",
+        "label": "Sundarban"
+      },
+      {
+        "id": "river",
+        "label": "River cruise"
+      },
+      {
+        "id": "wildlife",
+        "label": "Wildlife"
+      },
+      {
+        "id": "beach",
+        "label": "Beach"
+      },
+      {
+        "id": "international",
+        "label": "International"
+      }
     ],
     "searchLabel": "Search packages",
     "searchPlaceholder": "Search packages…",
     "ratingLabel": "Traveller rating",
     "badge": "{percent}% OFF",
     "cta": "Book now",
-    "currency": "৳",
     "prev": "Previous package",
     "next": "Next package",
     "show": "Show",
     "empty": {
       "text": "No packages match your search.",
       "reset": "Clear filters"
-    },
-    "items": [
-      {
-        "id": "classic",
-        "category": "sundarban",
-        "name": "Sundarban Classic",
-        "description": "Three days of river cruising, mangrove walks and wildlife spotting with local guides.",
-        "price": 9500,
-        "discount": 20,
-        "rating": 5
-      },
-      {
-        "id": "trail",
-        "category": "sundarban",
-        "name": "Royal Bengal Trail",
-        "description": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings.",
-        "price": 11500,
-        "discount": 0,
-        "rating": 4.9
-      },
-      {
-        "id": "sunrise",
-        "category": "river",
-        "name": "Sunrise River Cruise",
-        "description": "A slow morning on the water with breakfast aboard and golden light over the mangroves.",
-        "price": 4500,
-        "discount": 0,
-        "rating": 5
-      },
-      {
-        "id": "houseboat",
-        "category": "river",
-        "name": "Houseboat Weekend",
-        "description": "Sleep on the river, wake up to birdsong and drift between channels at your own pace.",
-        "price": 14000,
-        "discount": 15,
-        "rating": 4.8
-      },
-      {
-        "id": "photo",
-        "category": "wildlife",
-        "name": "Wildlife Photography Tour",
-        "description": "Small groups, early starts and experienced spotters, built for patient photographers.",
-        "price": 13500,
-        "discount": 0,
-        "rating": 5
-      },
-      {
-        "id": "birds",
-        "category": "wildlife",
-        "name": "Birdwatch Retreat",
-        "description": "Two days tracking kingfishers, eagles and migratory birds along tidal creeks.",
-        "price": 8500,
-        "discount": 10,
-        "rating": 4.9
-      },
-      {
-        "id": "coxs",
-        "category": "beach",
-        "name": "Cox's Bazar Escape",
-        "description": "A long beach, fresh seafood and easy days by the sea, with transfers included.",
-        "price": 12000,
-        "discount": 0,
-        "rating": 4.8
-      },
-      {
-        "id": "bangkok",
-        "category": "international",
-        "name": "Bangkok City Break",
-        "description": "Flights, stay and visa support in one package for a short city holiday abroad.",
-        "price": 45000,
-        "discount": 0,
-        "rating": 5
-      }
-    ]
+    }
   },
   "reviews": {
     "title": "Travellers who found their rhythm on the river",
     "prev": "Previous review",
     "next": "Next review",
     "pause": "Pause slideshow",
-    "play": "Play slideshow",
-    "items": [
-      {
-        "id": "r1",
-        "name": "Ayesha Rahman",
-        "meta": "Sundarban Classic",
-        "quote": "Our guide knew every creek and every bird call. I came for the tigers and stayed for the quiet mornings on the river."
-      },
-      {
-        "id": "r2",
-        "name": "Tanvir Hasan",
-        "meta": "Houseboat Weekend",
-        "quote": "Everything was planned for us, from the boat to the meals, so we could simply look out at the mangroves and relax."
-      },
-      {
-        "id": "r3",
-        "name": "Nusrat Jahan",
-        "meta": "Royal Bengal Trail",
-        "quote": "The small group made all the difference. We never felt rushed, and the guides always had a story to tell."
-      },
-      {
-        "id": "r4",
-        "name": "Sabbir Ahmed",
-        "meta": "Family trip to the Sundarban",
-        "quote": "I was nervous about travelling with my parents, but the team looked after every detail with real patience."
-      },
-      {
-        "id": "r5",
-        "name": "Maliha Karim",
-        "meta": "Sunrise River Cruise",
-        "quote": "The sunrise cruise was the calmest hour of my year. Golden light, warm tea and not another boat in sight."
-      },
-      {
-        "id": "r6",
-        "name": "Imran Chowdhury",
-        "meta": "Bangkok City Break",
-        "quote": "Visa, flights and stay were handled in one place. For the first time, planning a trip felt easy."
-      },
-      {
-        "id": "r7",
-        "name": "Farzana Islam",
-        "meta": "Wildlife Photography Tour",
-        "quote": "The tour was perfectly timed. The spotters knew exactly where to wait, and we came home with photos we are proud of."
-      },
-      {
-        "id": "r8",
-        "name": "Rafi Khan",
-        "meta": "Birdwatch Retreat",
-        "quote": "From the first message to the last goodbye, the team felt like friends who happened to know the Sundarban inside out."
-      }
-    ]
+    "play": "Play slideshow"
   },
   "topPackages": {
     "title": "Discover the package that's right for you",
     "tagline": "Small groups, local guides and unhurried days on the water.",
     "startFrom": "Start from",
-    "currency": "৳",
     "bookNow": "Book now",
     "reviews": "reviews",
-    "items": [
-      {
-        "id": "classic",
-        "name": "Sundarban Classic",
-        "short": "Three days of river, mangrove and wildlife.",
-        "description": "Cruise the tidal creeks, walk the mangrove trails and watch for deer, crocodiles and birds with local guides, meals and permits included.",
-        "blurb": "Boat, meals and permits included.",
-        "price": 9500,
-        "rating": 5,
-        "chart": {
-          "label": "Wildlife sightings by month",
-          "values": [60, 82, 94, 90, 72, 50, 38, 30, 26],
-          "tipIndex": 2,
-          "tip": "Best: Dec"
-        },
-        "stats": [
-          { "label": "Duration", "value": 3, "unit": "days" },
-          { "label": "Max group", "value": 12, "unit": "guests" }
-        ]
+    "statsLabels": {
+      "duration": {
+        "label": "Duration",
+        "unit": "days"
       },
-      {
-        "id": "trail",
-        "name": "Royal Bengal Trail",
-        "short": "Forest trails, watchtowers and quiet creeks.",
-        "description": "A guided forest trail focused on tiger habitat, watchtowers and quiet creek crossings, led by guides who know the forest.",
-        "blurb": "Small group with a licensed forest guide.",
-        "price": 11500,
-        "rating": 4.9,
-        "chart": {
-          "label": "Tiger-trail activity by month",
-          "values": [52, 76, 92, 88, 70, 46, 34, 28, 24],
-          "tipIndex": 2,
-          "tip": "Best: Dec"
-        },
-        "stats": [
-          { "label": "Duration", "value": 4, "unit": "days" },
-          { "label": "Max group", "value": 8, "unit": "guests" }
-        ]
-      },
-      {
-        "id": "houseboat",
-        "name": "Houseboat Weekend",
-        "short": "Sleep on the river and drift between channels.",
-        "description": "Sleep on the river, wake up to birdsong and drift between channels at your own pace, with every meal cooked on board.",
-        "blurb": "Private cabin and all meals on board.",
-        "price": 14000,
-        "rating": 4.8,
-        "chart": {
-          "label": "Comfortable weather by month",
-          "values": [48, 74, 90, 96, 84, 60, 40, 30, 24],
-          "tipIndex": 3,
-          "tip": "Best: Jan"
-        },
-        "stats": [
-          { "label": "Duration", "value": 2, "unit": "days" },
-          { "label": "Max group", "value": 10, "unit": "guests" }
-        ]
-      },
-      {
-        "id": "bangkok",
-        "name": "Bangkok City Break",
-        "short": "Flights, stay and visa support in one package.",
-        "description": "Flights, a central hotel and visa support in one package for a short city holiday abroad.",
-        "blurb": "Flights, hotel and visa support included.",
-        "price": 45000,
-        "rating": 5,
-        "chart": {
-          "label": "Weather comfort by month",
-          "values": [40, 70, 92, 88, 76, 58, 42, 34, 30],
-          "tipIndex": 2,
-          "tip": "Best: Dec"
-        },
-        "stats": [
-          { "label": "Duration", "value": 5, "unit": "days" },
-          { "label": "Max group", "value": 15, "unit": "guests" }
-        ]
+      "group": {
+        "label": "Max group",
+        "unit": "guests"
       }
-    ]
+    }
   },
   "faq": {
     "title": "Everything You Need to Know",
     "slots": "Only {count} seats left this month",
-    "slotsLeft": 15,
-    "progress": 40,
-    "bookNow": "Book now",
-    "items": [
-      {
-        "id": "private",
-        "q": "Can I book a private tour?",
-        "a": "Yes. Private boats and itineraries are available for families and small groups. Tell us your dates and group size and we will plan the trip around you."
-      },
-      {
-        "id": "duration",
-        "q": "How long is a typical Sundarban tour?",
-        "a": "Most packages run two to four days, balancing time on the river with time in the forest. That pace lets you enjoy the journey without feeling rushed."
-      },
-      {
-        "id": "family",
-        "q": "Is the trip suitable for children and older travellers?",
-        "a": "Yes, with a little notice. We choose gentle routes, keep the days unhurried and tell your guide in advance so everyone is looked after."
-      },
-      {
-        "id": "visa",
-        "q": "Do you help with visas for international trips?",
-        "a": "For our international packages we guide you through the document checklist and application. The final decision always rests with the embassy."
-      },
-      {
-        "id": "weather",
-        "q": "What if the weather changes our plans?",
-        "a": "Tides and weather can shift a river itinerary. If a trip cannot run safely, we will help you move to another date."
-      }
-    ]
+    "bookNow": "Book now"
   },
   "footer": {
     "title": "Begin your Sundarban journey today.",
     "bookNow": "Book now",
     "navLabel": "Footer",
-    "info": [
-      { "label": "Open daily", "lines": [{ "text": "09:00 AM – 08:00 PM" }] },
-      { "label": "Open days", "lines": [{ "text": "Saturday – Thursday" }] },
-      {
-        "label": "Call us",
-        "lines": [{ "text": "+880 1711 533 865", "href": "tel:+8801711533865" }]
-      },
-      {
-        "label": "Email",
-        "lines": [
-          { "text": "hello@example.com", "href": "mailto:hello@example.com" }
-        ]
-      }
-    ],
+    "infoLabels": {
+      "openDaily": "Open daily",
+      "openDays": "Open days",
+      "callUs": "Call us",
+      "email": "Email"
+    },
     "places": {
-      "label": "Our office",
-      "items": [["House 00, Road 00", "Dhaka 1200", "Bangladesh"]]
+      "label": "Our office"
     },
     "nav": [
-      { "label": "Home", "href": "/" },
-      { "label": "Packages", "href": "#packages" },
-      { "label": "Reviews", "href": "#reviews" },
-      { "label": "FAQ", "href": "#faq" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Packages",
+        "href": "#packages"
+      },
+      {
+        "label": "Reviews",
+        "href": "#reviews"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "followLabel": "Follow us",
-    "social": [
-      { "label": "Facebook", "href": "https://www.facebook.com/" },
-      { "label": "Instagram", "href": "https://www.instagram.com/" },
-      { "label": "YouTube", "href": "https://www.youtube.com/" },
-      { "label": "WhatsApp", "href": "https://wa.me/8801711533865" }
-    ],
     "copyright": "© {year} Sundarbans Travel.co. All rights reserved.",
     "legal": [
-      { "label": "Terms & conditions", "href": "/terms" },
-      { "label": "Privacy policy", "href": "/privacy" }
+      {
+        "label": "Terms & conditions",
+        "href": "/terms"
+      },
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      }
     ],
     "backToTop": "Back to top"
   },
@@ -586,20 +401,20 @@
       "title": "A slower way to see the Sundarban",
       "statement": "We started with a simple belief: the Sundarban is best seen slowly, with people who know it. So we plan every trip around small groups, local guides and unhurried days on the water, and we take care of the rest, from permits and meals to visas for trips abroad.",
       "bookNow": "Plan my trip",
-      "rating": { "value": 5, "label": "Traveller rating" },
+      "rating": {
+        "label": "Traveller rating"
+      },
       "images": {
-        "main": { "alt": "Mangrove forest along a quiet Sundarban creek" },
-        "side": { "alt": "A guide and travellers on a river boat" }
+        "main": {
+          "alt": "Mangrove forest along a quiet Sundarban creek"
+        },
+        "side": {
+          "alt": "A guide and travellers on a river boat"
+        }
       }
     },
     "stats": {
       "title": "A track record you can ask about.",
-      "items": [
-        { "value": 1800, "suffix": "+", "label": "Guests hosted" },
-        { "value": 24, "label": "Tour packages" },
-        { "value": 15, "label": "Local guides" },
-        { "value": 5, "decimals": 1, "label": "Traveller rating" }
-      ],
       "ticker": [
         "Sundarban",
         "Mangroves",
@@ -643,41 +458,7 @@
       "title": "The people who know the river",
       "text": "Meet the guides who will be beside you on the water.",
       "show": "Show",
-      "yearsLabel": "years on the river",
-      "items": [
-        {
-          "id": "rahim",
-          "name": "Rahim Uddin",
-          "role": "Lead river guide",
-          "bio": "Knows every creek and every bird call, and never hurries a sunrise.",
-          "years": 12,
-          "languages": ["Bangla", "English"]
-        },
-        {
-          "id": "sultana",
-          "name": "Sultana Akter",
-          "role": "Forest trail guide",
-          "bio": "Leads quiet walks along the mangrove trails and reads the forest like a book.",
-          "years": 8,
-          "languages": ["Bangla", "English"]
-        },
-        {
-          "id": "kamal",
-          "name": "Kamal Hossain",
-          "role": "Boat captain",
-          "bio": "Steady hands, patient eyes and a gift for finding the calmest channel.",
-          "years": 15,
-          "languages": ["Bangla"]
-        },
-        {
-          "id": "nasrin",
-          "name": "Nasrin Jahan",
-          "role": "Trip planner",
-          "bio": "Turns your dates and wishes into an itinerary that feels easy.",
-          "years": 6,
-          "languages": ["Bangla", "English", "Hindi"]
-        }
-      ]
+      "yearsLabel": "years on the river"
     },
     "process": {
       "title": "From first message to the river's edge",
@@ -707,18 +488,10 @@
       "text": "Tell us when you want to go and we will plan the rest.",
       "bookNow": "Book now",
       "bigText": "Sundarbans",
-      "callLabel": "Or call us",
-      "phone": { "text": "+880 1711 533 865", "href": "tel:+8801711533865" }
+      "callLabel": "Or call us"
     }
   },
   "contact": {
-    "whatsapp": "8801711533865",
-    "schedule": {
-      "timeZone": "Asia/Dhaka",
-      "open": 9,
-      "close": 20,
-      "closedDays": [5]
-    },
     "live": {
       "open": "Open now · closes {time}",
       "closed": "Closed now · opens {time}",
@@ -735,26 +508,12 @@
       },
       "title": "Let's plan your river journey",
       "text": "Tell us when you want to go and who is coming. A real person will reply with a plan, not a sales script.",
-      "channels": [
-        {
-          "id": "call",
-          "label": "Call us",
-          "value": "+880 1711 533 865",
-          "href": "tel:+8801711533865"
-        },
-        {
-          "id": "whatsapp",
-          "label": "WhatsApp",
-          "value": "Chat with us",
-          "href": "https://wa.me/8801711533865"
-        },
-        {
-          "id": "email",
-          "label": "Email",
-          "value": "hello@example.com",
-          "href": "mailto:hello@example.com"
-        }
-      ]
+      "channelLabels": {
+        "call": "Call us",
+        "whatsapp": "WhatsApp",
+        "whatsappValue": "Chat with us",
+        "email": "Email"
+      }
     },
     "main": {
       "title": "Tell us about your trip",
@@ -774,24 +533,7 @@
         }
       ],
       "promise": "We usually reply within a few hours during opening hours.",
-      "socialLabel": "Follow us",
-      "social": [
-        {
-          "id": "facebook",
-          "label": "Facebook",
-          "href": "https://www.facebook.com/"
-        },
-        {
-          "id": "instagram",
-          "label": "Instagram",
-          "href": "https://www.instagram.com/"
-        },
-        {
-          "id": "youtube",
-          "label": "YouTube",
-          "href": "https://www.youtube.com/"
-        }
-      ]
+      "socialLabel": "Follow us"
     },
     "form": {
       "title": "Send us a message",
@@ -806,21 +548,39 @@
         "message": "Tell us about your trip"
       },
       "trips": [
-        { "id": "sundarban", "label": "Sundarban tour" },
-        { "id": "river", "label": "River cruise" },
-        { "id": "wildlife", "label": "Wildlife" },
-        { "id": "international", "label": "International trip" },
-        { "id": "visa", "label": "Visa support" },
-        { "id": "other", "label": "Something else" }
+        {
+          "id": "sundarban",
+          "label": "Sundarban tour"
+        },
+        {
+          "id": "river",
+          "label": "River cruise"
+        },
+        {
+          "id": "wildlife",
+          "label": "Wildlife"
+        },
+        {
+          "id": "international",
+          "label": "International trip"
+        },
+        {
+          "id": "visa",
+          "label": "Visa support"
+        },
+        {
+          "id": "other",
+          "label": "Something else"
+        }
       ],
       "travellersDec": "Fewer travellers",
       "travellersInc": "More travellers",
-      "consent": "I agree that GoFly may contact me about this enquiry.",
+      "consent": "I agree that Sundarbans may contact me about this enquiry.",
       "submit": "Send message",
       "sending": "Sending…",
       "or": "Prefer to chat?",
       "whatsappAlt": "Send this on WhatsApp",
-      "whatsappIntro": "Hello GoFly, I would like to plan a trip.",
+      "whatsappIntro": "Hello Sundarbans, I would like to plan a trip.",
       "errors": {
         "name": "Please enter your name.",
         "phone": "Please enter a phone number we can reach you on.",
@@ -832,11 +592,7 @@
       "error": {
         "title": "We could not send your message.",
         "text": "Your details are still here. Try again, or reach us directly:",
-        "whatsapp": "Send on WhatsApp",
-        "email": {
-          "text": "hello@example.com",
-          "href": "mailto:hello@example.com"
-        }
+        "whatsapp": "Send on WhatsApp"
       },
       "success": {
         "title": "Message sent. Thank you!",
@@ -848,10 +604,6 @@
     "location": {
       "title": "Come say hello",
       "text": "Visit our office, or just tell us where you are and we will plan from there.",
-      "address": {
-        "lines": ["House 00, Road 00", "Dhaka 1200", "Bangladesh"],
-        "mapQuery": "House 00, Road 00, Dhaka 1200, Bangladesh"
-      },
       "directions": "Get directions",
       "copy": "Copy address",
       "copied": "Copied!",
@@ -859,34 +611,441 @@
     },
     "faq": {
       "title": "Before you write",
-      "text": "Quick answers to what people ask us first.",
-      "items": [
+      "text": "Quick answers to what people ask us first."
+    }
+  },
+  "packagesPage": {
+    "common": {
+      "from": "From",
+      "perPerson": "per person",
+      "upTo": "Up to {count} guests",
+      "daysLabel": "days",
+      "nightsLabel": "nights",
+      "guestsLabel": "guests",
+      "bookNow": "Book now",
+      "askQuestion": "Ask a question",
+      "askWhatsapp": "Ask on WhatsApp",
+      "whatsappText": "Hello Sundarbans, I would like to know more about {name}.",
+      "badge": "{percent}% off"
+    },
+    "hero": {
+      "breadcrumb": {
+        "label": "Breadcrumb",
+        "home": "Home",
+        "current": "Packages"
+      },
+      "title": "Four journeys, one river, your pace",
+      "text": "From slow days on a houseboat to a city break abroad, every package comes with local guides, clear plans and a real person to ask.",
+      "chips": [
+        "Local guides",
+        "Small groups",
+        "Permits handled"
+      ],
+      "pickLabel": "Choose a journey to open its full plan",
+      "view": "See details"
+    },
+    "finder": {
+      "kicker": "Find your match",
+      "title": "Not sure which one fits?",
+      "text": "Answer three quick questions and we will point you to the package that suits you best.",
+      "progress": "{count} of {total} answered",
+      "reset": "Start over",
+      "bestMatch": "Your best match",
+      "match": "match",
+      "why": "Why it fits",
+      "noMatch": "No exact match yet, this is the closest option.",
+      "partial": "Answer all three questions for a sharper match.",
+      "placeholder": "Pick an answer and your match appears here.",
+      "seeDetails": "See full details",
+      "questions": [
         {
-          "id": "reply",
-          "q": "How fast will you reply?",
-          "a": "We aim to answer within a few hours during opening hours. Messages sent at night are answered the next morning."
+          "id": "vibe",
+          "label": "What do you want most?",
+          "options": [
+            {
+              "id": "wildlife",
+              "label": "Wildlife and forest"
+            },
+            {
+              "id": "calm",
+              "label": "Calm days on the water"
+            },
+            {
+              "id": "abroad",
+              "label": "A city break abroad"
+            }
+          ]
+        },
+        {
+          "id": "span",
+          "label": "How many days do you have?",
+          "options": [
+            {
+              "id": "short",
+              "label": "1 to 2 days"
+            },
+            {
+              "id": "mid",
+              "label": "3 to 4 days"
+            },
+            {
+              "id": "long",
+              "label": "5 days or more"
+            }
+          ]
+        },
+        {
+          "id": "who",
+          "label": "Who is travelling?",
+          "options": [
+            {
+              "id": "couple",
+              "label": "Just me or a couple"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "friends",
+              "label": "Friends or a group"
+            }
+          ]
+        }
+      ]
+    },
+    "catalog": {
+      "kicker": "All packages",
+      "title": "Pick a journey, then open the full plan",
+      "text": "Filter by type or sort by what matters to you. Open any package to see the day-by-day plan, everything included and more photos.",
+      "filterLabel": "Filter by type",
+      "sortLabel": "Sort by",
+      "all": "All",
+      "categories": {
+        "sundarban": "Sundarban",
+        "river": "River cruise",
+        "abroad": "Abroad",
+        "wildlife": "Wildlife",
+        "beach": "Beach"
+      },
+      "sorts": [
+        {
+          "id": "recommended",
+          "label": "Recommended"
         },
         {
           "id": "price",
-          "q": "How much does a trip cost?",
-          "a": "It depends on dates, group size and stay. Send us the details and we will give you a clear price before you commit to anything."
+          "label": "Price"
         },
         {
-          "id": "private",
-          "q": "Can I book a private trip?",
-          "a": "Yes. Families and small groups can have their own boat and itinerary. Tell us your dates and group size."
+          "id": "days",
+          "label": "Duration"
+        },
+        {
+          "id": "rating",
+          "label": "Rating"
+        }
+      ],
+      "showing": "Showing {count} of {total} packages",
+      "viewDetails": "View details"
+    },
+    "story": {
+      "kicker": "Package",
+      "categories": {
+        "sundarban": "Sundarban",
+        "river": "River cruise",
+        "abroad": "Abroad",
+        "wildlife": "Wildlife",
+        "beach": "Beach"
+      },
+      "glance": {
+        "duration": "Duration",
+        "group": "Group size",
+        "difficulty": "Difficulty",
+        "rating": "Traveller rating"
+      },
+      "included": "What you get",
+      "excluded": "Not included",
+      "itinerary": "Day by day",
+      "day": "Day",
+      "times": [
+        "Morning",
+        "Afternoon",
+        "Evening"
+      ],
+      "meals": {
+        "b": "Breakfast",
+        "l": "Lunch",
+        "d": "Dinner"
+      },
+      "bestTime": "Best time to go",
+      "goodToKnow": "Good to know",
+      "bring": "What to bring"
+    },
+    "compare": {
+      "title": "All four, side by side",
+      "text": "See what each package includes and pick the one that fits.",
+      "yes": "Included",
+      "no": "Not included",
+      "scrollHint": "Swipe sideways to compare",
+      "bookRow": "Book a package",
+      "rows": [
+        {
+          "id": "days",
+          "label": "Duration",
+          "type": "days"
+        },
+        {
+          "id": "group",
+          "label": "Group size",
+          "type": "group"
+        },
+        {
+          "id": "price",
+          "label": "Price from",
+          "type": "price"
+        },
+        {
+          "id": "stay",
+          "label": "Where you stay",
+          "type": "text"
+        },
+        {
+          "id": "meals",
+          "label": "Meals",
+          "type": "text"
+        },
+        {
+          "id": "guide",
+          "label": "Local guide",
+          "type": "bool"
+        },
+        {
+          "id": "flights",
+          "label": "Flights",
+          "type": "bool"
         },
         {
           "id": "visa",
-          "q": "Do you help with visas?",
-          "a": "For international packages we guide you through the document checklist and application. The final decision always rests with the embassy."
+          "label": "Visa support",
+          "type": "bool"
         },
         {
-          "id": "change",
-          "q": "Can I change my plan after booking?",
-          "a": "Usually yes, with notice. Weather and tides can also shift a river itinerary, and we will help you find another date if needed."
+          "id": "best",
+          "label": "Best time",
+          "type": "tip"
+        },
+        {
+          "id": "rating",
+          "label": "Traveller rating",
+          "type": "rating"
         }
       ]
+    },
+    "promise": {
+      "title": "On every package",
+      "text": "Whichever journey you choose, these come with it.",
+      "badge": "Every trip • Every guest • ",
+      "items": [
+        {
+          "id": "guides",
+          "title": "Local guides",
+          "text": "People who grew up on these waters lead the way."
+        },
+        {
+          "id": "small",
+          "title": "Small groups",
+          "text": "Room to look, listen and breathe, with no crowds."
+        },
+        {
+          "id": "permits",
+          "title": "Permits handled",
+          "text": "We take care of the paperwork so you do not have to."
+        },
+        {
+          "id": "meals",
+          "title": "Fresh food",
+          "text": "Meals planned around what you are doing that day."
+        },
+        {
+          "id": "safe",
+          "title": "Safety first",
+          "text": "Briefings, life jackets and plans that respect the tides."
+        },
+        {
+          "id": "support",
+          "title": "A person to call",
+          "text": "A real human answers before, during and after your trip."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Before you book",
+      "text": "Quick answers to what people ask us about packages."
+    },
+    "cta": {
+      "title": "Your river is waiting.",
+      "text": "Pick a package, or tell us your dates and we will plan the rest.",
+      "bigText": "Sundarbans",
+      "cardTitle": "Talk to a real person",
+      "channelLabels": {
+        "call": "Call us",
+        "whatsapp": "WhatsApp",
+        "whatsappValue": "Chat with us",
+        "email": "Email"
+      }
+    }
+  },
+  "details": {
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "packages": "Packages"
+    },
+    "nav": {
+      "label": "Package sections",
+      "items": [
+        {
+          "id": "overview",
+          "label": "Overview"
+        },
+        {
+          "id": "gallery",
+          "label": "Gallery"
+        },
+        {
+          "id": "included",
+          "label": "What you get"
+        },
+        {
+          "id": "itinerary",
+          "label": "Day by day"
+        },
+        {
+          "id": "best-time",
+          "label": "Best time"
+        },
+        {
+          "id": "essentials",
+          "label": "Good to know"
+        },
+        {
+          "id": "booking",
+          "label": "Book"
+        }
+      ]
+    },
+    "hero": {
+      "cardTitle": "Plan this trip",
+      "bestTime": "Best time",
+      "note": "Asking is free. You only pay once you confirm your booking.",
+      "photos": "View {count} photos",
+      "scroll": "Explore the plan"
+    },
+    "overview": {
+      "kicker": "Overview",
+      "title": "What this journey is about",
+      "perfect": "Perfect for",
+      "who": {
+        "couple": "Solo travellers and couples",
+        "family": "Families",
+        "friends": "Friends and groups"
+      },
+      "nights": "Nights",
+      "stay": "Where you stay",
+      "meals": "Meals"
+    },
+    "gallery": {
+      "kicker": "Gallery",
+      "title": "A look at the journey",
+      "text": "Tap any photo to see it full size.",
+      "count": "View all {count} photos",
+      "open": "Open photo",
+      "close": "Close gallery",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "thumbs": "All photos",
+      "counter": "{current} / {total}"
+    },
+    "included": {
+      "kicker": "Included",
+      "title": "Everything you get",
+      "text": "Clear and complete, so there are no surprises on the day.",
+      "total": "things included",
+      "note": "If something here is unclear, ask us before you book."
+    },
+    "itinerary": {
+      "kicker": "Itinerary",
+      "title": "Day by day",
+      "text": "Here is how your days will unfold. Timings can shift with tides and weather.",
+      "jump": "Jump to a day"
+    },
+    "bestTime": {
+      "kicker": "When to go",
+      "title": "Pick a month to see how it feels",
+      "text": "Tap any month to see how good it is for this trip.",
+      "selected": "Selected month",
+      "peak": "Peak season",
+      "levels": [
+        {
+          "min": 85,
+          "label": "Excellent",
+          "text": "One of the best times to go. Conditions are ideal and the trip is at its best."
+        },
+        {
+          "min": 65,
+          "label": "Very good",
+          "text": "A great time to travel, with comfortable conditions most days."
+        },
+        {
+          "min": 45,
+          "label": "Fair",
+          "text": "A good trip is still possible, though conditions are less ideal."
+        },
+        {
+          "min": 0,
+          "label": "Quiet season",
+          "text": "Not the best time. Choose another month if you can."
+        }
+      ]
+    },
+    "essentials": {
+      "kicker": "Preparation",
+      "title": "Good to know before you go",
+      "hint": "Tap items to tick them off as you pack.",
+      "packed": "{count} of {total} packed",
+      "ready": "You are all set!",
+      "reset": "Clear"
+    },
+    "booking": {
+      "kicker": "Book",
+      "title": "Plan your trip",
+      "text": "Choose your group size and date, and we will confirm everything with you.",
+      "points": [
+        "Enquiring is free and has no obligation",
+        "A real person replies, not a bot",
+        "We adjust the plan to your group"
+      ],
+      "travellers": "Travellers",
+      "dec": "Fewer travellers",
+      "inc": "More travellers",
+      "date": "Preferred date (optional)",
+      "estimate": "Estimated total",
+      "per": "{price} per person × {count}",
+      "disclaimer": "An estimate based on the listed price. We confirm the final price for your dates and group.",
+      "whatsapp": "Send these details on WhatsApp",
+      "waText": "Hello Sundarbans, I would like to book {name} for {count} traveller(s). Date: {date}.",
+      "noDate": "flexible"
+    },
+    "related": {
+      "kicker": "Keep exploring",
+      "title": "You might also like",
+      "all": "See all packages",
+      "view": "View details"
+    },
+    "faq": {
+      "title": "Questions about this trip",
+      "text": "Quick answers to what people ask us most."
     }
   }
 }
