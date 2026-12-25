@@ -10,58 +10,58 @@
         "href": "/destinations",
         "children": [
           {
-            "label": "জনপ্রিয় স্থান",
-            "href": "/destinations"
+            "label": "জনপ্রিয় গন্তব্য",
+            "href": "/destinations/popular"
           },
           {
-            "label": "আমাদের গন্তব্য",
+            "label": "সকল গন্তব্য ঘুরে দেখুন",
             "href": "/destinations"
           }
         ]
       },
       {
-        "label": "ভ্রমণ প্যাকেজ",
+        "label": "ট্যুর প্যাকেজ",
         "href": "/packages",
         "children": [
           {
-            "label": "ভ্রমণ প্যাকেজ স্টাইল ০১",
+            "label": "সুন্দরবন ট্যুর প্যাকেজ",
             "href": "/packages"
           },
           {
-            "label": "ভ্রমণ প্যাকেজ স্টাইল ০২",
-            "href": "/packages"
+            "label": "নিজের মতো ট্যুর পরিকল্পনা",
+            "href": "/packages/custom"
           },
           {
-            "label": "প্যাকেজের বিবরণ",
+            "label": "প্যাকেজের বিস্তারিত",
             "href": "/packages"
           }
         ]
       },
       {
-        "label": "ভিসা",
-        "href": "/visa",
+        "label": "ভ্রমণ অভিজ্ঞতা",
+        "href": "/experiences",
         "children": [
           {
-            "label": "ভিসা সেবা",
-            "href": "/visa"
+            "label": "প্রকৃতি ও বন্যপ্রাণী",
+            "href": "/experiences/nature-wildlife"
           },
           {
-            "label": "ভিসা সহায়তা",
-            "href": "/visa"
+            "label": "স্থানীয় সংস্কৃতি ও জনজীবন",
+            "href": "/experiences/culture"
           }
         ]
       },
       {
-        "label": "পেজসমূহ",
-        "href": "/pages",
+        "label": "আবিষ্কার করুন",
+        "href": "/discover",
         "children": [
           {
             "label": "আমাদের সম্পর্কে",
             "href": "/about"
           },
           {
-            "label": "আমাদের সেবা",
-            "href": "/services"
+            "label": "ভ্রমণ গ্যালারি",
+            "href": "/gallery"
           }
         ]
       },

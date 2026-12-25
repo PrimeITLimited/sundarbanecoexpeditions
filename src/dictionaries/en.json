@@ -10,26 +10,26 @@
         "href": "/destinations",
         "children": [
           {
-            "label": "Popular Places",
-            "href": "/destinations"
+            "label": "Popular Destinations",
+            "href": "/destinations/popular"
           },
           {
-            "label": "Our Destinations",
+            "label": "Explore All Destinations",
             "href": "/destinations"
           }
         ]
       },
       {
-        "label": "Travel Package",
+        "label": "Tour Packages",
         "href": "/packages",
         "children": [
           {
-            "label": "Travel Package Style 01",
+            "label": "Sundarban Tour Packages",
             "href": "/packages"
           },
           {
-            "label": "Travel Package Style 02",
-            "href": "/packages"
+            "label": "Custom Tour Plans",
+            "href": "/packages/custom"
           },
           {
             "label": "Package Details",
@@ -38,30 +38,30 @@
         ]
       },
       {
-        "label": "Visa",
-        "href": "/visa",
+        "label": "Experiences",
+        "href": "/experiences",
         "children": [
           {
-            "label": "Visa Services",
-            "href": "/visa"
+            "label": "Nature & Wildlife",
+            "href": "/experiences/nature-wildlife"
           },
           {
-            "label": "Visa Assistance",
-            "href": "/visa"
+            "label": "Local Culture & Community",
+            "href": "/experiences/culture"
           }
         ]
       },
       {
-        "label": "Pages",
-        "href": "/pages",
+        "label": "Discover",
+        "href": "/discover",
         "children": [
           {
             "label": "About Us",
             "href": "/about"
           },
           {
-            "label": "Our Services",
-            "href": "/services"
+            "label": "Travel Gallery",
+            "href": "/gallery"
           }
         ]
       },
