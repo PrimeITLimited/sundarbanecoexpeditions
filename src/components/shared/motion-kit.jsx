@@ -2,9 +2,10 @@
 
 import { Fragment, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
-import { createOnceScrollTimeline, gsap, registerGsapPlugins } from "@/lib/gsap";
+import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { EASE, getMotion, reduced } from "@/lib/motion";
 import { cx, focusRing } from "@/lib/ui";
+import { whenSiteReady } from "@/lib/siteReady";
 
 export const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -404,29 +405,42 @@ export function useSectionMotion(rootRef, locale, setup) {
     const root = rootRef.current;
     if (!root || reduced()) return;
 
-    registerGsapPlugins();
+    let cancelled = false;
+    let cleanup = () => {};
 
-    const m = getMotion();
-    const $ = (selector) => gsap.utils.toArray(selector, root);
-    const one = (selector) => root.querySelector(selector);
+    const run = () => {
+      if (cancelled) return;
+      registerGsapPlugins();
 
-    const counters = $("[data-count]");
-    const finals = counters.map((el) => el.textContent);
+      const m = getMotion();
+      const $ = (selector) => gsap.utils.toArray(selector, root);
+      const one = (selector) => root.querySelector(selector);
 
-    let mm;
-    const context = gsap.context(() => {
-      mm = gsap.matchMedia(root);
+      const counters = $("[data-count]");
+      const finals = counters.map((el) => el.textContent);
+
+      const mm = gsap.matchMedia();
       const scrollTl = (trigger, start = "top 80%") =>
-        createOnceScrollTimeline(trigger, start);
+        gsap.timeline({ scrollTrigger: { trigger, start, once: true } });
 
       setup({ root, m, $, one, mm, scrollTl, locale });
-    }, root);
+
+      cleanup = () => {
+        mm.revert();
+        counters.forEach((el, i) => {
+          el.textContent = finals[i];
+        });
+      };
+    };
+
+    // During the first-load loader this waits; on later navigations it runs at once.
+    const off = whenSiteReady(run);
 
     return () => {
-      context.revert();
-      counters.forEach((el, i) => {
-        el.textContent = finals[i];
-      });
+      cancelled = true;
+      off();
+      cleanup();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
 }

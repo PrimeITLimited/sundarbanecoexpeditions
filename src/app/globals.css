@@ -135,6 +135,34 @@
 }
 
 @layer components {
+  /* ---- Site loader ---- */
+
+  /* Last-resort safety: if scripts fail, the loader hides itself. */
+  .site-loader {
+    animation: site-loader-failsafe 0.01s linear 14s forwards;
+  }
+
+  @keyframes site-loader-failsafe {
+    to {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  /* The dark screen has a round hole that the exit animation grows. */
+  .site-loader__veil {
+    -webkit-mask-image: radial-gradient(
+      circle at var(--cx, 50%) var(--cy, 50%),
+      transparent var(--r, 0px),
+      #000 calc(var(--r, 0px) + 1.5px)
+    );
+    mask-image: radial-gradient(
+      circle at var(--cx, 50%) var(--cy, 50%),
+      transparent var(--r, 0px),
+      #000 calc(var(--r, 0px) + 1.5px)
+    );
+  }
+
   .container-main {
     @apply mx-auto w-full max-w-[1300px] px-4 md:px-6;
   }
