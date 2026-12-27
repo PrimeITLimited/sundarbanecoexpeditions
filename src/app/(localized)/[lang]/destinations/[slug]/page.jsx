@@ -10,7 +10,7 @@ async function DestinationDetailsPageContent({ params }) {
   const language = lang === "bn" ? "Bangla" : "English";
   return (
     <main className="min-h-screen pt-32 text-center text-3xl font-bold">
-      Hello from {language} Destination Details
+      Hello from {language} Destination Details!
     </main>
   );
 }
