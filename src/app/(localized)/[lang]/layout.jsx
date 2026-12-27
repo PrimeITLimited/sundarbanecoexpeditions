@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import BackToTop from "@/components/layout/BackToTop";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import SiteLoader from "@/components/layout/SiteLoader";
+import RouteTransition from "@/components/layout/RouteTransition";
 import { isSupportedLocale, locales } from "@/lib/i18n/config";
 import Footer from "@/components/layout/Footer";
 import { getNavbarData, getSiteSettings } from "@/lib/api";
@@ -129,6 +130,9 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className="min-h-full flex flex-col">
         <SiteLoader />
+        <Suspense fallback={null}>
+          <RouteTransition />
+        </Suspense>
         <SmoothScroll>
           <Suspense fallback={null}>
             <LocaleLayoutContent lang={lang}>{children}</LocaleLayoutContent>

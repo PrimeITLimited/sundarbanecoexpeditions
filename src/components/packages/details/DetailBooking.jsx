@@ -39,9 +39,13 @@ export default function DetailBooking({ item, content, common, lang }) {
   const [today, setToday] = useState("");
 
   useEffect(() => {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, "0");
-    setToday(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
+    const timer = window.setTimeout(() => {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, "0");
+      setToday(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const total = item.price * count;
@@ -74,7 +78,6 @@ export default function DetailBooking({ item, content, common, lang }) {
       },
     });
     return () => tween.kill();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [total]);
 
   const wa = waHref(
